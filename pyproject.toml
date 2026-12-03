@@ -38,5 +38,12 @@ markers = [
 # ruff's defaults and `.gitignore`.
 target-version = "py311"   # matches requires-python
 
+[tool.ruff.lint]
+# Rules that CI enforces (a blocking `ruff check --select <rules>` step), added one family at a
+# time as packet C3 cleans them. F401 (unused imports): clean and enforced since C3a. It is
+# already in ruff's default rule set, so this changes nothing in the report-only step; listing it
+# keeps it selected if the default set ever changes. Keep this list and the CI step in step.
+extend-select = ["F401"]
+
 [tool.setuptools.packages.find]
 include = ["spacesim*"]

@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 
 from spacesim.engine.geometry import MU_EARTH, R_EARTH_EQ
-from spacesim.engine.maneuver import compute_maneuver, lvlh_frame, lvlh_to_eci
-from spacesim.engine.orbit import OrbitState, elements_to_rv
+from spacesim.engine.maneuver import compute_maneuver, lvlh_frame
+from spacesim.engine.orbit import OrbitState
 from spacesim.engine.propagator import ModeratePropagator
 
 PROP = ModeratePropagator()
@@ -337,7 +337,6 @@ def test_new_orbit_regime_is_leo():
 @pytest.mark.verifies("FR-1310")
 def test_compute_maneuver_via_session():
     """Full round-trip through InProcessSession (no HTTP)."""
-    from spacesim.content.vignette import load_vignette
     from spacesim.session.inprocess import InProcessSession
     api = InProcessSession()
     sid = api.load_vignette("training-basics")

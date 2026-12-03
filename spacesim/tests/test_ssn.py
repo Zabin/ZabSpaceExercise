@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 from spacesim.content.vignette import load_vignette
-from spacesim.engine.access import AccessProvider, COMMAND_UPLINK, Scene, SENSOR_OBSERVATION
+from spacesim.engine.access import AccessProvider, Scene
 from spacesim.engine.bus import BusState
 from spacesim.engine.entities import GeoPoint, Sensor
 from spacesim.engine.geometry import R_EARTH_EQ, ecef_to_geodetic, eci_to_ecef
@@ -17,13 +17,12 @@ from spacesim.engine.orbit import OrbitState
 from spacesim.engine.orders import Order
 from spacesim.engine.propagator import ModeratePropagator
 from spacesim.engine.ssn import (
-    COALITION_DELAY_MULTIPLIER, PROCESSING_DELAY_S, SSNNetwork, SSNRequest,
+    COALITION_DELAY_MULTIPLIER, PROCESSING_DELAY_S, SSNNetwork,
     instantiate_network, passive_rf_fix,
 )
 from spacesim.engine.world import WorldState
 from spacesim.engine.entities import Asset
 from spacesim.engine.simtime import minutes
-from spacesim.engine.simulation import Simulation
 from spacesim.session.manager import SessionManager
 
 

@@ -20,7 +20,7 @@ from spacesim.engine.geometry import (
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.orders import Order, OrderSystem
 from spacesim.engine.propagator import ModeratePropagator
-from spacesim.engine.simtime import hours, minutes
+from spacesim.engine.simtime import minutes
 from spacesim.engine.simulation import Simulation
 from spacesim.engine.world import WorldState
 

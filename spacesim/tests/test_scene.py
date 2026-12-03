@@ -6,7 +6,6 @@ import pytest
 from spacesim.content.vignette import load_vignette
 from spacesim.engine.custody import Track, observe
 from spacesim.engine.entities import Asset
-from spacesim.engine.geometry import R_EARTH_EQ
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.orders import Order
 from spacesim.engine.simtime import minutes

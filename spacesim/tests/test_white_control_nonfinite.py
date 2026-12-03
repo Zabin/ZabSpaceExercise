@@ -9,7 +9,6 @@ so each request body is posted as hand-built text.
 
 from __future__ import annotations
 
-import inspect
 import json
 
 import pytest

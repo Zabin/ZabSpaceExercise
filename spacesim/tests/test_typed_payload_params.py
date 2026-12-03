@@ -19,7 +19,7 @@ from spacesim.engine.bus import (
     SigintParams,
     WeatherParams,
 )
-from spacesim.engine.entities import Asset, AssetResources
+from spacesim.engine.entities import Asset
 from spacesim.engine.isr import BEAM_MODES
 
 _ALL_PARAM_FIELDS = ("satcom", "isr_eo", "isr_sar", "sigint", "sda", "weather", "mw", "pnt")

@@ -3,14 +3,11 @@
 
 from __future__ import annotations
 
-import json
 
 import pytest
-from fastapi.testclient import TestClient
 
 from spacesim.session.inprocess import InProcessSession
 from spacesim.session.manager import SessionManager
-from spacesim.ui_web.server import create_app
 
 from spacesim.tests.test_save_load_robustness import LOAD, _client, _good_state, _sessions
 

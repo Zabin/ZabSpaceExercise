@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from spacesim.content.vignette import Vignette, build_world
+from spacesim.content.vignette import Vignette
 from spacesim.engine import simtime
 from spacesim.engine.geometry import R_EARTH_EQ
 from spacesim.engine.maneuver import lvlh_frame

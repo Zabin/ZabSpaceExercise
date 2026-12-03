@@ -11,11 +11,9 @@ Coverage:
 """
 from __future__ import annotations
 
-import math
 import pytest
 
 from spacesim.engine.jam import (
-    MODULATIONS,
     available_modulations,
     effective_radius_km,
     effective_success_prob,
