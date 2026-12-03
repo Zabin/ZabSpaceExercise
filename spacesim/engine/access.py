@@ -140,7 +140,7 @@ class AccessProvider:
         Guards every caller (orders' window search, scene, AAR) from a ``KeyError`` when an id is
         missing — e.g. a command planned ``via`` a station that isn't in the force.
         """
-        sites, sats, sensors = self.scene.sites, self.scene.satellites, self.scene.sensors
+        sites, sats = self.scene.sites, self.scene.satellites
         if channel in (COMMAND_UPLINK, TELEMETRY_DOWNLINK):
             return (actor in sites and target in sats) or (target in sites and actor in sats)
         if channel in (JAM_FOOTPRINT, WEAPON_ENGAGEMENT):

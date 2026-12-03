@@ -189,14 +189,6 @@ def test_harden_still_reduces_safe_mode_susceptibility():
     )
     # safe-mode resolution applies the hardened multiplier inside resolve(); we test
     # the full path here to anchor the effect on whether the world is hardened.
-    w_soft = _world_with_target(
-        cyber_vulns=[{"vector": "ground_modem", "patchable": True, "patched": False}],
-        hardened=False,
-    )
-    w_hard = _world_with_target(
-        cyber_vulns=[{"vector": "ground_modem", "patchable": True, "patched": False}],
-        hardened=True,
-    )
     from spacesim.engine.rng import SeededRng
 
     # With success_prob=1 and a fixed seed, a soft target safes and a hard one
