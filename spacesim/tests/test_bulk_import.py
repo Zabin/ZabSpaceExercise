@@ -5,7 +5,7 @@ import pytest
 
 from spacesim.content.bulk_import import parse_ccsds_omm, parse_multi_tle
 
-from tle_helpers import in_epoch_tle  # noqa: E402 — IP-1086: a TLE valid at the 2030 exercise start
+from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
 _TLE1, _TLE2 = in_epoch_tle()
 _TLE1B = "1 43013U 17073A   24001.50000000  .00000023  00000-0  12345-4 0  9995"
 _TLE2B = "2 43013  98.5691 100.1234 0001234  90.1234 270.1234 14.19560570123456"

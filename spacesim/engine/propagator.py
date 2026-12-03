@@ -69,13 +69,13 @@ class HighFidelityPropagator:
     ``SceneBuilder`` instead of ``ModeratePropagator``.  The engine is otherwise unchanged.
     """
 
-    def state_at(self, orbit: OrbitState, t: int) -> ECIState:  # noqa: D102
+    def state_at(self, orbit: OrbitState, t: int) -> ECIState:
         raise NotImplementedError("HighFidelityPropagator is a seam stub — implement the body")
 
-    def apply_impulse(self, orbit: OrbitState, dv_eci: np.ndarray, t: int) -> OrbitState:  # noqa: D102
+    def apply_impulse(self, orbit: OrbitState, dv_eci: np.ndarray, t: int) -> OrbitState:
         raise NotImplementedError("HighFidelityPropagator is a seam stub — implement the body")
 
-    def ground_track(self, orbit: OrbitState, t0: int, t1: int, step_s: float) -> list[GeoPoint]:  # noqa: D102
+    def ground_track(self, orbit: OrbitState, t0: int, t1: int, step_s: float) -> list[GeoPoint]:
         raise NotImplementedError("HighFidelityPropagator is a seam stub — implement the body")
 
 

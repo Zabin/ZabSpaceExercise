@@ -17,7 +17,7 @@ from spacesim.session.manager import SessionManager
 from spacesim.ui_web.server import create_app
 
 
-from tle_helpers import in_epoch_tle  # noqa: E402 — IP-1086: a TLE valid at the 2030 exercise start
+from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
 TLE1, TLE2 = in_epoch_tle()
 BASE = "leo-isr-denial"
 LOAD = "/api/sessions/load_save?cell=white"

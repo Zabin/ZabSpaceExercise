@@ -9,12 +9,12 @@ import json
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from spacesim.content.vignette import Vignette  # noqa: E402
-from spacesim.session.inprocess import InProcessSession  # noqa: E402
-from spacesim.session.manager import INJECT_EFFECT_TYPES, SessionManager  # noqa: E402
-from spacesim.ui_web.server import create_app  # noqa: E402
+from spacesim.content.vignette import Vignette
+from spacesim.session.inprocess import InProcessSession
+from spacesim.session.manager import INJECT_EFFECT_TYPES, SessionManager
+from spacesim.ui_web.server import create_app
 
 CAUSE = "ZQCAUSE-secret-9"
 _ORBIT = {"a_m": 6378137.0 + 500e3, "e": 0.0, "i_deg": 51.6, "raan_deg": 0.0, "argp_deg": 0.0, "ta_deg": 0.0}

@@ -10,11 +10,11 @@ from __future__ import annotations
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from spacesim.ui_web.server import create_app  # noqa: E402
+from spacesim.ui_web.server import create_app
 
-from tle_helpers import in_epoch_tle  # noqa: E402 — IP-1086: a TLE valid at the 2030 exercise start
+from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
 _TLE1, _TLE2 = in_epoch_tle()
 
 

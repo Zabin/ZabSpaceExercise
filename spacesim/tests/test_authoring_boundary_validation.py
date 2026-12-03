@@ -13,16 +13,16 @@ from pathlib import Path
 import pytest
 
 pytest.importorskip("fastapi")
-import yaml  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import yaml
+from fastapi.testclient import TestClient
 
-from spacesim.content import vignette as vig_mod  # noqa: E402
-from spacesim.engine import simtime  # noqa: E402
-from spacesim.engine.entities import Asset  # noqa: E402
-from spacesim.engine.orbit import OrbitState  # noqa: E402
-from spacesim.session import InProcessSession  # noqa: E402
-from spacesim.ui_web.server import create_app  # noqa: E402
-from tle_helpers import in_epoch_tle  # noqa: E402
+from spacesim.content import vignette as vig_mod
+from spacesim.engine import simtime
+from spacesim.engine.entities import Asset
+from spacesim.engine.orbit import OrbitState
+from spacesim.session import InProcessSession
+from spacesim.ui_web.server import create_app
+from tle_helpers import in_epoch_tle
 
 # A 2024-epoch TLE that SGP4 accepts at its own epoch (the pre-IP-1086 force-add proof) but cannot
 # propagate to the 2030 exercise start (sgp4 error code 1). The plain 2024 ISS TLE happens to
@@ -238,7 +238,7 @@ MEAN_ANOMALY = 0.0
 @pytest.mark.verifies("FR-5220", "FR-5310")
 def test_omm_bulk_import_unphysical_objects_are_per_object_failures(c):
     sid = _load(c)
-    sma = lambda m: m / 1000.0   # noqa: E731 — KVN SEMI_MAJOR_AXIS is in km
+    sma = lambda m: m / 1000.0   # KVN SEMI_MAJOR_AXIS is in km
     content = "\n".join([_OMM.format(n="E1", a=sma(7e6), e=1.2), _OMM.format(n="NEG", a=-5, e=0.001),
                          _OMM.format(n="SUB", a=1, e=0.001), _OMM.format(n="OK", a=sma(7e6), e=0.001)])
     rep = c.post(f"/api/sessions/{sid}/force/bulk_import?cell=white", json={
