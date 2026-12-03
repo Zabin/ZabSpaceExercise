@@ -28,7 +28,7 @@ def test_queue_lists_issued_orders():
 @pytest.mark.verifies("FR-3120")
 def test_cancel_prevents_execution_and_is_replay_safe():
     mgr = _mgr()
-    ack = mgr.issue_order("blue", Order(cell="blue", actor="ISR-EO-1", action="downlink", params={"via": "GS-TRN"}))
+    mgr.issue_order("blue", Order(cell="blue", actor="ISR-EO-1", action="downlink", params={"via": "GS-TRN"}))
     oid = mgr.list_orders("blue")[0]["id"]
     win = mgr.osys.orders[oid].earliest_window
 
@@ -100,7 +100,7 @@ def test_pass_capacity_limits_commands_per_window():
 
     # After cancelling one accepted order, the slot opens and the overflow window resets.
     mgr.cancel_order("blue", accepted[0].id)
-    key = (mgr.osys.orders[accepted[0].id].cell, wins[0][0])  # won't be in _order_pass anymore
+    _ = (mgr.osys.orders[accepted[0].id].cell, wins[0][0])  # won't be in _order_pass anymore
     # Pass booking decremented: capacity below MAX again.
     assert mgr.osys._pass_bookings.get(("ISR-EO-1", wins[0][0]), 0) == MAX_COMMANDS_PER_PASS - 1
 

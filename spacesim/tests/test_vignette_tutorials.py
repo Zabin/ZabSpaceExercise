@@ -671,7 +671,6 @@ def test_script_weather_blue():
 
 @pytest.mark.verifies("FR-11420")
 def test_script_weather_red():
-    holder = {}
     def s3(run, res, st):
         assert run.clock_min == 20 and run.obj() == {"track_blue": True}
     def s4(run, res, st):
@@ -807,7 +806,7 @@ def _menu(c, actor):
 
 @pytest.mark.browser
 @pytest.mark.verifies("FR-11420")
-def test_console_offers_the_verbs_and_menus_the_tutorial_steps_name(console):
+def test_console_offers_the_verbs_and_menus_the_tutorial_steps_name(console):  # noqa: F811
     c = console("mt-isr-sar")
     c.seat("blue")
     assert "isr.collect_now" in _menu(c, "SAR-1")
@@ -912,7 +911,7 @@ def test_blue_availability_objectives_measure_the_satellite_not_the_link(vid, ob
 
 @pytest.mark.browser
 @pytest.mark.verifies("FR-11420")
-def test_console_shows_the_blocked_previews_the_steps_describe(console):
+def test_console_shows_the_blocked_previews_the_steps_describe(console):  # noqa: F811
     """N3: Issue order is disabled with a red reason - not a 'REFUSED' result - and SIGINT-1 has no observe."""
     def preview(c, cell, actor, action, params=None, target=None):
         c.seat(cell)
@@ -947,7 +946,7 @@ def test_recovery_objective_flips_exactly_at_the_deadline_not_before():
 @pytest.mark.verifies("FR-11420")
 def test_recovery_seed_2_red_misses_and_there_is_nothing_to_recover():
     red, blue = _learn_pair(seed=2)
-    cy = red.do(2); red.do(3)
+    red.do(2); red.do(3)
     assert red.mgr.world.assets["ISR-EO-LEARN"].bus_state.mode == "nominal" and red.obj() == {"keep_safed": False}
     assert blue.do(4) == {"ok": False, "reason": "not_safed"}                       # Begin recovery has nothing to do
     _said(blue.steps[2], "Seed 2", "Red missed", "nothing to recover")

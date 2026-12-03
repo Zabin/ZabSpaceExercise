@@ -548,7 +548,6 @@ class SessionManager:
             self.sim.advance_to(target)
             self.world = self.sim.world
             wall_cost = _time.time() - wall_before
-            sim_advanced_s = (self.sim.clock.now - (target - int(elapsed_before * self._rate * 1_000_000) + self._sim_anchor + 0)) / 1e6
             # We measured wall_cost s of compute to advance the sim ahead.
             # If wall_cost >= ~0.5 * (catch-up interval), the next tick will
             # consistently fall further behind real time.
