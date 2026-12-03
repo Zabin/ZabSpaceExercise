@@ -9,9 +9,9 @@ from __future__ import annotations
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from spacesim.ui_web.server import create_app  # noqa: E402
+from spacesim.ui_web.server import create_app
 
 
 def _client() -> TestClient:

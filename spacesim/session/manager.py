@@ -1325,7 +1325,7 @@ class SessionManager:
                              f"{SessionManager.MAX_EVENTLOG_REPLAY_ENTRIES}")
         try:
             EventLog.model_validate(state["eventlog"])
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise ValueError(f"save key 'eventlog' is malformed: {exc}") from exc
         for key, need in (("pending", ("t", "kind")), ("orders", ("cell", "actor", "action")),
                           ("ssn_requests", ("id", "cell", "intent", "target", "regime", "priority"))):
@@ -1371,7 +1371,7 @@ class SessionManager:
         from spacesim.content.vignette import validate_vignette
         try:
             vig = Vignette.model_validate(state["content"])
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise ValueError(f"save content portion is not a valid vignette: {exc}") from exc
         problems = validate_vignette(vig)
         if problems:
@@ -1380,7 +1380,7 @@ class SessionManager:
         SessionManager._check_final_time_span(state["final_time"], vig)
         try:
             WorldState.model_validate(state["baseline"])
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise ValueError(f"save replay baseline is not a valid world: {exc}") from exc
 
     @classmethod

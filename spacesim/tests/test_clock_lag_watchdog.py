@@ -7,11 +7,11 @@ from __future__ import annotations
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from spacesim.content.vignette import load_vignette  # noqa: E402
-from spacesim.session.manager import SessionManager  # noqa: E402
-from spacesim.ui_web.server import create_app  # noqa: E402
+from spacesim.content.vignette import load_vignette
+from spacesim.session.manager import SessionManager
+from spacesim.ui_web.server import create_app
 
 pytestmark = pytest.mark.verifies("NFR-1300")
 

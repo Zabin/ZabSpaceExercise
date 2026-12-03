@@ -13,13 +13,13 @@ import numpy as np
 import pytest
 
 pytest.importorskip("sgp4")
-from sgp4.api import Satrec  # noqa: E402
+from sgp4.api import Satrec
 
-from spacesim.engine import simtime  # noqa: E402
-from spacesim.engine.geometry import R_EARTH_EQ, micros_to_jd  # noqa: E402
-from spacesim.engine.orbit import OrbitState, elements_to_rv  # noqa: E402
-from spacesim.engine.propagator import ModeratePropagator  # noqa: E402
-from spacesim.engine.tle_export import (  # noqa: E402
+from spacesim.engine import simtime
+from spacesim.engine.geometry import R_EARTH_EQ, micros_to_jd
+from spacesim.engine.orbit import OrbitState, elements_to_rv
+from spacesim.engine.propagator import ModeratePropagator
+from spacesim.engine.tle_export import (
     PLACEHOLDER_SATNUM, ROUND_TRIP_BOUND_M, state_to_tle, tle_identity,
 )
 

@@ -17,7 +17,7 @@ from spacesim.engine.orders import Order
 from spacesim.session.inprocess import InProcessSession
 
 STATIC = Path(__file__).resolve().parents[1] / "ui_web" / "static"
-from tle_helpers import in_epoch_tle  # noqa: E402 — IP-1086: a TLE valid at the 2030 exercise start
+from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
 _TLE1, _TLE2 = in_epoch_tle()
 _TLE2_B = "2 25544  97.6416 100.4627 0006703 130.5360 325.0288 15.09560570999999"
 

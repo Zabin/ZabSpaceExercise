@@ -10,7 +10,7 @@ from __future__ import annotations
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
 from spacesim.content.vignette import Vignette, load_vignette
 from spacesim.session.inprocess import InProcessSession

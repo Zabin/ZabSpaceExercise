@@ -20,7 +20,7 @@ from spacesim.session.inprocess import InProcessSession
 from spacesim.session.manager import SessionManager
 
 
-from tle_helpers import in_epoch_tle  # noqa: E402 — IP-1086: a TLE valid at the 2030 exercise start
+from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
 TLE1, TLE2 = in_epoch_tle()
 SHIPPED = [v["id"] for v in list_vignettes()]
 BASE = "leo-isr-denial"
