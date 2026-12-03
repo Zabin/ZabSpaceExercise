@@ -13,7 +13,6 @@ Engagement parameter additions (over the v1 baseline):
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 import numpy as np
 
