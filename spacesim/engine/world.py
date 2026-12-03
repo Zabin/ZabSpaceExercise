@@ -42,7 +42,7 @@ class WorldState(BaseModel):
     entities: dict[str, dict] = Field(default_factory=dict)
     counters: dict[str, int] = Field(default_factory=dict)
 
-    def copy_state(self) -> "WorldState":
+    def copy_state(self) -> WorldState:
         return self.model_copy(deep=True)
 
     def track_for(self, owner: str, obj: str) -> Track | None:

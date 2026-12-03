@@ -634,7 +634,7 @@ def test_the_console_asks_for_no_windows_of_a_sensor_and_no_observer_dry_run(con
     assert sat
     n0 = len([u for u in reqs if "/windows/" in u])
     c.page.evaluate(f"$('o-actor').value = '{sat}'; onActorChange()")
-    c.page.wait_for_function(f"1")        # let the request fire
+    c.page.wait_for_function("1")        # let the request fire
     c.page.wait_for_timeout(300)
     assert len([u for u in reqs if "/windows/" in u]) > n0
     # Observer: no dry-run is posted

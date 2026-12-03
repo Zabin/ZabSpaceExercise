@@ -105,7 +105,7 @@ def _persistence_estimate(altitude_km: Optional[float]) -> Optional[str]:
 
 
 class EffectResolver(Protocol):
-    def resolve(self, effect: EffectInstance, world: "WorldState", rng: SeededRng) -> EffectOutcome: ...
+    def resolve(self, effect: EffectInstance, world: WorldState, rng: SeededRng) -> EffectOutcome: ...
 
 
 _POSTURE_FACTOR = {"low": 1.25, "medium": 1.0, "high": 0.6}
@@ -142,7 +142,7 @@ class ModerateEffectResolver:
             return float(rule["confidence"])
         return None
 
-    def resolve(self, effect: EffectInstance, world: "WorldState", rng: SeededRng) -> EffectOutcome:
+    def resolve(self, effect: EffectInstance, world: WorldState, rng: SeededRng) -> EffectOutcome:
         target = world.assets.get(effect.target)
         if target is not None and target.health == "destroyed":
             return EffectOutcome(achieved_outcome="none", success=False)
@@ -215,7 +215,7 @@ class ModerateEffectResolver:
         side.append({"type": "attribution_signal", "to": _victim_cell(world, effect), "confidence": conf})
         return EffectOutcome(achieved_outcome=achieved, success=True, side_effects=side)
 
-    def _effective_probability(self, effect: EffectInstance, world: "WorldState") -> float:
+    def _effective_probability(self, effect: EffectInstance, world: WorldState) -> float:
         p = effect.success_prob
         target = world.assets.get(effect.target)
 
@@ -249,12 +249,12 @@ class ModerateEffectResolver:
         return max(0.0, min(1.0, p))
 
 
-def _victim_cell(world: "WorldState", effect: EffectInstance) -> str:
+def _victim_cell(world: WorldState, effect: EffectInstance) -> str:
     target = world.assets.get(effect.target)
     return target.owner if target is not None else "unknown"
 
 
-def is_link_denied(world: "WorldState", target_id: str, t: int, link: Optional[str] = None) -> bool:
+def is_link_denied(world: WorldState, target_id: str, t: int, link: Optional[str] = None) -> bool:
     """``link`` scopes the check to a single channel (``uplink``/``downlink``/``crosslink``);
     omitted, it matches any jammed link — back-compat for callers that predate §N9 scoping.
     """
@@ -265,7 +265,7 @@ def is_link_denied(world: "WorldState", target_id: str, t: int, link: Optional[s
     )
 
 
-def is_link_spoofed(world: "WorldState", target_id: str, t: int) -> bool:
+def is_link_spoofed(world: WorldState, target_id: str, t: int) -> bool:
     """FUTURE-WORK §10.C.14 — distinct from is_link_denied: the link stays up but the
     content (GPS fix, SATCOM uplink) is corrupt. Telemetry shows nominal RX power but
     an integrity flag goes red. The operator must detect spoofing through the integrity

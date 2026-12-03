@@ -1282,7 +1282,7 @@ class SessionManager:
                              f"({SessionManager.MAX_SAVE_SPAN_US // (86400 * 1_000_000)} days past the start epoch)")
 
     @staticmethod
-    def _eventlog_entry_count(log) -> "int | None":
+    def _eventlog_entry_count(log) -> int | None:
         """IP-1081 — entries in a save's event log, whichever shape carries them: a bare list, or
         the ``{"entries": [...]}`` object ``save_state`` writes. ``None`` = not countable."""
         if isinstance(log, list):
@@ -1384,7 +1384,7 @@ class SessionManager:
             raise ValueError(f"save replay baseline is not a valid world: {exc}") from exc
 
     @classmethod
-    def from_state(cls, state: dict) -> "SessionManager":
+    def from_state(cls, state: dict) -> SessionManager:
         from spacesim.content.vignette import load_vignette as _load
         from spacesim.engine.eventlog import EventLog
         from spacesim.version import simulator_version

@@ -61,7 +61,7 @@ class Asset(BaseModel):
             raise ValueError(f"ballistic_coeff_m2_kg must be a finite number > 0, got {bc!r}")
         return bc
 
-    def as_ground_site(self) -> "GroundSite":
+    def as_ground_site(self) -> GroundSite:
         if self.location is None:
             raise ValueError(f"asset {self.id} has no location")
         return GroundSite(id=self.id, location=self.location,
@@ -109,7 +109,7 @@ class Sensor(BaseModel):
     usable_phase_angle_deg: Optional[tuple[float, float]] = None
 
     @model_validator(mode="after")
-    def _check_usable_phase_angle(self) -> "Sensor":
+    def _check_usable_phase_angle(self) -> Sensor:
         """IP-1221 Design Decisions 4-5 — a malformed range, or one on a sensor that is not
         passive EO (``needs_lighting``), is rejected at load rather than misbehaving at run time."""
         rng = self.usable_phase_angle_deg
@@ -124,7 +124,7 @@ class Sensor(BaseModel):
         return self
 
     @model_validator(mode="after")
-    def _check_radar_beam_mode(self) -> "Sensor":
+    def _check_radar_beam_mode(self) -> Sensor:
         """IP-1222 Design Decision 3 (BL-0212) — a ground radar's declared ``beam_mode`` must name
         a ``BEAM_MODES["ground_radar"]`` entry (``fence``/``dish``). Other sensor kinds are not
         checked: their table depends on the dual-registered asset's payload type."""
