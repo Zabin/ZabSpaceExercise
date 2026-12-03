@@ -215,7 +215,7 @@ class PayloadState(BaseModel):
     pnt: Optional[PntParams] = None
 
     @model_validator(mode="after")
-    def _populate_typed_params(self) -> "PayloadState":
+    def _populate_typed_params(self) -> PayloadState:
         model = _TYPED_PARAM_MODELS.get(self.type)
         if model is not None and getattr(self, self.type) is None:
             setattr(self, self.type, model())

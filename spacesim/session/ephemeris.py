@@ -263,7 +263,7 @@ def quick_tle(world, cell: Optional[str], object_id: str) -> dict:
     }
 
 
-def truth_ephemeris(mgr, object_id: str, reference_id: str, t1: "int | str", t2: "int | str",
+def truth_ephemeris(mgr, object_id: str, reference_id: str, t1: int | str, t2: int | str,
                      interval_s: Optional[float] = None) -> list[dict]:
     """FR-7410 — ground-truth state vectors over a time span, ECI + RIC relative to
     ``reference_id``'s own ground-truth state. No-cell (White-Cell-only) per `FR-6220`."""
@@ -284,7 +284,7 @@ def truth_ephemeris(mgr, object_id: str, reference_id: str, t1: "int | str", t2:
     return rows
 
 
-def cell_observed_ephemeris(mgr, cell: str, object_id: str, reference_id: str, t1: "int | str", t2: "int | str",
+def cell_observed_ephemeris(mgr, cell: str, object_id: str, reference_id: str, t1: int | str, t2: int | str,
                              interval_s: Optional[float] = None) -> list[dict]:
     """FR-7420 — ``cell``'s own believed state vectors over a time span. A time T at which the
     cell holds no Track on ``object_id`` produces no row for that T (an empty result, never a
