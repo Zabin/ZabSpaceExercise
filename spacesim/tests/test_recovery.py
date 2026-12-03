@@ -10,7 +10,6 @@ from spacesim.engine.geometry import R_EARTH_EQ, ecef_to_geodetic, eci_to_ecef
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.propagator import ModeratePropagator
 from spacesim.engine.recovery import RecoverySystem
-from spacesim.engine.simtime import hours
 from spacesim.engine.simulation import Simulation
 from spacesim.engine.world import WorldState
 

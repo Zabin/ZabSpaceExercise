@@ -18,7 +18,6 @@ from fastapi.testclient import TestClient
 from spacesim.content.vignette import Vignette
 from spacesim.engine.custody import Track
 from spacesim.engine.orders import Order
-from spacesim.session.inprocess import InProcessSession
 from spacesim.session.manager import SessionManager
 from spacesim.ui_web.server import create_app
 

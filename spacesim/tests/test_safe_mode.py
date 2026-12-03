@@ -11,7 +11,7 @@ from spacesim.engine.geometry import R_EARTH_EQ
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.orders import Order, OrderSystem
 from spacesim.engine.rng import SeededRng
-from spacesim.engine.simtime import hours, minutes
+from spacesim.engine.simtime import hours
 from spacesim.engine.simulation import Simulation
 from spacesim.engine.world import WorldState
 

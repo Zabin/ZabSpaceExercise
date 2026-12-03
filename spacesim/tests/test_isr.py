@@ -14,7 +14,6 @@ import math
 import pytest
 
 from spacesim.engine.isr import (
-    BEAM_MODES,
     available_modes,
     beam_params,
     effective_gain,
@@ -476,7 +475,6 @@ def test_observe_applies_soc_drain():
 @pytest.mark.verifies("FR-1510")
 def test_observe_wide_area_less_drain_than_spotlight():
     from spacesim.engine.orders import Order
-    import copy
 
     world1 = _make_world_with_eo_satellite()
     sim1, osys1 = _sim_with_orders(world1)

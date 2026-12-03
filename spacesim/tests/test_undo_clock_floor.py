@@ -159,7 +159,6 @@ def test_undo_to_start_then_step_resumes_ticks():
 
 # 9
 def test_running_clock_reanchors_at_start_after_undo(monkeypatch):
-    import spacesim.session.manager as mod
     m = _mgr()
     _step_until_logged(m)
     m.set_clock(True)

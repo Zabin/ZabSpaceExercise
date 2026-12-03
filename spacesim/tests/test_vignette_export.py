@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from spacesim.content.vignette import Vignette, VignetteContext
+from spacesim.content.vignette import VignetteContext
 from spacesim.content.vignette_export import export_vignette, save_vignette
 from spacesim.engine.custody import Track
 from spacesim.engine.world import WorldState
