@@ -39,6 +39,12 @@ jobs:
         run: |
           python -m pip install ruff==0.17.6
           ruff check --exit-zero --statistics .
+      # Blocking lint (refactor packet C3): the rule families already cleaned fail the job. Keep the
+      # list in step with `extend-select` under [tool.ruff.lint] in pyproject.toml.
+      - name: Lint (ruff, enforced rules)
+        run: |
+          python -m pip install ruff==0.17.6
+          ruff check --select F401 .
       - name: Install Chromium for the browser tests
         run: python -m playwright install --with-deps chromium
       - name: Run the suite
