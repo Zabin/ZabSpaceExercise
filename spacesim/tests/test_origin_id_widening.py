@@ -36,7 +36,7 @@ def test_malformed_or_unknown_ids_still_rejected(baseline, bad):
 def test_baseline_reads_five_digit_headings(baseline):
     fr = baseline["FR"]
     assert {"FR-10110", "FR-10210"} <= fr
-    headings = set(re.findall(r"^#### (FR-11\d{3})\b", bi.FR_LEDGER.read_text("utf-8"), re.M))
+    headings = set(re.findall(r"^#### (FR-11\d{3})\b", bi.FR_LEDGER.read_text("utf-8"), re.MULTILINE))
     assert len(headings) == 7 and headings <= fr
     assert "FR-1110" in fr and "FR-5310" in fr
 

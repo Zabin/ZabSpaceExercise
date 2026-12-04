@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import math
 import re
-from typing import Union
 
 _INT = re.compile(r"-?[0-9]+")
 _ISO = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})"
@@ -32,7 +31,7 @@ def _month_len(y: int, m: int) -> int:
     return 30 if m in (4, 6, 9, 11) else 31
 
 
-def parse_span_bound(value: Union[int, str, None], name: str) -> int:
+def parse_span_bound(value: int | str | None, name: str) -> int:
     """Return ``value`` as integer microseconds of sim UTC, or raise ``ValueError`` naming ``name``."""
     if isinstance(value, bool):
         raise ValueError(f"{name}: a boolean is not a timestamp or integer microseconds")

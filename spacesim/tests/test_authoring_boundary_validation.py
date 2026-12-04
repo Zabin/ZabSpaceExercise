@@ -50,8 +50,8 @@ def c():
 
 
 def _kep(**kw):
-    o = dict(source="kepler", a_m=7_000_000.0, e=0.001, i_deg=51.0, raan_deg=10.0, argp_deg=0.0,
-             ta_deg=0.0, epoch=START)
+    o = {"source": "kepler", "a_m": 7_000_000.0, "e": 0.001, "i_deg": 51.0, "raan_deg": 10.0, "argp_deg": 0.0,
+         "ta_deg": 0.0, "epoch": START}
     o.update(kw)
     return o
 

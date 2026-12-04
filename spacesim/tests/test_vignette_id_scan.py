@@ -30,7 +30,7 @@ def folder(tmp_path, monkeypatch):
     root = tmp_path / "root"
     root.mkdir()
     monkeypatch.setattr(vmod, "VIGNETTE_DIR", root)
-    monkeypatch.setattr(vmod, "_configured_external_dirs", lambda: [])
+    monkeypatch.setattr(vmod, "_configured_external_dirs", list)
     for name in ("01-leo-isr-denial.yaml", "07-sda-custody-hunt.yaml"):
         shutil.copy(VIGNETTE_DIR / name, root / name)
     return root

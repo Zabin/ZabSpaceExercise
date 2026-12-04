@@ -8,7 +8,7 @@ roadmap. Skipped if Skyfield (or its bundled timescale) is unavailable offline.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -56,12 +56,12 @@ def test_tle_elevation_matches_skyfield_within_tolerance():
 
     epoch = _epoch_micros()
     worst = 0.0
-    for k in range(0, 181):  # every minute for 3 hours
+    for k in range(181):  # every minute for 3 hours
         micros = epoch + k * 60 * 1_000_000
         r, _ = prop.rv(orbit, micros)
         mine, _, _ = look_angles(SITE, r, micros)
 
-        dt = datetime.fromtimestamp(micros / 1e6, tz=timezone.utc)
+        dt = datetime.fromtimestamp(micros / 1e6, tz=UTC)
         alt, _, _ = (sat - site).at(ts.from_datetime(dt)).altaz()
         worst = max(worst, abs(mine - alt.degrees))
 

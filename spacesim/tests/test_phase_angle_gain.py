@@ -186,7 +186,7 @@ def test_ground_optical_gain_unchanged_inside_and_strictly_lower_outside():
     tgt_orbit = _leo(0.0)
     found = None
     # Search candidate sites under the target's ground track for one with an access window.
-    for k in range(0, 48):
+    for k in range(48):
         t = k * 15 * 60 * 1_000_000
         r, _ = PROP.rv(tgt_orbit, t)
         g = ecef_to_geodetic(eci_to_ecef(r, t))

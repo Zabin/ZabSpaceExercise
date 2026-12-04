@@ -10,8 +10,9 @@ results are cached per (actor, target, channel) until invalidated (e.g., on a ma
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, Optional
+from typing import Optional
 
 import numpy as np
 from pydantic import BaseModel

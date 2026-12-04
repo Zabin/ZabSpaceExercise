@@ -230,7 +230,7 @@ def test_failed_plan_leaves_no_state(mgr, monkeypatch, make):
 
 @pytest.mark.verifies("NFR-1600")
 def test_failed_cyber_plan_leaves_no_state(mgr, monkeypatch):
-    import spacesim.engine.cyber as cyber
+    from spacesim.engine import cyber
     before = _snapshot(mgr.osys)
 
     def boom(*a, **k):

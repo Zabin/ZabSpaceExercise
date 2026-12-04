@@ -154,12 +154,12 @@ def test_jam_denies_only_the_path_it_covers(kind, path, jam):
                                       ("isl_relay", "crosslink_relay")])
 def test_jam_window_bounds_pin_the_boundary_instants(kind, path, jam):
     # Inclusive at both ends: a jam ending exactly at, or starting exactly at, the execute instant denies.
-    world, *_ = _run_with(kind, path, jam, lambda t: dict(start=t, end=t))
+    world, *_ = _run_with(kind, path, jam, lambda t: {"start": t, "end": t})
     assert not _applied(world, kind)
     # Expired one microsecond before, or starting one microsecond after, never denies.
-    world, *_ = _run_with(kind, path, jam, lambda t: dict(start=t - 100, end=t - 1))
+    world, *_ = _run_with(kind, path, jam, lambda t: {"start": t - 100, "end": t - 1})
     assert _applied(world, kind)
-    world, *_ = _run_with(kind, path, jam, lambda t: dict(start=t + 1, end=t + 100))
+    world, *_ = _run_with(kind, path, jam, lambda t: {"start": t + 1, "end": t + 100})
     assert _applied(world, kind)
 
 
