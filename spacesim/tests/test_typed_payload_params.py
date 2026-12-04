@@ -8,6 +8,7 @@ generic key-value bag, never a mismatched sub-model populated by accident.
 from __future__ import annotations
 
 import pytest
+
 from spacesim.engine.bus import (
     IsrEoParams,
     IsrSarParams,

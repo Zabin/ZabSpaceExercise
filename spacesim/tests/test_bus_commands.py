@@ -9,6 +9,7 @@ change, re-validate at execution, and leave ``Simulation.replay()`` byte-identic
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.engine import telemetry as tel
 from spacesim.engine.bus import BusState, PayloadState, advance_bus, enter_safe_mode
@@ -607,7 +608,7 @@ def test_def_set_deception_mode_requires_payload():
 @pytest.mark.verifies("FS-105")
 def test_def_set_deception_mode_in_verb_set():
     """def.set_deception_mode is registered in DEFENSE_VERBS and can_issue accepts it."""
-    from spacesim.engine.buscommands import DEFENSE_VERBS, COMMAND_VERBS, can_issue
+    from spacesim.engine.buscommands import COMMAND_VERBS, DEFENSE_VERBS, can_issue
     assert "def.set_deception_mode" in DEFENSE_VERBS
     assert "def.set_deception_mode" in COMMAND_VERBS
     w = _sat_with_payload("isr_eo")

@@ -8,6 +8,7 @@ scoring logic itself (already exhaustively covered by ``test_assessment.py``).
 from __future__ import annotations
 
 import pytest
+
 from spacesim.session.research_export import RunRecord, export_csv, export_json
 from spacesim.tools.research_batch import run_batch
 

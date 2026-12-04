@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import pytest
-from spacesim.engine import Simulation, WorldState
-from spacesim.engine import simtime
+
+from spacesim.engine import Simulation, WorldState, simtime
 
 
 @pytest.mark.verifies("FR-1130")

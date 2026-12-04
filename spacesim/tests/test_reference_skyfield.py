@@ -12,9 +12,9 @@ from datetime import UTC, datetime
 
 import pytest
 
-from spacesim.engine.access import AccessProvider, Scene, COMMAND_UPLINK
+from spacesim.engine.access import COMMAND_UPLINK, AccessProvider, Scene
 from spacesim.engine.entities import GroundSite
-from spacesim.engine.geometry import GeoPoint, JD_UNIX_EPOCH, look_angles
+from spacesim.engine.geometry import JD_UNIX_EPOCH, GeoPoint, look_angles
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.propagator import ModeratePropagator
 

@@ -12,9 +12,13 @@ from pathlib import Path
 
 import yaml
 
-
 from spacesim.config import load_content_config
-from spacesim.content.vignette import Vignette, VignetteContext, _resolve_within_root, _validate_id
+from spacesim.content.vignette import (
+    Vignette,
+    VignetteContext,
+    _resolve_within_root,
+    _validate_id,
+)
 from spacesim.engine import simtime
 from spacesim.engine.world import WorldState
 from spacesim.version import simulator_version

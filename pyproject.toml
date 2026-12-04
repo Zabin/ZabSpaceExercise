@@ -48,10 +48,17 @@ target-version = "py311"   # matches requires-python
 # clean and enforced since C3d; it is not a default rule either. RUF059 (unused unpacked variable):
 # clean and enforced since C3e. FURB167, UP007, C408, UP017, UP035, PIE808, UP033, PIE807 and
 # PLR0402: clean and enforced since C3f (none is a default rule). UP045 (`Optional[X]` to `X | None`):
-# clean and enforced everywhere (engine included) since C3h. Keep this list and the CI step in step.
+# clean and enforced everywhere (engine included) since C3h. I001 (unsorted import block): clean and
+# enforced outside `spacesim/engine/` since C3i; the engine is exempt until C3j (see per-file-ignores
+# below). Keep this list and the CI step in step.
 extend-select = ["F401", "F841", "F811", "F541", "UP037", "RUF100", "RUF059",
                  "FURB167", "UP007", "C408", "UP017", "UP035", "PIE808", "UP033", "PIE807", "PLR0402",
-                 "UP045"]
+                 "UP045", "I001"]
+
+[tool.ruff.lint.per-file-ignores]
+# TEMPORARY (lint config, not a test allow-list): the 21 I001 findings in the engine are left to
+# packet C3j, which removes this entry. Do not add other entries.
+"spacesim/engine/**" = ["I001"]
 
 [tool.setuptools.packages.find]
 include = ["spacesim*"]

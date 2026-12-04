@@ -229,6 +229,7 @@ def test_rewind_to_after_the_edit_keeps_it():
 @pytest.fixture()
 def client_and_sid():
     from fastapi.testclient import TestClient
+
     from spacesim.session.inprocess import InProcessSession
     from spacesim.ui_web.server import create_app
     api = InProcessSession()

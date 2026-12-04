@@ -12,7 +12,6 @@ from fastapi.testclient import TestClient
 from spacesim.session.api import Ack
 from spacesim.ui_web.server import create_app
 
-
 W = {"cell": "white"}
 
 

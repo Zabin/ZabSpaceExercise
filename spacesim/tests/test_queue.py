@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.engine.orders import MAX_COMMANDS_PER_PASS, Order
 from spacesim.session.manager import SessionManager

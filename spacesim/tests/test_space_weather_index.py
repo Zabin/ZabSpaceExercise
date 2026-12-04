@@ -8,7 +8,11 @@ import math
 
 import pytest
 
-from spacesim.content.vignette import Vignette, VignetteValidationError, validate_vignette
+from spacesim.content.vignette import (
+    Vignette,
+    VignetteValidationError,
+    validate_vignette,
+)
 from spacesim.engine import perturbations as pt
 from spacesim.engine.orbit import R_EARTH_EQ
 from spacesim.session.manager import BUS_TICK_PERIOD_S, SessionManager
@@ -200,6 +204,7 @@ def test_load_refuses_non_physical_values(kwargs, where):
 @pytest.mark.verifies("FR-1230")
 def test_load_vignette_raises_validation_error(tmp_path, monkeypatch):
     import yaml
+
     from spacesim.content import vignette as vmod
     raw = _vig(series=[{"at_sim_s": 0, "kp": 12}]).model_dump()
     raw["id"] = "bad-sw"
@@ -228,6 +233,7 @@ def test_fire_inject_refuses_out_of_range_series_and_changes_nothing():
 @pytest.mark.verifies("FR-1230")
 def test_http_inject_with_out_of_range_series_is_400():
     from fastapi.testclient import TestClient
+
     from spacesim.session.inprocess import InProcessSession
     from spacesim.ui_web.server import create_app
     api = InProcessSession()

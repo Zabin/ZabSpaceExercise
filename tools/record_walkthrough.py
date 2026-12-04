@@ -17,7 +17,6 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "manual"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -71,7 +70,9 @@ def click_if(page, selector: str, timeout: int = 2000) -> bool:
 
 def find_chromium() -> str:
     """IP-1094 — newest chromium-*/chrome-linux*/chrome under PLAYWRIGHT_BROWSERS_PATH (default /opt/pw-browsers)."""
-    import glob, os, sys
+    import glob
+    import os
+    import sys
     root = os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or "/opt/pw-browsers"
     builds = []
     for p in glob.glob(os.path.join(root, "chromium-*", "chrome-linux*", "chrome")):

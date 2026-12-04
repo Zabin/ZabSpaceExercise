@@ -11,7 +11,6 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "spacesim.config.yaml"
 
 

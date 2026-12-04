@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import pytest
+
 from spacesim.version import simulator_version
 
 

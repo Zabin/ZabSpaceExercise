@@ -63,6 +63,7 @@ def test_read_only(api_sid):
 @pytest.fixture()
 def client(api_sid):
     from fastapi.testclient import TestClient
+
     from spacesim.ui_web.server import create_app
     api, sid, _mgr = api_sid
     return TestClient(create_app(api)), sid

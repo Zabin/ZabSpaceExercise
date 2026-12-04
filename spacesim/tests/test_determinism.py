@@ -8,8 +8,8 @@ roadmap this test must stay green forever.
 
 from __future__ import annotations
 
-from hypothesis import given, settings
 import pytest
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from spacesim.engine import SavedSession, Simulation, WorldState

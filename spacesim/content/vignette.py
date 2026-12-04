@@ -659,6 +659,7 @@ def _deadline(ctx: VignetteContext, metric: dict) -> int:
 
 def _range_km(world, a_id: str, b_id: str) -> float | None:
     import numpy as np
+
     from spacesim.engine.propagator import ModeratePropagator
     a, b = world.assets.get(a_id), world.assets.get(b_id)
     if a is None or b is None or a.orbit is None or b.orbit is None:

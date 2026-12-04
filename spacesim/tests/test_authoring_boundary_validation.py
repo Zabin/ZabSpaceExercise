@@ -15,6 +15,7 @@ import pytest
 pytest.importorskip("fastapi")
 import yaml
 from fastapi.testclient import TestClient
+from tle_helpers import in_epoch_tle
 
 from spacesim.content import vignette as vig_mod
 from spacesim.engine import simtime
@@ -22,7 +23,6 @@ from spacesim.engine.entities import Asset
 from spacesim.engine.orbit import OrbitState
 from spacesim.session import InProcessSession
 from spacesim.ui_web.server import create_app
-from tle_helpers import in_epoch_tle
 
 # A 2024-epoch TLE that SGP4 accepts at its own epoch (the pre-IP-1086 force-add proof) but cannot
 # propagate to the 2030 exercise start (sgp4 error code 1). The plain 2024 ISS TLE happens to

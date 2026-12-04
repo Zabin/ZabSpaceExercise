@@ -795,7 +795,13 @@ def test_script_recovery_failed_exploit_is_retried(seed):
 
 
 # -- the console really offers what the steps say (headless Chromium; skipped where absent) ----------------
-from spacesim.tests.test_browser_console_rules import console, server, pw_browser, browser_path, content  # noqa: F401
+from spacesim.tests.test_browser_console_rules import (  # noqa: F401
+    browser_path,
+    console,
+    content,
+    pw_browser,
+    server,
+)
 
 
 def _menu(c, actor):

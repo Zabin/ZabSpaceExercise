@@ -13,6 +13,7 @@ RNG is not restored. Replay does not reproduce such state either, so this is not
 from __future__ import annotations
 
 import pytest
+
 from spacesim.engine import SavedSession, Simulation, WorldState
 from spacesim.engine.simulation import replay
 

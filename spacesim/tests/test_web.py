@@ -169,7 +169,8 @@ def test_telemetry_series_count():
 def test_telemetry_series_route_matches_export_csv():
     """IP-1261 (BL-0170 scenario D, FR-2320 parity) — the live series route and the CSV export
     report the same value/status at every instant both sample; an anomaly is not back-dated."""
-    import csv, io
+    import csv
+    import io
     c = _client()
     sid = _new_session(c)
     c.post(f"/api/sessions/{sid}/clock?cell=white", json={"running": False})
@@ -222,7 +223,8 @@ def test_telemetry_export_csv_route_is_cell_scoped_like_telemetry():
     """IP-1260 (FR-2320) — /telemetry/{cell}/{asset}/export.csv mirrors /telemetry/{cell}/{asset}'s
     fog-of-war scoping (own assets only, White sees any; 404 otherwise), serializes CSV, clamps a
     partially out-of-range span and rejects a wholly out-of-range one (400)."""
-    import csv, io
+    import csv
+    import io
     c = _client()
     sid = _new_session(c)
     c.post(f"/api/sessions/{sid}/clock?cell=white", json={"running": False})
@@ -532,7 +534,9 @@ def test_draft_session_create_add_asset_and_save_as_vignette(tmp_path, monkeypat
     assert step.status_code == 400 and "draft" in step.json()["detail"]    # IP-1076: refusal is a 400
 
     # Force-add an asset the same way any session's asset entry already works.
-    from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
+    from tle_helpers import (
+        in_epoch_tle,  # IP-1086: a TLE valid at the 2030 exercise start
+    )
     tle1, tle2 = in_epoch_tle()
     ack = c.post(f"/api/sessions/{sid}/force/tle?cell=white",
                  json={"id": "HTTP-SAT", "line1": tle1, "line2": tle2, "owner": "blue"}).json()
@@ -558,7 +562,9 @@ def test_bulk_import_tle_route_end_to_end():
     """IP-1190 (FR-5220) — the new /force/bulk_import route, TLE format, end to end."""
     c = _client()
     sid = c.post("/api/sessions/draft", json={"title": "Bulk Import"}).json()["session"]
-    from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
+    from tle_helpers import (
+        in_epoch_tle,  # IP-1086: a TLE valid at the 2030 exercise start
+    )
     tle1, tle2 = in_epoch_tle()
     content = "\n".join(["HTTP-BULK-1", tle1, tle2])
     resp = c.post(f"/api/sessions/{sid}/force/bulk_import?cell=white",

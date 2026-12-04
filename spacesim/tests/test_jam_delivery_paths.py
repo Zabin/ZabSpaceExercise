@@ -22,7 +22,7 @@ from fastapi.testclient import TestClient
 from spacesim.engine.bus import BusState
 from spacesim.engine.effects import ActiveEffect, is_link_denied
 from spacesim.engine.entities import Asset, AssetResources
-from spacesim.engine.geometry import GeoPoint, R_EARTH_EQ, ecef_to_geodetic, eci_to_ecef
+from spacesim.engine.geometry import R_EARTH_EQ, GeoPoint, ecef_to_geodetic, eci_to_ecef
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.orders import Order, OrderSystem
 from spacesim.engine.propagator import ModeratePropagator

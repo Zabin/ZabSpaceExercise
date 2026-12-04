@@ -134,6 +134,7 @@ def content(tmp_path_factory):
 def server(content):
     import httpx
     import uvicorn
+
     from spacesim.ui_web.server import create_app
 
     s = socket.socket()

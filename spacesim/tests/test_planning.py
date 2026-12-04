@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import pytest
+
 from spacesim.engine.entities import Asset, AssetResources, Sensor
-from spacesim.engine.geometry import GeoPoint, R_EARTH_EQ, ecef_to_geodetic, eci_to_ecef
+from spacesim.engine.geometry import R_EARTH_EQ, GeoPoint, ecef_to_geodetic, eci_to_ecef
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.orders import Order, OrderSystem
 from spacesim.engine.propagator import ModeratePropagator
@@ -123,8 +124,8 @@ def test_sensor_bookings_reconstructed_after_rewind():
     Without reconstruction, rewinding past an executed observe would clear the booking and
     allow a second observe to be booked in the same window, violating sensor contention.
     """
+    from spacesim.content.vignette import build_world, load_vignette
     from spacesim.session.manager import SessionManager
-    from spacesim.content.vignette import load_vignette, build_world
 
     vig = load_vignette("leo-isr-denial")
     _world, _ctx = build_world(vig)

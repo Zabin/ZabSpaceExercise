@@ -14,6 +14,7 @@ These tests pin the corrected behaviour:
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.engine.bus import BusState, advance_bus
 from spacesim.engine.simtime import minutes

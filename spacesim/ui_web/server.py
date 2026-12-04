@@ -11,11 +11,10 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Literal
-
-import re
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import PlainTextResponse
@@ -24,10 +23,14 @@ from pydantic import BaseModel, field_validator
 
 from spacesim.engine.orders import Order
 from spacesim.session import ephemeris
-from spacesim.session.api import Ack, CellView, OrderAck
-from spacesim.session.inprocess import (PLAYBACK_REFUSED, InProcessSession, PlaybackSeatRefused,
-                                        playback_seat_decision)
 from spacesim.session.aar import PlaybackSession
+from spacesim.session.api import Ack, CellView, OrderAck
+from spacesim.session.inprocess import (
+    PLAYBACK_REFUSED,
+    InProcessSession,
+    PlaybackSeatRefused,
+    playback_seat_decision,
+)
 from spacesim.session.scene import SceneView
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -1039,7 +1042,8 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
             raise HTTPException(status_code=400, detail=str(exc))
         if rows is None:
             raise HTTPException(status_code=404, detail="no telemetry for this asset (fog/ownership)")
-        import csv, io
+        import csv
+        import io
         cols = ["t", "utc", "asset", "subsystem", "param", "value", "unit", "status"]
         buf = io.StringIO()
         w = csv.writer(buf)
@@ -1077,7 +1081,8 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
         rows = api.maneuver_ledger(sid, cell, asset)
         if rows is None:
             raise HTTPException(status_code=404, detail="no maneuver ledger for this asset (fog/ownership)")
-        import csv, io
+        import csv
+        import io
         buf = io.StringIO()
         w = csv.writer(buf)
         w.writerow(["t", "cost", "purpose_tag", "remaining_delta_v_ms"])

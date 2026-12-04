@@ -27,11 +27,14 @@ import sys
 import time
 import urllib.request
 
+
 # The Chromium that actually ships in this container. Playwright's bundled-revision lookup
 # fails ("Executable doesn't exist at .../chrome-headless-shell-..."), so pin the real one.
 def find_chromium() -> str:
     """IP-1094 — newest chromium-*/chrome-linux*/chrome under PLAYWRIGHT_BROWSERS_PATH (default /opt/pw-browsers)."""
-    import glob, os, sys
+    import glob
+    import os
+    import sys
     root = os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or "/opt/pw-browsers"
     builds = []
     for p in glob.glob(os.path.join(root, "chromium-*", "chrome-linux*", "chrome")):

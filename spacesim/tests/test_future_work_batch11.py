@@ -12,7 +12,6 @@ import pytest
 
 from spacesim.engine import cyber, engage, perturbations, sigint, sun
 
-
 # ---------------------------------------------------------------------------
 # Item 2 — engage targeting math
 # ---------------------------------------------------------------------------

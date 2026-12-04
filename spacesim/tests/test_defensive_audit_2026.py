@@ -32,6 +32,7 @@ import math
 import numpy as np
 import pytest
 
+
 # --------------------------------------------------------------------------- #
 # C2 — GEO regime classification.
 # --------------------------------------------------------------------------- #
@@ -163,6 +164,7 @@ def test_inject_message_text_round_trips_escaped():
 def _client():
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
+
     from spacesim.ui_web.server import create_app
     return TestClient(create_app())
 
@@ -229,7 +231,7 @@ def test_load_vignette_rejects_path_traversal(bad_id: str):
 
 @pytest.mark.verifies("NFR-3700")
 def test_load_vignette_rejects_absolute_path():
-    from spacesim.content.vignette import load_vignette, VIGNETTE_DIR
+    from spacesim.content.vignette import VIGNETTE_DIR, load_vignette
     # Even pointing at a legitimate file inside VIGNETTE_DIR by absolute path
     # is rejected — the loader takes ids, not paths.
     legit = str(next(VIGNETTE_DIR.glob("*.yaml")))
