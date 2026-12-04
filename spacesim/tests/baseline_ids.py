@@ -55,12 +55,12 @@ def _need(ids: set[str], ledger: Path, what: str) -> set[str]:
 
 
 def load_baseline() -> dict[str, set[str]]:
-    fr = _need(set(re.findall(rf"^#### ({FR_ID})\b", _before_candidates(FR_LEDGER.read_text("utf-8")), re.M)),
+    fr = _need(set(re.findall(rf"^#### ({FR_ID})\b", _before_candidates(FR_LEDGER.read_text("utf-8")), re.MULTILINE)),
                FR_LEDGER, "FR")
-    nfr = _need(set(re.findall(r"^- \*\*(NFR-\d{4})\b", _before_candidates(NFR_LEDGER.read_text("utf-8")), re.M)),
+    nfr = _need(set(re.findall(r"^- \*\*(NFR-\d{4})\b", _before_candidates(NFR_LEDGER.read_text("utf-8")), re.MULTILINE)),
                 NFR_LEDGER, "NFR")
-    fs = _need(set(re.findall(r"^\| \[(FS-\d{3,4})\]", FS_LEDGER.read_text("utf-8"), re.M)), FS_LEDGER, "FS")
-    ip = _need(set(re.findall(r"^\| \[(IP-\d{4})\]", IP_LEDGER.read_text("utf-8"), re.M)), IP_LEDGER, "IP")
+    fs = _need(set(re.findall(r"^\| \[(FS-\d{3,4})\]", FS_LEDGER.read_text("utf-8"), re.MULTILINE)), FS_LEDGER, "FS")
+    ip = _need(set(re.findall(r"^\| \[(IP-\d{4})\]", IP_LEDGER.read_text("utf-8"), re.MULTILINE)), IP_LEDGER, "IP")
     return {"FR": fr, "NFR": nfr, "FS": fs, "IP": ip}
 
 

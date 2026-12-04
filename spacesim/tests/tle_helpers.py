@@ -7,7 +7,7 @@ that module), so tests that need *a* valid TLE keep their assertions unchanged.
 """
 from __future__ import annotations
 
-from functools import lru_cache
+from functools import cache
 
 import numpy as np
 
@@ -18,7 +18,7 @@ from spacesim.engine.tle_export import state_to_tle
 DEFAULT_EPOCH_ISO = "2030-03-15T06:00:00Z"
 
 
-@lru_cache(maxsize=None)
+@cache
 def in_epoch_tle(epoch_iso: str = DEFAULT_EPOCH_ISO, satnum: int = 25544,
                  raan_deg: float = 247.4627, ta_deg: float = 325.0288) -> tuple[str, str]:
     """``(line1, line2)`` of an ISS-like (a=6 786 km, i=51.64 deg) TLE with epoch ``epoch_iso``."""

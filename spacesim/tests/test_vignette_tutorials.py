@@ -176,8 +176,8 @@ def test_08_capstone_blue_isr_and_red_cyber():
 # 2026-10-25, release-candidate-1 assessment N2).
 
 _TB = "training-basics"
-_RADAR_OBS = dict(actor="RADAR-TRN", action="observe", target="RED-TGT",
-                  params={"intent": "characterize", "classification": "hostile"})
+_RADAR_OBS = {"actor": "RADAR-TRN", "action": "observe", "target": "RED-TGT",
+              "params": {"intent": "characterize", "classification": "hostile"}}
 
 
 def _tb_steps(side):
@@ -232,8 +232,8 @@ def test_tb_red_script_jam_always_denies_cyber_is_chance_based_and_retryable(see
     jam = _issue(mgr, "red", actor="JAM-TRN", action="jam", target="ISR-EO-1",
                  params={"modulation": "barrage", "power_w": 200.0})
     assert jam.status == "queued"
-    cyber = dict(actor="RED-CYBER", action="cyber", target="ISR-EO-1",
-                 params={"vector": "ground_modem", "payload": "seize_c2"})
+    cyber = {"actor": "RED-CYBER", "action": "cyber", "target": "ISR-EO-1",
+                 "params": {"vector": "ground_modem", "payload": "seize_c2"}}
     cy = _issue(mgr, "red", **cyber)
     assert cy.status == "queued" and cy.earliest_window is None
     for _ in range(8):        # the documented remedy for a failed attempt: re-issue
@@ -275,7 +275,7 @@ def test_every_roe_note_agrees_with_the_cyber_default(vid):
         return
     for cell, brief in (vig.intro_brief or {}).items():
         note = (brief or {}).get("roe_note", "")
-        assert not re.search(r"cyber\s+(is\s+)?(off|disabled|not authori[sz]ed)", note, re.I), \
+        assert not re.search(r"cyber\s+(is\s+)?(off|disabled|not authori[sz]ed)", note, re.IGNORECASE), \
             f"{vid}.{cell}: roe_note says cyber off but cyber_authorized defaults true: {note!r}"
 
 
@@ -963,7 +963,7 @@ def test_coa_md_kill_is_chance_based_and_the_documented_order_hits_on_seed_1(vid
         mgr = _mgr(vid) if seed == 1 else SessionManager(load_vignette(vid), seed=seed)
         if seed != 1:
             mgr.start()
-        cy = dict(actor="RED-CYBER", action="cyber", target=cyber_tgt, params={"vector": "ground_modem", "payload": "seize_c2"})
+        cy = {"actor": "RED-CYBER", "action": "cyber", "target": cyber_tgt, "params": {"vector": "ground_modem", "payload": "seize_c2"}}
         if cyber_first:
             _issue(mgr, "red", **cy)
         ob = _issue(mgr, "red", actor="RED-RADAR", action="observe", target=tgt, params=_TRACK)

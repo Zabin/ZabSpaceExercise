@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import io
 import math
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Optional
 
 import numpy as np
@@ -362,7 +362,7 @@ def write_oem(rows: list[dict], object_id: str) -> str:
     stop = _ccsds_epoch(rows[-1]["t"]) if rows else ""
     lines = [
         "CCSDS_OEM_VERS = 2.0",
-        f"CREATION_DATE = {datetime.now(timezone.utc).isoformat().replace('+00:00', '')}",
+        f"CREATION_DATE = {datetime.now(UTC).isoformat().replace('+00:00', '')}",
         "ORIGINATOR = spacesim",
         "",
         "META_START",

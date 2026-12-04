@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 import threading
 import time as _time
-from typing import Literal, Optional, Union
+from typing import Literal, Optional
 
 from spacesim.content.vignette import Vignette, build_world, evaluate_objectives
 from spacesim.engine import telemetry
@@ -1578,8 +1578,8 @@ class SessionManager:
             points.reverse()
         return {"asset": asset_id, "param": param, "nominal": nominal, "points": points}
 
-    def telemetry_export(self, cell: str, asset_id: str, t1: Optional[Union[int, str]] = None,
-                         t2: Optional[Union[int, str]] = None,
+    def telemetry_export(self, cell: str, asset_id: str, t1: Optional[int | str] = None,
+                         t2: Optional[int | str] = None,
                          interval_s: Optional[float] = None) -> Optional[list[dict]]:
         """IP-1260 (FR-2320) — the requesting cell's telemetry for one asset over a sim-time span,
         as flat rows (one per sampled instant x parameter) for CSV export.

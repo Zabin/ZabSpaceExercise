@@ -21,7 +21,7 @@ def _app_js() -> str:
 
 
 def _verb_role(src: str) -> dict[str, str]:
-    block = re.search(r"const VERB_ROLE = \{(.*?)\n\};", src, re.S)
+    block = re.search(r"const VERB_ROLE = \{(.*?)\n\};", src, re.DOTALL)
     assert block, "VERB_ROLE block not found in app.js"
     return dict(re.findall(r'"?([\w.]+)"?\s*:\s*"(\w+)"', block.group(1)))
 
@@ -41,9 +41,9 @@ def test_19_every_dotted_client_verb_tag_equals_the_server_scope():
 
 def test_20_the_client_carries_the_operator_seat_through_compose_reasons_and_markup():
     src = _app_js()
-    compose = re.search(r"function composeBody\(\) \{(.*?)\n\}\n", src, re.S)
+    compose = re.search(r"function composeBody\(\) \{(.*?)\n\}\n", src, re.DOTALL)
     assert compose and "seat" in compose.group(1)
-    tips = re.search(r"const REASON_TIPS = \{(.*?)\n\};", src, re.S).group(1)
+    tips = re.search(r"const REASON_TIPS = \{(.*?)\n\};", src, re.DOTALL).group(1)
     assert "role_scope_not_assigned" in tips and "role_scope_out_of_scope" in tips
     assert 'id="o-seat"' in (STATIC / "index.html").read_text(encoding="utf-8")
 
@@ -54,7 +54,7 @@ def test_drill_down_and_evade_paths_carry_the_asset_id_and_the_operator_seat():
     assert re.search(r"verbsForSubsystem\(a, sub, assetId\)", src)
     assert re.search(r"function verbsForSubsystem\(a, sub, id\) \{\s*return actionsFor\(a, id\)", src)
     # L-2: the conjunction "Evade" quick action sends the operator seat like every other order path
-    evade = re.search(r"data-evade\]\"\)\.forEach(.*?)\} catch", src, re.S)
+    evade = re.search(r"data-evade\]\"\)\.forEach(.*?)\} catch", src, re.DOTALL)
     assert evade and "seat" in evade.group(1)
     # M-2: the client asks for its own seat's scope with its console seat
     assert re.search(r"roles/scope\?seat=.*cell=", src)

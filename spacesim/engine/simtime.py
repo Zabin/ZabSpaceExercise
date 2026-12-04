@@ -11,7 +11,7 @@ are given, so they are safe inside the deterministic core.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 MICROS_PER_SECOND = 1_000_000
 
@@ -33,12 +33,12 @@ def from_iso(iso: str) -> int:
     """Parse an ISO-8601 instant into microseconds since the epoch (assumes UTC if naive)."""
     dt = datetime.fromisoformat(iso)
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=UTC)
     return round(dt.timestamp() * MICROS_PER_SECOND)
 
 
 def to_iso(micros: int) -> str:
     """Render microseconds since the epoch as an ISO-8601 UTC string (exact, no float drift)."""
     secs, micro = divmod(micros, MICROS_PER_SECOND)
-    dt = datetime.fromtimestamp(secs, tz=timezone.utc).replace(microsecond=micro)
+    dt = datetime.fromtimestamp(secs, tz=UTC).replace(microsecond=micro)
     return dt.isoformat()

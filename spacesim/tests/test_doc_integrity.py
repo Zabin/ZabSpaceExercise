@@ -93,7 +93,7 @@ def link_keys(root: Path) -> set[str]:
 
 # -- check 2: retired documents are deleted, declared, and named by no live document (NFR-3810) -
 RETIRED_HEADING = re.compile(r"^##\s+Retired documents\s*$")
-RETIRED_LOOSE = re.compile(r"^\s*#{1,6}\s*retired\s+documents\s*$", re.I)     # looks like it; must be exact
+RETIRED_LOOSE = re.compile(r"^\s*#{1,6}\s*retired\s+documents\s*$", re.IGNORECASE)     # looks like it; must be exact
 MD_LINK_CELL = re.compile(r"^\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)$")
 NO_ID = {"", "-", "–", "—", "n/a", "na", "none", "tbd", "?"}
 ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -342,7 +342,7 @@ def fs_statuses(root: Path) -> tuple[dict[str, str], dict[str, str]]:
         idx[m.group(1)] = _fs_word(cells[3])
         spec = root / "docs/features" / m.group(2)
         if spec.exists():
-            sm = re.search(r"^> \*\*Status:\*\*\s*(.+)$", spec.read_text(encoding="utf-8"), re.M)
+            sm = re.search(r"^> \*\*Status:\*\*\s*(.+)$", spec.read_text(encoding="utf-8"), re.MULTILINE)
             if sm:
                 hdr[m.group(1)] = _fs_word(sm.group(1))
     if not idx:
