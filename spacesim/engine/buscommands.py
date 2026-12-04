@@ -277,7 +277,7 @@ def apply_command(world, actor_id: str, verb: str, params: dict, now: int) -> tu
             signal = "M-code"
         p.detail["flex_power_on"] = on
         p.detail["flex_power_signal"] = signal
-        if "region" in params and params["region"]:
+        if params.get("region"):
             p.detail["flex_power_region"] = params["region"]
         # The protective effect is encoded as integrity_mode so the existing telemetry /
         # objective surface (which already reads integrity_mode for spoof-resistance

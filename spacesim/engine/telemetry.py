@@ -204,8 +204,7 @@ def sample(world, asset_id: str, param_id: str, t: int, seed: int, nominal: bool
 
 def series(world, asset_id: str, param_id: str, t0: int, t1: int, n: int, seed: int,
            nominal: bool = False) -> list[dict]:
-    if n < 2:
-        n = 2
+    n = max(n, 2)
     step = (t1 - t0) / (n - 1)
     out = []
     for i in range(n):

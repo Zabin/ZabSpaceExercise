@@ -12,5 +12,15 @@ from spacesim.session.manager import SessionManager
 from spacesim.session.redai import RedDoctrine
 from spacesim.session.scene import SceneView, build_scene
 
-__all__ = ["Ack", "CellView", "OrderAck", "SessionAPI", "CellController", "InProcessSession",
-           "SessionManager", "RedDoctrine", "SceneView", "build_scene"]
+__all__ = [
+    "Ack",
+    "CellController",
+    "CellView",
+    "InProcessSession",
+    "OrderAck",
+    "RedDoctrine",
+    "SceneView",
+    "SessionAPI",
+    "SessionManager",
+    "build_scene",
+]

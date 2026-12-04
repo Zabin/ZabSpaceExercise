@@ -49,7 +49,7 @@ jobs:
         run: |
           python -m pip install ruff==0.17.6
           ruff check --exit-zero --output-format concise . | tee ruff.out
-          ! grep -E '^[^ ]+:[0-9]+:[0-9]+: (F401|F841|F811|F541|UP037|RUF100|RUF059|FURB167|UP007|C408|UP017|UP035|PIE808|UP033|PIE807|PLR0402|UP045|I001) ' ruff.out
+          ! grep -E '^[^ ]+:[0-9]+:[0-9]+: (F401|F841|F811|F541|UP037|RUF100|RUF059|FURB167|UP007|C408|UP017|UP035|PIE808|UP033|PIE807|PLR0402|UP045|I001|RUF022|RUF019|RET501|PLR1730|UP031|EXE001|FLY002|SIM102|SIM114|SIM103|SIM401) ' ruff.out
       - name: Install Chromium for the browser tests
         run: python -m playwright install --with-deps chromium
       - name: Run the suite

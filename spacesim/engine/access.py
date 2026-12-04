@@ -261,9 +261,7 @@ class AccessProvider:
                     return False
                 if not _has_line_of_sight(r_s, r_t):
                     return False
-                if sensor.needs_lighting and not is_sunlit(r_t, t):
-                    return False
-                return True
+                return not (sensor.needs_lighting and not is_sunlit(r_t, t))
 
             def quality(t: int) -> float:
                 if sensor.max_range_m:
@@ -306,10 +304,8 @@ class AccessProvider:
                     return False
             # IP-1220 (FR-1620) — reject when the Sun falls inside the declared exclusion cone
             # around the target line of sight, after the existing lighting check.
-            if sensor.exclusion_angle_deg is not None:
-                if _sun_exclusion_angle_deg(t, r_t) < sensor.exclusion_angle_deg:
-                    return False
-            return True
+            return not (sensor.exclusion_angle_deg is not None
+                        and _sun_exclusion_angle_deg(t, r_t) < sensor.exclusion_angle_deg)
 
         def quality(t: int) -> float:
             el, _, _ = look_angles(sensor.location, sat_r(t), t)

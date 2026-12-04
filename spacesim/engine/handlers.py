@@ -41,7 +41,6 @@ def _handler_error(world: WorldState, payload: dict, rng: SeededRng) -> None:
     Deliberately a no-op: the failed event's partial effects were rolled back, so replaying the
     record must change nothing. The payload (``failed_kind``, ``failed_payload``, ``error_type``,
     ``error``) exists only so the event log and the AAR show what failed."""
-    return None
 
 
 DEFAULT_HANDLERS: dict[str, EventHandler] = {

@@ -49,10 +49,14 @@ target-version = "py311"   # matches requires-python
 # clean and enforced since C3e. FURB167, UP007, C408, UP017, UP035, PIE808, UP033, PIE807 and
 # PLR0402: clean and enforced since C3f (none is a default rule). UP045 (`Optional[X]` to `X | None`):
 # clean and enforced everywhere (engine included) since C3h. I001 (unsorted import block): clean and
-# enforced everywhere (engine included) since C3j. Keep this list and the CI step in step.
+# enforced everywhere (engine included) since C3j. RUF022, RUF019, RET501, PLR1730, UP031, EXE001,
+# FLY002, SIM102, SIM114, SIM103 and SIM401: clean and enforced since C3k (none is a default rule).
+# Keep this list and the CI step in step.
 extend-select = ["F401", "F841", "F811", "F541", "UP037", "RUF100", "RUF059",
                  "FURB167", "UP007", "C408", "UP017", "UP035", "PIE808", "UP033", "PIE807", "PLR0402",
-                 "UP045", "I001"]
+                 "UP045", "I001",
+                 "RUF022", "RUF019", "RET501", "PLR1730", "UP031", "EXE001", "FLY002", "SIM102",
+                 "SIM114", "SIM103", "SIM401"]
 
 [tool.setuptools.packages.find]
 include = ["spacesim*"]

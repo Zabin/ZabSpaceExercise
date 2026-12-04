@@ -59,7 +59,7 @@ CONFIG_ROUTES = {
     "inject": ("inject", {"inject": "commercial_imagery_leak"}),
     "force/tle": ("force/tle", {"id": "WO-TLE-1", "line1": TLE1, "line2": TLE2}),
     "force/bulk_import": ("force/bulk_import", {
-        "format": "tle", "content": "\n".join(["WO-BULK-1", TLE1, TLE2]),
+        "format": "tle", "content": f"WO-BULK-1\n{TLE1}\n{TLE2}",
         "assignments": {"WO-BULK-1": {"asset_id": "WO-BULK-1", "owner": "blue"}}}),
     "force/ground": ("force/ground", {"id": "WO-GND-1", "lat_deg": 10.0, "lon_deg": 20.0}),
 }
