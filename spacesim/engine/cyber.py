@@ -16,7 +16,6 @@ Payloads (what the access does):
 """
 from __future__ import annotations
 
-from typing import Optional
 
 
 VECTORS: dict[str, dict] = {
@@ -51,17 +50,17 @@ PAYLOADS: dict[str, dict] = {
 POSTURE_FACTORS = {"low": 1.25, "medium": 1.00, "high": 0.65}
 
 
-def vector_params(v: Optional[str]) -> tuple[dict, str]:
+def vector_params(v: str | None) -> tuple[dict, str]:
     name = v if (v and v in VECTORS) else "rf"
     return dict(VECTORS[name]), name
 
 
-def payload_params(p: Optional[str]) -> tuple[dict, str]:
+def payload_params(p: str | None) -> tuple[dict, str]:
     name = p if (p and p in PAYLOADS) else "data_exfil"
     return dict(PAYLOADS[name]), name
 
 
-def effective_success(vector: Optional[str], target_posture: str = "medium",
+def effective_success(vector: str | None, target_posture: str = "medium",
                        dwell_s: float = 0.0) -> float:
     """Probability the access succeeds given vector × posture × dwell time."""
     vp, _ = vector_params(vector)
@@ -71,7 +70,7 @@ def effective_success(vector: Optional[str], target_posture: str = "medium",
     return max(0.0, min(0.99, base + dwell_bonus))
 
 
-def attribution_score(vector: Optional[str], dwell_s: float = 0.0,
+def attribution_score(vector: str | None, dwell_s: float = 0.0,
                        persistence_h: float = 0.0) -> dict:
     """Compute (attribution risk, detect probability) — high attribution = easier to blame.
 

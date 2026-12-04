@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
 
@@ -60,7 +59,7 @@ MAX_COMMANDS_PER_PASS = 4
 OBSERVE_NUMERIC_PARAMS = ("look_angle_deg", "duration_s", "gain")
 
 
-def _requested_beam_mode(params: dict) -> Optional[str]:
+def _requested_beam_mode(params: dict) -> str | None:
     """IP-1223 — the beam mode an observe order explicitly requests, or None for no request
     (absent, ``None``, empty, or ``auto``: the sensor's own mode applies)."""
     mode = params.get("beam_mode")
@@ -180,13 +179,13 @@ class Order:
     cell: str                 # issuing cell: blue|red
     actor: str                # asset or sensor id taking the action
     action: str               # jam|engage|observe|maneuver|cyber
-    target: Optional[str] = None
+    target: str | None = None
     params: dict = field(default_factory=dict)
     issued_at: int = 0
-    earliest_window: Optional[tuple[int, int]] = None
-    delivery_path: Optional[str] = None  # ground_uplink | isl_relay | stored_program | sensor_collect
+    earliest_window: tuple[int, int] | None = None
+    delivery_path: str | None = None  # ground_uplink | isl_relay | stored_program | sensor_collect
     status: str = "draft"     # draft|queued|rejected|cancelled|executed
-    fail_reason: Optional[str] = None
+    fail_reason: str | None = None
     id: str = ""
 
 
@@ -207,12 +206,12 @@ class OrderSystem:
     def __init__(
         self,
         sim,
-        roe: Optional[dict] = None,
-        resolver: Optional[ModerateEffectResolver] = None,
-        access_config: Optional[AccessConfig] = None,
+        roe: dict | None = None,
+        resolver: ModerateEffectResolver | None = None,
+        access_config: AccessConfig | None = None,
         horizon_s: float = 24 * 3600,
         wq_threshold: float = WEAPONS_QUALITY_THRESHOLD,
-        gating_rules: Optional[list[dict]] = None,
+        gating_rules: list[dict] | None = None,
     ) -> None:
         self.sim = sim
         self.world: WorldState = sim.world
@@ -300,7 +299,7 @@ class OrderSystem:
 
         self._continue_plan(order, commit)
 
-    def _order_classification(self, order: Order) -> tuple[str, Optional[str]]:
+    def _order_classification(self, order: Order) -> tuple[str, str | None]:
         """IP-1270 Design Decision 1 — the shared effect-classification enumeration this
         package's own gating rules AND IP-1290's per-class detectability settings both consume:
         order action type crossed with the five-D's reversibility category, where determinable at
@@ -311,7 +310,7 @@ class OrderSystem:
         category = {"engage": "destroy", "jam": "deny"}.get(order.action)
         return order.action, category
 
-    def _matching_gate(self, order: Order) -> Optional[dict]:
+    def _matching_gate(self, order: Order) -> dict | None:
         action_type, category = self._order_classification(order)
         for rule in self.gating_rules:
             rt, rc = rule.get("action_type"), rule.get("reversibility_category")
@@ -451,7 +450,7 @@ class OrderSystem:
         if commit:
             self.sim.schedule(win.start, kind, data, actor=order.cell, tag=order.id)
 
-    def _release_bookings_on_execute(self, order_id: Optional[str]) -> None:
+    def _release_bookings_on_execute(self, order_id: str | None) -> None:
         """Pop pass / sensor booking entries for an order that just executed.
 
         Symmetric with cancel() so the booking dicts don't grow without bound
@@ -546,8 +545,8 @@ class OrderSystem:
                 self._order_pass[order.id] = key
             self.sim.schedule(win.start, kind, data, actor=order.cell, tag=order.id)
 
-    def _best_isl_window(self, ap: AccessProvider, cell: str, actor: str, now: int) -> Optional[AccessWindow]:
-        best: Optional[AccessWindow] = None
+    def _best_isl_window(self, ap: AccessProvider, cell: str, actor: str, now: int) -> AccessWindow | None:
+        best: AccessWindow | None = None
         for rid, relay in self.world.assets.items():
             if rid == actor or relay.owner != cell or not relay.isl_capable or relay.orbit is None:
                 continue
@@ -567,7 +566,7 @@ class OrderSystem:
             order.status = "rejected"
             order.fail_reason = "requires_cue"
             return
-        chosen: Optional[tuple[str, AccessWindow]] = None
+        chosen: tuple[str, AccessWindow] | None = None
         windows_found = False
         for sid in sensor_ids:
             wins = ap.windows(sid, order.target or "", SENSOR_OBSERVATION, now, now + self.horizon)
@@ -651,7 +650,7 @@ class OrderSystem:
     def _contended(self, sid: str, start: int, end: int) -> bool:
         return any(not (end <= b0 or start >= b1) for (b0, b1) in self._sensor_bookings.get(sid, []))
 
-    def _resolve_sensor_id(self, actor: str) -> Optional[str]:
+    def _resolve_sensor_id(self, actor: str) -> str | None:
         """IP-1220 (FR-1660) — resolve either a sensor's own id or its host_asset_id to the
         actual sensor id, so an observe order naming either identifier is treated identically."""
         if actor in self.world.sensors:
@@ -755,7 +754,7 @@ class OrderSystem:
             return order.params["via"], order.actor   # uplink/downlink: station <-> satellite
         return order.actor, order.target or ""
 
-    def _next_window(self, order: Order, channel: str) -> Optional[AccessWindow]:
+    def _next_window(self, order: Order, channel: str) -> AccessWindow | None:
         ap = AccessProvider(scene_from_world(self.world), propagator=self.prop, config=self.access_config)
         a, t = self._window_endpoints(order)
         now = self.sim.clock.now
@@ -763,7 +762,7 @@ class OrderSystem:
         return wins[0] if wins else None
 
     # -- execution payloads ----------------------------------------------------
-    def _observation_phase_angle_deg(self, sensor, target_id: Optional[str], t: int) -> Optional[float]:
+    def _observation_phase_angle_deg(self, sensor, target_id: str | None, t: int) -> float | None:
         """IP-1221 (FR-1670, Design Decision 2) — the Sun-target-sensor phase angle at ``t`` from
         true positions, via the one shared ``engine/sun.py::cats_phase_angle_deg`` (BL-0152).
         Observer = ground site (ground sensor), host Asset's orbit (hosted, FR-1660 rule), else the
@@ -802,7 +801,7 @@ class OrderSystem:
         return {"delivery_path": path, "relay": win.actor if path == "isl_relay" else None}
 
     @staticmethod
-    def _delivery_jammed(world: WorldState, payload: dict) -> Optional[str]:
+    def _delivery_jammed(world: WorldState, payload: dict) -> str | None:
         """IP-1085 (FR-1440) — the jammed link on this payload's delivery path at ``world.now``, else None.
 
         ``stored_program`` runs onboard (no link); ``isl_relay`` needs the crosslink on the actor and
@@ -1002,7 +1001,7 @@ class OrderSystem:
                        phase_angle_deg=phase_deg, usable_phase_range=usable_range if phase_deg is not None else None)
 
             # Compute footprint polygon from the actor's current orbit position + heading.
-            footprint: Optional[list] = None
+            footprint: list | None = None
             if actor_orbit is not None:
                 from spacesim.engine.geometry import eci_to_ecef, ecef_to_geodetic
                 r, _ = self.prop.rv(actor_orbit, self.world.now)

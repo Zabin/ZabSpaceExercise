@@ -10,7 +10,6 @@ scheduled events at real command-uplink windows, so the whole chain is determini
 
 from __future__ import annotations
 
-from typing import Optional
 
 from spacesim.engine.access import AccessConfig, AccessProvider, COMMAND_UPLINK
 from spacesim.engine.bus import exit_safe_mode, refresh_ground_view
@@ -27,7 +26,7 @@ class RecoverySystem:
         sim,
         difficulty: str = "realistic",
         root_cause_persists: bool = True,
-        access_config: Optional[AccessConfig] = None,
+        access_config: AccessConfig | None = None,
     ) -> None:
         self.sim = sim
         self.prop = ModeratePropagator()

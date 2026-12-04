@@ -10,7 +10,6 @@ Reference: Vallado §8 (perturbations), Curtis §10 (drag and third-body).
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 import numpy as np
 
@@ -208,7 +207,7 @@ def f_geo(kp: float) -> float:
     return _interp(_F_GEO_ANCHORS, kp)
 
 
-def index_in_effect(series: Optional[list], t: int, key: str) -> Optional[float]:
+def index_in_effect(series: list | None, t: int, key: str) -> float | None:
     """The step-held value of index ``key`` at sim time ``t``: the latest entry at or before ``t``
     that carries ``key``, else ``None`` (ADR-0039 decision 1). ``series`` is the stored form
     ``[{"t": micros, "f107"?: float, "kp"?: float}, ...]`` sorted by ``t``."""
@@ -221,14 +220,14 @@ def index_in_effect(series: Optional[list], t: int, key: str) -> Optional[float]
     return value
 
 
-def drag_multiplier(series: Optional[list], t: int) -> float:
+def drag_multiplier(series: list | None, t: int) -> float:
     """``f_solar × f_geo`` at ``t``; an index not yet in effect contributes 1.0 (ADR-0039 d. 4)."""
     f107 = index_in_effect(series, t, "f107")
     kp = index_in_effect(series, t, "kp")
     return (1.0 if f107 is None else f_solar(f107)) * (1.0 if kp is None else f_geo(kp))
 
 
-def anomaly_rate_multiplier(series: Optional[list], t: int) -> float:
+def anomaly_rate_multiplier(series: list | None, t: int) -> float:
     """``f_geo`` alone — F10.7 does not scale anomaly rate (ADR-0039 decision 5)."""
     kp = index_in_effect(series, t, "kp")
     return 1.0 if kp is None else f_geo(kp)

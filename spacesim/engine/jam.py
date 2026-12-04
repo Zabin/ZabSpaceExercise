@@ -19,7 +19,6 @@ where the threshold is implicitly captured by the modulation effectiveness.
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 
 # Modulation lookup.
@@ -48,13 +47,13 @@ _REF_POWER_W = 100.0
 _REF_RADIUS_KM = 50.0
 
 
-def modulation_params(mod: Optional[str]) -> tuple[dict, str]:
+def modulation_params(mod: str | None) -> tuple[dict, str]:
     """Return (params_dict, resolved_modulation_name).  Falls back to barrage."""
     resolved = mod if (mod and mod in MODULATIONS) else "barrage"
     return dict(MODULATIONS[resolved]), resolved
 
 
-def effective_radius_km(power_w: float, mod: Optional[str] = None) -> float:
+def effective_radius_km(power_w: float, mod: str | None = None) -> float:
     """Compute the effective jam denial radius from transmit power and modulation.
 
     Uses the inverse-square-falloff form: doubling power increases radius by sqrt(2).
@@ -66,7 +65,7 @@ def effective_radius_km(power_w: float, mod: Optional[str] = None) -> float:
     return _REF_RADIUS_KM * math.sqrt(max(0.0, power_w) / _REF_POWER_W) * mp["radius_factor"]
 
 
-def effective_success_prob(base_prob: float, mod: Optional[str] = None,
+def effective_success_prob(base_prob: float, mod: str | None = None,
                             bandwidth_hz: float = 1e6, victim_bandwidth_hz: float = 1e6) -> float:
     """Adjust success probability by modulation effectiveness + bandwidth overlap.
 
@@ -108,7 +107,7 @@ def jam_footprint_polygon(
     return pts
 
 
-def power_draw_w(power_w: float, mod: Optional[str] = None) -> float:
+def power_draw_w(power_w: float, mod: str | None = None) -> float:
     """Effective transmitter draw including modulation power_factor (efficiency)."""
     mp, _ = modulation_params(mod)
     return max(0.0, power_w) * mp["power_factor"]

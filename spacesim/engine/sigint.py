@@ -11,7 +11,6 @@ Modes:
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 
 BANDS: dict[str, dict] = {
@@ -33,17 +32,17 @@ MODES: dict[str, dict] = {
 _REF_GEOLOC_KM = 1.5    # baseline 1-σ geolocation error at L-band, 180 s dwell, single sat
 
 
-def band_params(band: Optional[str]) -> tuple[dict, str]:
+def band_params(band: str | None) -> tuple[dict, str]:
     name = band if (band and band in BANDS) else "L"
     return dict(BANDS[name]), name
 
 
-def mode_params(mode: Optional[str]) -> tuple[dict, str]:
+def mode_params(mode: str | None) -> tuple[dict, str]:
     name = mode if (mode and mode in MODES) else "track"
     return dict(MODES[name]), name
 
 
-def geolocation_error_km(band: Optional[str], mode: Optional[str],
+def geolocation_error_km(band: str | None, mode: str | None,
                           dwell_s: float, n_collectors: int = 1) -> float:
     """1-σ emitter geolocation error in km.
 
@@ -60,7 +59,7 @@ def geolocation_error_km(band: Optional[str], mode: Optional[str],
     return round(err, 2)
 
 
-def soc_drain(mode: Optional[str], duration_s: float) -> float:
+def soc_drain(mode: str | None, duration_s: float) -> float:
     """Battery SoC drain per collection (mirror of isr.soc_drain)."""
     mp, _ = mode_params(mode)
     return 0.04 * mp["power_factor"] * max(0.0, duration_s) / 60.0

@@ -13,7 +13,7 @@ from orbit geometry lives in ``busmodel.py`` to keep this importable by ``world.
 
 from __future__ import annotations
 
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -96,12 +96,12 @@ class CommsState(BaseModel):
 
 class SafeModeState(BaseModel):
     active: bool = False
-    entered_at: Optional[int] = None
-    cause: Optional[str] = None              # fault|environment|cyber|ew|bus_stress (truth)
+    entered_at: int | None = None
+    cause: str | None = None              # fault|environment|cyber|ew|bus_stress (truth)
     defender_confirmed: bool = False
     defender_diagnosis: str = "unknown"      # unknown|suspected_attack|fault|<subsystem>
     passes_used: int = 0
-    blocked_reason: Optional[str] = None     # e.g. "root cause persists: unpatched ground_modem"
+    blocked_reason: str | None = None     # e.g. "root cause persists: unpatched ground_modem"
     # FUTURE-WORK §5: per-step recovery deep-links so the recovery strip can highlight progress.
     # Steps are tracked deterministically by the RecoverySystem handlers; the operator can see
     # which step is "current" (next to run) vs "done" or "blocked".
@@ -205,14 +205,14 @@ class PayloadState(BaseModel):
     # IP-1171 (FR-5170) — one typed sub-model per payload type, each Optional/None until either
     # a vignette author sets it explicitly or the validator below auto-populates the single field
     # matching `type` with that type's authored default.
-    satcom: Optional[SatcomParams] = None
-    isr_eo: Optional[IsrEoParams] = None
-    isr_sar: Optional[IsrSarParams] = None
-    sigint: Optional[SigintParams] = None
-    sda: Optional[SdaParams] = None
-    weather: Optional[WeatherParams] = None
-    mw: Optional[MwParams] = None
-    pnt: Optional[PntParams] = None
+    satcom: SatcomParams | None = None
+    isr_eo: IsrEoParams | None = None
+    isr_sar: IsrSarParams | None = None
+    sigint: SigintParams | None = None
+    sda: SdaParams | None = None
+    weather: WeatherParams | None = None
+    mw: MwParams | None = None
+    pnt: PntParams | None = None
 
     @model_validator(mode="after")
     def _populate_typed_params(self) -> PayloadState:
@@ -233,7 +233,7 @@ class BusState(BaseModel):
     safe_mode: SafeModeState = Field(default_factory=SafeModeState)
     last_update: int = 0
     last_telemetry_time: int = 0
-    ground_view: Optional[dict] = None        # pass-gated snapshot of what the ground last saw
+    ground_view: dict | None = None        # pass-gated snapshot of what the ground last saw
 
 
 # -- limit checking & gating ---------------------------------------------------
@@ -271,7 +271,7 @@ def downlink_storage(bus: BusState, fraction: float = 1.0) -> None:
     recompute_status(bus)
 
 
-def advance_bus(bus: BusState, payload: Optional[PayloadState], now: int, sunlit: float,
+def advance_bus(bus: BusState, payload: PayloadState | None, now: int, sunlit: float,
                 space_weather: str = "none") -> None:
     """Evolve the bus over the elapsed sim time: battery charge/drain and ISR storage fill.
 

@@ -17,7 +17,6 @@ products belong only to the requester; White sees both.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from spacesim.engine.access import AccessProvider, SENSOR_OBSERVATION
 from spacesim.engine.custody import Track, observe
@@ -99,11 +98,11 @@ class SSNRequest:
     regime: str                               # LEO | MEO | GEO | HEO | cislunar
     priority: str                             # routine | priority | immediate
     submitted_at: int = 0
-    assigned_sensor: Optional[str] = None
-    collect_at: Optional[int] = None
-    product_at: Optional[int] = None
+    assigned_sensor: str | None = None
+    collect_at: int | None = None
+    product_at: int | None = None
     state: str = "DRAFT"                      # DRAFT | SCHEDULED | COLLECTED | DELIVERED | CANCELLED | FAILED
-    fail_reason: Optional[str] = None
+    fail_reason: str | None = None
     # FUTURE-WORK §7 — route through a non-organic network (e.g. "commercial"). When empty,
     # uses the cell's own network (legacy default). When set, looks up self.networks[network].
     network: str = ""
@@ -115,9 +114,9 @@ class SSNAck:
     id: str = ""
     reason: str = ""
     state: str = "DRAFT"
-    assigned_sensor: Optional[str] = None
-    collect_at: Optional[int] = None
-    product_at: Optional[int] = None
+    assigned_sensor: str | None = None
+    collect_at: int | None = None
+    product_at: int | None = None
 
 
 # --------------------------- Network instantiation -------------------------
@@ -128,7 +127,7 @@ def _network_prefix(cell: str) -> str:
 
 def instantiate_network(world: WorldState, cell: str, dispersion: str,
                         affiliation: str = "",
-                        sensor_owner: Optional[str] = None) -> Optional[SSNNetwork]:
+                        sensor_owner: str | None = None) -> SSNNetwork | None:
     """Generate the network's sensors into ``world.sensors`` and return its ``SSNNetwork``.
 
     ``dispersion=='off'`` returns ``None``. Affiliations default per the design: Blue → coalition,
@@ -181,7 +180,7 @@ class SSNSystem:
     """Per-cell SSN — submission resolution + deterministic ``ssn_collect``/``ssn_deliver`` events."""
 
     def __init__(self, sim, networks: dict[str, SSNNetwork], access_config=None,
-                 budgets: Optional[dict[str, int]] = None) -> None:
+                 budgets: dict[str, int] | None = None) -> None:
         self.sim = sim
         self.networks = networks                                  # cell -> SSNNetwork
         self.requests: dict[str, SSNRequest] = {}
@@ -192,7 +191,7 @@ class SSNSystem:
         self._inflight: dict[str, int] = {c: 0 for c in networks}
         # FUTURE-WORK §7 — collection-budget triage. None = unlimited (current default).
         # Otherwise: per-cell remaining budget units, decremented by PRIORITY_COST on submit.
-        self.budgets: Optional[dict[str, int]] = dict(budgets) if budgets is not None else None
+        self.budgets: dict[str, int] | None = dict(budgets) if budgets is not None else None
         sim.register_handler("ssn_collect", self._h_collect)
         sim.register_handler("ssn_deliver", self._h_deliver)
 
@@ -254,7 +253,7 @@ class SSNSystem:
         ap = self._ap()
         now = self.sim.clock.now
         horizon = now + MAX_WAIT_S[req.priority] * 1_000_000
-        best: Optional[tuple[str, int, int, float]] = None
+        best: tuple[str, int, int, float] | None = None
         for sid in eligible:
             for w in ap.windows(sid, req.target, SENSOR_OBSERVATION, now, horizon):
                 if self._contended(sid, w.start, w.end):
@@ -404,7 +403,7 @@ def _is_emitting(world: WorldState, target_id: str) -> bool:
 
 
 def passive_rf_fix(network: SSNNetwork, world: WorldState, target_id: str, t: int,
-                    ap: AccessProvider, three_d: bool = False) -> Optional[list[str]]:
+                    ap: AccessProvider, three_d: bool = False) -> list[str] | None:
     """FR-1650 — a passive-RF multilateration fix on ``target_id`` at time ``t``, reusing
     ``SSNNetwork``'s existing member-list/dispersion-preset shape. Reuses the existing
     ``SENSOR_OBSERVATION`` channel to determine which member sensors simultaneously have access
