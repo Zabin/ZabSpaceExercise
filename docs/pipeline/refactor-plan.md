@@ -60,6 +60,7 @@
 | C3m | Lint fixes, the last 46 findings, as §12 dispositions them: 18 style rewrites by hand (RUF007 5 to `itertools.pairwise`, 3 of them in `engine/perturbations.py`, `engine/simulation.py` and `session/aar.py`; FURB192 4 to `min()`; PLW1510 4 `check=False`; RUF015 2 to `next(...)`; SIM115 `read_text`; RUF012 list to tuple; B017 narrowed to `FileNotFoundError`), each equivalent in ties, NaN, falsy values and evaluation order (itemised in the pull request); `test_inject_rewind_rearm.py:270` narrowed to `ValueError`; the redundant `ValueError` dropped from `inprocess.py:607`; 17 inline `# noqa: <code> — <reason>` (BLE001, B023, S102, S110, PLR0124), no per-file ignores; `ignore = ["TRY004"]` (ValueError is the refusal contract, mapped to 400). The only engine changes are the two `pairwise` rewrites. `BL-0457` not touched. CI: the report-only step and the enforced-codes grep step replaced by one blocking plain `ruff check .` (the report-only step no longer adds value: it would print nothing); `extend-select` comment cleaned, enabled rule set unchanged except TRY004 now ignored. `ruff check .`: 46 to 0. **C3 is complete.** Collected tests unchanged (2322); determinism, import guard, baseline (JSON unchanged) and the suite green | Done (PR #128) |
 | C4 | Comment corrections, comments and docstrings only (behaviour-preserving): 49 files (41 `.py`, 8 `.js`/`.css`/`.html`/`.svg`/`.yaml`). Pre-split basenames repointed to their GDS successors by §8.1 (`03-simulation-engine.md` to GDS-03 §2.1 or GDS-07 §3/§6, `04-data-model.md` to GDS-04 §1.x or GDS-07 §2, `05-cell-interfaces.md` and `10-sda-3d-viewer.md` to GDS-08, `07-api-and-networking.md` to GDS-09, `12-safe-mode-loop.md` to GDS-05 `FR-B5`, §16.9 to GDS-08 §6, `SSN-DESIGN.md` to GDS-03 §2.3 and GDS-04 §1.13); the `13-operator-command-catalog.md` citations now say the catalog is `engine/buscommands.py`; the retired domain-document citations in `session/assessment.py` and `tools/research_batch.py` repointed per §11 (FS-201, IP-2010, ADR-0032, GDS-06 NFR-3); `build-spec/04` M6 and M8 and the safe-mode §6 formulas, which have no verified successor, now name the retired source generically; every `FUTURE-WORK §n` and `FW §n` comment now reads `former future-work list §n`; the retired root decision log and the `docs/AUDIT-2026-06-*.md` paths corrected (the latter to `docs/reviews/`). Untouched by design: the `DISCLOSURE` string in `session/assessment.py` (`BL-0453`), two runtime tooltip strings in `app.js`. Proof: all 41 changed `.py` files have an identical `ast.dump` before and after with docstrings stripped; 58 docstrings changed and are listed in the pull request. `ruff check .`, the five gates and `pytest -m "not browser"` (2275 passed, 5 skipped) green; collected tests 2322 unchanged; baseline JSON unchanged | Done (PR #129) |
 | A5c | Split plan for `ui_web/server.py` (§9.3): inventory of the 92 API routes (42 mutating), the eight seat and session closures and how each seat rule is applied; twelve target modules (`validation.py`, `models.py`, `guards.py`, nine routers under `routes/`) built by per-app factories so every handler moves byte-identical; nine handler rules; eleven ordered moves with tier and check; four pins to add first (route table, order, OpenAPI, seat matrix); do-not-move list, risks and eight findings (F1 fog filter in the `conjunctions` route, F2 engine import, F5 GDS-09 one route short, F7 B6 order rule amended). `app.js` (A5d) not planned yet. No code changed | Done (this pull request) |
+| A5d | Split plan for `static/app.js` (§9.4): inventory of its 198 globals and 25 load-time statements, how the nine classic scripts share one global scope, the seat and polling contract; classic scripts kept (ES modules rejected: hidden globals, deferred order), eleven declaration-only modules before `app.js`, which keeps every listener in order; ten rules; twelve ordered moves with tier and check, an inventory-diff script and five pins first (globals, listener order, seats and requests, pop-outs, click paths); do-not-move list, risks and eleven findings (F1 jam footprint never drawn, F2 Creator 2D preview, F3 White and Observer viewers, F4 ground truth in a player tab, F10 cache headers, F11 B7 amended). No code changed | Done (this pull request) |
 | 4c, 4e, 4f, 5, 6, 7 | See the packets below | Paused |
 
 ## 3. Rules for every session, whatever its tier
@@ -205,13 +206,16 @@ guards and parameters as a sorted table, with the overlapping pairs and the stat
 order (§9.3.5 P1, P2; this replaces "identical order", §9.3.6 F7). Dump it before, dump it after,
 diff. The baseline (A4) must be unchanged.
 
-### B7 — Split `static/app.js`. Input: A5.
+### B7 — Split `static/app.js`. Input: A5 (§9.4).
 
-Behaviour-preserving code package, one extracted file per commit. There is no module system: the
-files share globals and load in the order `index.html` lists them. The suite covers the console
-only through 42 browser tests, so after each extraction also drive the console by hand with the
-`run-spacesim` skill: load a vignette, start, issue an order as Blue, fire an inject as White,
-open the AAR, open the Creator. Report what was driven. Stop at the first console error.
+Behaviour-preserving code package, one §9.4.4 move per pull request (this replaces "one extracted
+file per commit", §9.4.6 F11). There is no module system and B7 adds none: the files stay classic
+scripts that share one global scope and load in the order `index.html` lists them; new files hold
+declarations only, and `app.js` keeps every load-time statement in its order (§9.4.3). Each move
+must pass the inventory diff and move 0's pins (§9.4.5) besides the 42 browser tests, then drive
+the console by hand with the `run-spacesim` skill: load a vignette, start, issue an order as Blue,
+fire an inject as White, open the AAR, open the Creator, open a pop-out window, switch through the
+four seats. Report what was driven. Stop at the first console error.
 
 ### B8 — Defect packages that need care. Inputs: A7 for the first two.
 
@@ -464,9 +468,9 @@ misses. C4 uses the table above: for example `07-operator-console.md` §16.9 bec
 
 ## 9. A5 split plans
 
-One subsection per file. A5a is `session/manager.py`, A5b is `engine/orders.py` and A5c is
-`ui_web/server.py`; `static/app.js` (A5d) is not planned yet. Line numbers are `main` at
-`f49f710` (§9.1), `a6c085c` (§9.2) and `106cf11` (§9.3).
+One subsection per file. A5a is `session/manager.py`, A5b is `engine/orders.py`, A5c is
+`ui_web/server.py` and A5d is `ui_web/static/app.js`. Line numbers are `main` at `f49f710` (§9.1),
+`a6c085c` (§9.2), `106cf11` (§9.3) and `ac02206` (§9.4).
 
 ### 9.1 `session/manager.py` (1,917 lines)
 
@@ -1104,6 +1108,365 @@ it):
 - **F8 — a stale exemption in a test.** `test_defensive_audit_2026.py` lists
   `/api/sessions/{sid}/objectives/red` as an exempt authored-content read; that route does not exist
   (`/objectives` takes no cell). Harmless; noted for whoever next edits the file.
+
+### 9.4 `ui_web/static/app.js` (3,233 lines)
+
+#### 9.4.1 Responsibility inventory
+
+`app.js` is one classic script (`"use strict"`, no IIFE, no `import`/`export`): **194 top-level
+declarations naming 198 globals** (134 functions, 43 of them `async`; 35 `let` and 29 `const`
+bindings) and **25 top-level statements that act at load**: 17 `DOMContentLoaded` listeners
+(16 `addEventListener`, 1 `window.addEventListener`), 3 `document` mouse listeners
+(`mouseover`, `mousemove`, `mouseout`), 1 `window` `keydown` listener and 4 `window.*`
+assignments (`cellAccent`, `redrawAll`, `maybePulse`, `drawTerminator`). Every top-level statement
+starts at column 0 and every nested line is indented, so the file can be inventoried by script
+(§9.4.4). No name is declared twice.
+
+| Lines | What | Owns |
+|---|---|---|
+| 5–24 | 19 shared state bindings: `SID`, `CELL`, `SCENE`, `ASSETS`, `DEFAULT_STATION`, `mapCam`, `DRILL`, `FLEET_FILTER`, `NEXT`, `ALARMS`, `EFFECT_WINDOWS`, `NOW`, `REALTIME_GEN`, `REALTIME_ON`, the clock-ticker anchors, `NET_STALE_MS` | The console's state. Read and written from every region; `SID`, `CELL`, `SCENE`, `ASSETS` also by `ricview.js`, `tleexport.js`, the tests and `tools/record_walkthrough.py`. |
+| 26–79 | `countdown`, `$`, `esc`, `api` (`get`, `post`, `_mutate`, `put`, `patch`, `del`), `iso`, `localTimeStr` | Helpers. `api` is where the seat is attached to every mutation (below); `creator.js` calls it too. |
+| 81–164, 195–223 | `ACTIONS_BY_KIND`, `TARGET_REQUIRED_ACTIONS`, `PARAM_TEMPLATE`, `VERB_ROLE`, `REASON_TIPS` | Order catalogue tables (pure data; `PARAM_TEMPLATE`'s arrows read `DEFAULT_STATION` when called). |
+| 165–193 | `ROLE_FILTER`; `OP_SEAT`, `OP_SEAT_SID`, `ROLE_SCOPE`, `opSeatKey`, `loadOpSeat`, `roleCovers`, `refreshRoleScope`, `onOpSeatChange` | Role filter and the operator seat (`IP-1160`, display filter only; the server's gate is the control). |
+| 225–456 | `loadVignettes`, `updateSessionSummary`, `setBanner`, `refusalParts`, `showLoadFailure`, `reportControlError`, `clearControlError`, `loadSession`, `joinSessionFromHash`, `startRealtimeClock`, `stopRealtimeClock`, `startClockTicker`, `stopClockTicker`, `updateClockDisplay`, `start`, `exerciseStartEpoch`, `rewind`, `setServerClock`, `fireInject`, `saveAsScenario` | Session lifecycle, the poll loop and local clock, the status line. |
+| 458–586 | `INJECT_LIBRARY`, `loadInjectLibrary`, `loadInjectTemplate`, `injectScheduleAt`, `fireBuiltInject`, `onInjectWhenChange`, `renderPendingInjects`, `pendingInjectAction`, `refreshComparePanel` | White Cell injects, the pending queue (`FR-4450`) and the Compare panel (`FR-4620`). |
+| 588–648 | `renderQueue`, `drawRibbon`, `setCell` | Order queue, pass ribbon; seat switching. |
+| 650–755, 942–954 | `composeBody`, `actionsFor`, `PREVIEW_EDIT`, `previewOrder`, `renderConsequencePreview`, `CONSEQUENCE`, `issueOrder` | Plan-first composition: dry-run preview with its latest-edit token, consequence preview and confirm. |
+| 757–893 | `TASK_MODE`, `planTask`, `ssnCoverage`, `renderSsnQueue`, `setTaskMode`, `ISR_BEAM_INFO`, `BEAM_MODES_BY_TYPE`, `TASK_SENSOR_ENTRIES`, `beamModesForSensor`, `populateBeamModes`, `updateIsrInfo` | Sensor tasking and SSN requests. |
+| 895–940 | `LAYOUT_PANELS`, `popOut`, `applyLayoutCull` | Pop-out windows. |
+| 956–1174 | `VERB_FORM_SCHEMA`, `_esc`, `renderVerbForm`, `updateOParamsFromVerbForm`, `onActorChange`, `onActionChange` | Typed verb forms and the actor/action cascade. |
+| 1176–1397 | `MNVR_FIELD_IDS`, `mnvrModeChange`, `mnvrGatherParams`, `numVal`, `computeManeuver`, `JAM_PREVIEW`, the jam, engage and cyber gather/summary/compute functions | Parameter assistants. |
+| 1399–1587 | `REFRESH_SEQ`, `refresh` | The poll body: one supersede-guarded read of the seat's picture, then every renderer. |
+| 1589–1706, 1709–1727 | `ACTIVITY`, `renderActivity`, `ACTIVITY_CELL_COLOR`, `ACTIVITY_HITBOX`, `drawActivityGantt`, `drawActivityBar`; load statement 1 | Activity timeline (Gantt) and its click-to-detail listener. |
+| 1729–1814 | `prettyObjectiveId`, `renderObjectives`, `renderConjunctions`, `renderCoaching` | Read-only panels. |
+| 1816–1957 | `rollup`, `fleetPasses`, `TARGET_ASSETS`, `TARGET_TRACKS`, `populateTargetOptions`, `TARGETABLE_KINDS`, `buildTargetGroups`, `targetOptionsHtml`, `populateTargetPicker`, `renderFleet`, `renderAlarms` | Fleet rail, alarms, target pickers. |
+| 1959–2033 | `saveSession`, `loadSaveFile`, `refreshAAR`, `aarAt`, `refreshStaffingReport`, `refreshAssessment` | Save and load files; AAR scrub; staffing; assessment. |
+| 2035–2165 | `drawMap`, `initMapControls` | 2D belief map. |
+| 2167–2347 | `DRILL_DB`, `DRILL_LAST_TEL`, `_renderDrillTitle`, `updateDrillTitle`, `renderOrbitalElements`, `openDrill`, `renderRecovery`, `VERB_SUBSYSTEM`, `verbsForSubsystem`, `loadVerb`, `drawParam` | Subsystem drill-down, recovery strip, graphs. |
+| 2349–2463 | Load statement 2: the main boot | Map and globe init, about 40 control bindings, the four menus, `applyLayoutCull`, then join the hash's session (seat from `?cell=`, else Blue) or show the White load screen. |
+| 2465–2582 | `onShortcut`; `window.cellAccent`, `window.redrawAll`; `applyToggle`; `PREV_VALUES`, `window.maybePulse`; `ACRONYMS`, `_tipEl`, `tipEl`, `hideTip`, `showTip`; the three `document` mouse listeners | Keyboard, display toggles, diff pulse, tooltips. |
+| 2584–2714 | Playbooks (`pbKey` … `renderPlaybooks`), bookmarks (`bmKey` … `renderBookmarks`), `window.drawTerminator`, `refreshAarLinks`; load statements 3 and 4 | Per-browser presets and bookmarks; terminator overlay. |
+| 2716–2820 | `PALETTE`, `paletteOpen` … `paletteRun`, the `window` `keydown` listener, load statement 5, `stepBy`, `rewindTo` | Command palette; the White time helpers it shares with the toolbar. |
+| 2822–2926 | `BATCH`, `batchRender`, load statement 6; `COACH_STEPS`, `COACH_I`, `coachOpen`, `coachClose`, `coachShow`, load statement 7 | Batch selection; coachmark tour. |
+| 2928–3133 | Branches (`brKey` … `compareBranches`), `tutorialOpen`, `tutorialClose`, `LAST_BRIEF_SID`, `renderBrief`, `toggleBrief`, `inspectorOpen`; load statements 8 to 11 | AAR branches, tutorial, mission brief, vignette inspector. |
+| 3135–3233 | `BUTTON_HINTS`; load statements 12 to 17 (handover, button hints, help, manoeuvre listeners, jam/engage/cyber listeners, `Creator.init`) | Wiring. |
+
+**How it is loaded.** `index.html` (841 lines, 309 element ids, no inline `<script>`, no `on…=`
+attribute) ends with nine classic `<script src>` tags in this order: `world.js`, `symbology.js`,
+`graph.js`, `globe.js`, `ricview.js`, `tleexport.js`, `app.js`, `creator.js`, `panels.js`. No
+`type="module"`, no `defer` or `async`, no bundler. The other eight files are IIFEs: `world.js`,
+`symbology.js`, `graph.js`, `globe.js` and `creator.js` publish one `window` object each
+(`WorldMap`, `Symbology`, `Graph`, `Globe`, `Creator`); `ricview.js`, `tleexport.js` and
+`panels.js` publish nothing. None declares a top-level binding, so the global lexical scope is
+`app.js`'s alone.
+
+**What the files share through the global scope.** Top-level `let`/`const` in a classic script is
+a global binding visible to every later script and to `page.evaluate`, but it is **not** a `window`
+property; a top-level `function` is both. Both facts are load-bearing:
+
+- `ricview.js` and `tleexport.js` read `SID`, `SCENE`, `ASSETS` (behind `typeof` guards) and `CELL`
+  (unguarded) at run time; `creator.js` calls `api.post` and `drawMap` (`typeof`-guarded); `globe.js`
+  calls `window.cellAccent`; `app.js` calls `window.Globe`, `Graph`, `WorldMap`, `Symbology`,
+  `Creator`, and its own `window.batchRender`, `window.refreshAarLinks`, `window.redrawAll`,
+  `window.maybePulse`, `window.drawTerminator`.
+- The browser tests evaluate twelve `app.js` names in the page: `SCENE`, `SID`, `REALTIME_ON`,
+  `ASSETS`, `$`, `drawMap`, `bmSave`, `startRealtimeClock`, `loadSession`, `onActorChange`,
+  `previewOrder`, `openDrill`. `tools/record_walkthrough.py` evaluates `SCENE`, `SID` and `refresh()`.
+- Two reads through `window` of a top-level `let` find nothing, today: `window.JAM_PREVIEW`
+  (1171, 2092) and `creator.js`'s `window.SCENE = scene` (§9.4.6 F1, F2).
+
+**Load and listener order.** At load, in script order: `ricview.js` and `tleexport.js` register
+one `DOMContentLoaded` listener each, then `app.js` registers its 17 and its 4 document and window
+listeners, then `panels.js` registers its `init`. They fire in that order. Order is observable in
+three places: the `#assets` click listener of the main boot (2353, opens the drill-down) runs
+before the batch listener (2836, shift-click toggle), so a shift-click does both; on `document`,
+`keydown` reaches `onShortcut`, then the menu Escape (2444), then the coachmark Escape (2925, which
+stops propagation, so the `window` palette listener (2790) never sees an Escape that closed the
+tour); and the button-hint pass (3177) runs before `Creator.init` (3233) and `panels.js`'s injected
+controls.
+
+**How the console talks to the server.** All requests go through `api` (`fetch`, JSON, throws the
+response text on a non-2xx) except three plain `fetch` reads: the vignette inspector
+(`/api/vignettes/{vid}/source`), `ricview.js` and `tleexport.js`. The seat is client-asserted, as
+the trust model says: every `POST`/`PUT`/`PATCH`/`DELETE` through `api` appends `?cell=<CELL>`
+(44–60, `IP-1130`, `IP-1174`); cell-scoped reads name the seat in the path (`/view/${CELL}`,
+`/orders/${CELL}`, …) or in a query (`roles/scope?…&cell=`, `controller_view?cell=white`); order
+bodies carry `cell`, which for White is the actor's owner (654). The server enforces every rule;
+the client's own gates are display only (`.white-only` hiding, Observer controls disabled, the
+palette's White-only time and inject entries, the role filter). **Polling:** `startRealtimeClock`
+(340–352) runs `refresh()` 1 s after start and then 1.5 s after each refresh completes, guarded by
+a generation counter; it starts on Start, on joining a session, on rewind and on loading a running
+save, never on Load alone. A 1 Hz local ticker interpolates the clock without a request and shows
+"no updates from server" after 4 s. One `refresh()` issues 12 `GET`s for a player seat and 14 for
+White (godview and objectives instead of view, plus pending injects), more with an operator seat,
+SSN mode, an open drill-down or an open Compare panel; `ricview.js` polls every 1.5 s while open.
+**Fog** is the server's: the client renders the godview for White and the cell view otherwise
+(`refresh`, 1411–1429) and filters nothing for fog. Two reads differ from GDS-08 (§9.4.6 F3, F4).
+
+**Who reaches in** (`git grep` over `spacesim/`, `tools/`, `.claude/`):
+
+- **Browser tests (42, marker `browser`):** `test_browser_console_rules.py` 36 (one, the browser
+  lookup test, needs no browser), `test_creator_browser.py` 3, `test_vignette_tutorials.py` 2,
+  `test_origin_retag.py` 1 (a records check). They drive the page by DOM id and by the twelve
+  globals above.
+- **Static tests that read `app.js` as text (4 files, 7 tests):** `test_beam_mode_modality.py`
+  (`function beamModesForSensor`, `populateBeamModes`, `"fence"`, `"dish"`),
+  `test_console_small_fixes.py` (the bodies of `fireInject` and `loadVignettes`, `as_scenario:
+  true`), `test_defensive_audit_2026.py` (four `esc(…)` snippets inside `refresh`),
+  `test_role_scope_console_static.py` (`const VERB_ROLE`, `function composeBody`, `const
+  REASON_TIPS`; and `id="o-seat"` in `index.html`). `test_panel_registry.py` reads `index.html` and
+  `panels.js`, not `app.js`.
+- **`test_training_sources.py`** resolves every backticked identifier that follows a file in a
+  training `> **Sources:**` footer: 90 identifiers follow `app.js` in 14 files under
+  `docs/training/`. A moved identifier fails the suite until its footer names the new file.
+- **Tools:** `tools/record_walkthrough.py` and `.claude/skills/run-spacesim/driver.py` drive the
+  page by DOM id (and the globals above); `tools/render_manual.py` draws with Pillow from engine data
+  and reads no DOM (it mirrors `symbology.js` and `globe.js` shapes in Python).
+- **Documents:** 115 files under `docs/` mention `app.js`, most of them frozen records; the live
+  ones that name its parts are GDS-08 §3, `code-map.md` and the training footers.
+
+#### 9.4.2 Module strategy and target modules
+
+**Strategy: stay with classic scripts, loaded in order from `index.html`.** New files are plain
+`"use strict"` scripts with top-level declarations only, sharing the one global scope exactly as
+`app.js` does today. ES modules are rejected because each of these would change behaviour:
+module-scoped names would hide the globals that `ricview.js`, `tleexport.js`, `creator.js`, the
+browser tests and the walkthrough recorder read (above), unless about fifteen of them were
+re-published on `window`; a module's top-level `function` is not a `window` property, so
+`window.batchRender` and `window.refreshAarLinks` would go `undefined` without an error; module
+scripts are deferred, so they would run after `creator.js` and `panels.js`, and `panels.js`'s
+`init` would fire before `app.js`'s boot; and every moved body would need `import`/`export` edits,
+so no move would be verbatim. Classic scripts keep identifier resolution, hoisting within each
+file, strict mode, `this` and listener order as they are, given the rules in §9.4.3.
+
+**Checked on `main` at `ac02206`** (throwaway worktree, nothing committed): the catalogue tables
+at lines 81–141 moved into a new `catalog.js` with one `<script>` tag before `app.js`; the
+inventory diff of §9.4.4 reported "same" (194 declarations, 25 load statements unchanged), and the
+42 browser tests passed. `node --check` passes on all nine scripts today.
+
+**What changes outside `app.js`.** In `index.html`, only one `<script src="/<file>.js"></script>`
+per new file, between `tleexport.js` and `app.js`. Nothing in `server.py`: `StaticFiles(html=True)`
+at `/` serves any file in the directory. No CSP exists, and with no inline script or handler a
+future `script-src 'self'` would still hold. No cache header is set today; that is a deployment
+risk for the split, not a check failure (§9.4.6 F10).
+
+All new files are in `spacesim/ui_web/static/`. Canonical script order (each move inserts its tag
+at its slot): `core.js`, `catalog.js`, `session.js`, `views.js`, `compose.js`, `assistants.js`,
+`tasking.js`, `picture.js`, `facilitation.js`, `aar.js`, `ux.js`, then `app.js`. Line counts are
+the moved declaration text, comments included.
+
+| Module | Moves in (names) | Lines | One-line responsibility |
+|---|---|---|---|
+| `core.js` | The 19 state bindings (5–24); `countdown`, `$`, `esc`, `api`, `iso`, `localTimeStr`; `refusalParts`, `showLoadFailure`, `reportControlError`, `clearControlError` | 102 | Shared state, the request wrapper that carries the seat, the status line. |
+| `catalog.js` | `ACTIONS_BY_KIND`, `TARGET_REQUIRED_ACTIONS`, `PARAM_TEMPLATE`, `VERB_ROLE`, `REASON_TIPS`, `CONSEQUENCE`, `ISR_BEAM_INFO`, `BEAM_MODES_BY_TYPE`, `VERB_FORM_SCHEMA`, `MNVR_FIELD_IDS`, `TARGETABLE_KINDS`, `VERB_SUBSYSTEM` | 291 | Order catalogue tables (data only). |
+| `session.js` | `loadVignettes`, `updateSessionSummary`, `setBanner`, `loadSession`, `joinSessionFromHash`, the five realtime and ticker functions, `start`, `exerciseStartEpoch`, `rewind`, `setServerClock`, `saveAsScenario`, `setCell`, `saveSession`, `loadSaveFile`, `stepBy`, `rewindTo` | 248 | Load, join, save, the poll loop, White time control, seat switching. |
+| `views.js` | `REFRESH_SEQ`, `refresh`, `prettyObjectiveId`, `renderObjectives`, `renderConjunctions`, `renderCoaching`, `rollup`, `fleetPasses`, `renderFleet`, `renderAlarms`, `LAST_BRIEF_SID`, `renderBrief`, `toggleBrief` | 405 | The poll body and the read-only panels it fills. |
+| `compose.js` | `ROLE_FILTER`, the operator-seat block (165–193), `renderQueue`, `drawRibbon`, `composeBody`, `actionsFor`, `PREVIEW_EDIT`, `previewOrder`, `renderConsequencePreview`, `issueOrder`, `_esc`, `renderVerbForm`, `updateOParamsFromVerbForm`, `onActorChange`, `onActionChange`, the target picker (1832–1931 but `TARGETABLE_KINDS`), `verbsForSubsystem`, `loadVerb` | 375 | Plan-first command composition. |
+| `assistants.js` | The manoeuvre, jam, engage and cyber functions and `JAM_PREVIEW` (1187–1397) | 199 | Parameter assistants. |
+| `tasking.js` | `TASK_MODE`, `planTask`, `ssnCoverage`, `renderSsnQueue`, `setTaskMode`, `TASK_SENSOR_ENTRIES`, `beamModesForSensor`, `populateBeamModes`, `updateIsrInfo` | 108 | Sensor tasking and SSN. |
+| `picture.js` | Activity Gantt (1593–1706), `drawMap`, `initMapControls`, the drill-down (2168–2301, 2330–2347) | 392 | The canvases: 2D map, timeline, drill-down and its graphs. |
+| `facilitation.js` | `fireInject`, inject library and builder, pending queue, `refreshComparePanel`, `refreshStaffingReport`, `refreshAssessment` | 159 | White Cell facilitation panels. |
+| `aar.js` | `refreshAAR`, `aarAt`, `refreshAarLinks`, `brKey`, `brList`, `brSave`, `renderBranches`, `compareBranches` | 54 | AAR scrub, export links, branches. |
+| `ux.js` | `LAYOUT_PANELS`, `popOut`, `applyLayoutCull`, `onShortcut`, `applyToggle`, `PREV_VALUES`, `ACRONYMS`, the tooltip helpers, playbooks, bookmarks, `PALETTE` and its five functions, `BATCH`, `batchRender`, `COACH_STEPS`, `COACH_I` and its three functions, `tutorialOpen`, `tutorialClose`, `inspectorOpen`, `BUTTON_HINTS` | 351 | Pop-outs, palette, shortcuts, display toggles, presets, tour, help surfaces. |
+
+Every one of the 198 names is assigned (checked by script). **Stays in `app.js`** (about 425
+lines): the header comment, `"use strict"`, and the 25 load statements in their order: the main
+boot, the 16 feature wiring blocks, the three tooltip listeners, the palette `keydown` listener and
+the four `window.*` exports. `app.js` becomes the console's wiring file; its name and its
+`<script>` position do not change.
+
+#### 9.4.3 Handler, state and load-order rules
+
+1. **Classic scripts only.** No `type="module"`, `import`, `export`, `defer`, `async`, bundler, or
+   IIFE around moved code (an IIFE hides names exactly as a module does).
+2. **New files declare; `app.js` acts.** A new file holds only `function`, `async function`,
+   `const` and `let` declarations. Every statement that acts at load (the 17 listeners, the 4
+   `window.*` assignments, the 4 other listeners) stays in `app.js`, in its order, byte-identical.
+   This keeps the registration order of every listener and the `#assets`, `keydown` and
+   hint-before-panels interactions of §9.4.1 without having to reason about them per move.
+3. **Keep each declaration's kind.** A `function` stays a `function` (it is read as
+   `window.batchRender`, `window.refreshAarLinks` and `typeof drawMap`); a `let` stays a `let` (other
+   files assign it); a `const` stays a `const`. No renames, no state object, no getters: the tests
+   and the other scripts read `SID`, `SCENE`, `REALTIME_ON` and the rest by name.
+4. **Load-time initialisers stay local.** A top-level initialiser may reference only names declared
+   earlier in the same file or in an earlier file (today all are literals or functions that read
+   globals when called). A reference to a later file's `let` or `const` is a temporal-dead-zone
+   `ReferenceError` at load, which every browser test reports as a page error.
+5. **No name twice.** A second `let`/`const` of a name makes the later file a `SyntaxError` at load
+   (the whole file is lost); a second `function` of a name silently overrides the first. The
+   inventory diff fails on both.
+6. **`"use strict";` is line 1 of every new file**, as in `app.js`; strict mode is per script.
+7. **Bodies move verbatim,** comments included, as whole top-level statements with their leading
+   comment block. Package-history comments move with their code (the §9.1.6 ruling). Known defects
+   move as they are (§9.4.6 F1, F2, F4, F5, F8, F9): fixing one is its own package.
+8. **Seat and fog stay at the server.** `api` moves byte-identical; every request keeps its path,
+   its `cell` value and its place inside its function; no move adds a filter, a cache, a request or
+   a check, and the client's display gates move verbatim and stay advisory. Nothing moves into the
+   client that the server decides.
+9. **`index.html` changes by script tags only,** at the canonical slots of §9.4.2. Element ids,
+   classes, panels and the existing tags' order do not change; `creator.js` and `panels.js` stay
+   after `app.js`. The eight other static files, `style.css` and `server.py` are not edited.
+10. **Each move updates, in the same pull request:** `docs/architecture/code-map.md` (the new file
+    in the `static/` list); and the training `> **Sources:**` footers that cite a moved identifier
+    after `app.js`, by changing the file name only (per module, the identifiers and files to
+    repoint: `core` 4 in 4, `catalog` 7 in 8, `session` 12 in 8, `views` 7 in 2, `compose` 11 in 7,
+    `assistants` 6 in 1, `tasking` 4 in 1, `picture` 9 in 2, `facilitation` 9 in 3, `aar` 6 in 1,
+    `ux` 15 in 3). The prose is not touched; the footer diff shows file names only. GDS-08 §3's
+    module list is left to a documentation pass after the last move (§9.4.6 F7).
+
+#### 9.4.4 The moves, in order: invariant, check and tier
+
+One move per pull request. **Every move** runs the whole suite, including the 42 `-m browser` tests
+and move 0's pins (CI runs them; a session without Chromium says so in the PR), and: the static
+tests pass unchanged; the behaviour baseline is byte-identical (no Python changes);
+`test_doc_integrity.py`, `test_test_origins.py` and `test_training_sources.py` pass; `ruff check
+.` is clean; `node --check` passes on every static `.js`; no test file is in the diff; and the
+**inventory diff** says "same". The inventory diff is a script kept outside the repository (§3
+rule 7; run it against `git archive` snapshots of `main` and of the branch) that checks: every
+top-level declaration across the console files exists once with the same kind and byte-identical
+text (leading comments included); the sequence of load statements, read across the files in
+`index.html` order, is identical; the DOM ids each file reads, the ids `index.html` defines and the
+`/api` paths the files call are the same multisets; new files have `"use strict"`, no load
+statements, and contiguous tags before `app.js`; old tag order is kept; `node --check` passes. On
+`main` it reports 194 declarations (198 names), 25 load statements, 261 id reads and 309 `index.html`
+ids; it fails on a renamed function and on a changed listener target (both tried). The PR pastes
+its output. Then the console is driven with the `run-spacesim` skill (`uvicorn
+spacesim.ui_web.server:app`): launch, screenshot, and by hand load a vignette, start, a Blue order,
+a White inject, the AAR, the Creator, one pop-out window and each of the four seats, with the
+browser console open; the PR says what was driven and that no error was logged. "Opus-safe" means
+the tier under Tier A can do it against these checks; a fresh Opus session verifies (§10).
+
+| # | Move | Could break | Tests that judge it (beyond the pins) | Tier |
+|---|---|---|---|---|
+| 0 | **Tests first** (tests and their baseline files only): the five pins of §9.4.5, and the four static test files retargeted to read the console source | Nothing; it makes every later move judgeable | Itself; each pin must fail when its behaviour is deliberately broken (verifier); the retargeted assertions are textually unchanged | Opus, verified by a fresh session (§10 "Move 0") |
+| 1 | `catalog.js` | A table lost or edited; `PARAM_TEMPLATE` reading `DEFAULT_STATION` at call time | `test_role_scope_console_static.py`, `test_beam_mode_modality.py`, the role-scope browser tests 21 to 24, the plan-first tests, `test_vignette_tutorials.py` (browser) | Opus-safe: data only |
+| 2 | `core.js` | Every region reads it; the seat query on every mutation; `$` and the state names evaluated by tests and read by `ricview.js`, `tleexport.js`, `creator.js` | The whole browser suite; `test_creator_browser.py` (`api` from `creator.js`); P1 and P3 | Opus-safe: declarations only, verbatim; P3 watches the seat on every request |
+| 3 | `aar.js` | Export links; branch compare; the truth reads stay as they are (F4) | P5 (AAR slider, branches) | Opus-safe |
+| 4 | `tasking.js` | Beam modes per sensor; SSN for White as Blue | `test_beam_mode_modality.py`; P5 (tasking) | Opus-safe |
+| 5 | `assistants.js` | `JAM_PREVIEW` must stay a `let` (F1 stays as it is) | P5 (assistants); `test_vignette_tutorials.py` | Opus-safe |
+| 6 | `facilitation.js` | White-only injects and pending queue; refusals in the status line | `test_a_refused_inject_is_reported…`, the palette inject tests, `test_console_small_fixes.py`; P5 (inject builder, pending cancel, Compare) | Opus-safe |
+| 7 | `picture.js` | What the canvases draw (the fog tests read the map's labels); `drawMap` evaluated by tests and called by `creator.js`; drill-down role buttons | The four fog tests, test 24 (drill-down), the sensor-window test; P5 (map, timeline, drill-down) | Opus-safe: bodies verbatim, the fog tests watch the result |
+| 8 | `compose.js` | Plan-first: the dry-run token, Issue disabled with its reason, consequence confirm; role-scoped action lists | The plan-first, consequence, dry-run, role-scope (21 to 24) and Observer dry-run tests; `test_role_scope_console_static.py` | Opus-safe |
+| 9 | `ux.js` | White-only palette entries; bookmark refusal; pop-out culling; `window.batchRender` (a `function`); tour Escape | The palette and bookmark tests, the low-height menu test; P2, P4, P5 | Opus-safe |
+| 10 | `session.js` | Load, join and resume; the poll loop's start and stop and its generation guard; seat switching; time-control refusals | The load, save-file, legacy-save, rewind, undo, step and span tests; P3 | Opus, with a fresh Opus verifier reading P3's output |
+| 11 | `views.js`; `app.js` is then wiring only | The supersede guard (`REFRESH_SEQ`); the godview-or-cell-view choice; the order of reads inside `refresh`; the escapes `test_defensive_audit_2026.py` pins | The whole browser suite; `test_defensive_audit_2026.py`; P3 per seat | Opus, with a fresh Opus verifier reading P3's output |
+
+Every move is mechanical against the inventory diff: no body changes, no load statement moves,
+and the pins see every global, listener, request and seat answer. Moves 10 and 11 carry the poll
+loop and the per-seat reads. If the owner wants the smallest safe split, stop after move 9
+(`app.js` is then about 1,200 lines: session, the poll body and the wiring).
+
+#### 9.4.5 What the existing tests do not pin (move 0)
+
+Checked against `spacesim/tests/` at `ac02206`. **What exists:** of the 42 browser tests, 4 cover
+fog of war (a player's surfaces name nothing undetected; White sees what cells cannot), 4
+plan-first (refused and malformed orders disable Issue; the dry-run follows the last edit, twice),
+3 consequence confirmation, 5 seat gates (palette time and inject entries for a non-White seat,
+bookmark refusal), 9 refusals and loads shown not thrown (time control, load twice, unparseable and
+legacy saves, a player's load, an inject, two toolbar steps), 1 menu reach, 2 start-epoch checks,
+1 sensor-window and Observer dry-run, 2 advance and span, 4 operator-seat role scope, 3 Creator
+refusals, 2 tutorial menus, plus the lookup and retag checks. Every test joins by hash, so join is
+covered; the `seat()` helper switches seats and waits for the scene each seat requests.
+
+**Not covered:** pop-out windows; which panels each seat shows; the global names and their kinds;
+listener order; the full request set of a poll and the `cell` each request names; and every panel
+without a rule test: AAR, branches, assessment, Compare, inject builder and pending queue,
+staffing, Observer designation, tasking, the four assistants, activity timeline, map controls,
+drill-down graphs, palette navigation, tour, tutorial, inspector, handover, help, display toggles,
+playbooks, bookmarks, batch, save download, brief toggle.
+
+| Pin (move 0) | What it fixes | Form |
+|---|---|---|
+| **P1 Globals** | For each of the 198 top-level names, `typeof <name>` evaluated in the page after boot, and for each `function` that `typeof window.<name>` is `"function"`; plus the `window` objects `Globe`, `Graph`, `WorldMap`, `Symbology`, `Creator`, `cellAccent`, `redrawAll`, `maybePulse`, `drawTerminator`. Catches a dropped or renamed global, a `function` turned into a `const`, a name hidden by an IIFE or a module. | Generated file `spacesim/tests/baseline/console_globals.json` |
+| **P2 Listener order** | An init script wraps `EventTarget.prototype.addEventListener` and records, in call order until the first task after `DOMContentLoaded`, each call's target (`window`, `document`, or the element's id or tag), event type and a hash of the listener's source. Bodies move verbatim, so the hashes survive a move; a reordered or lost registration does not. | Generated file `spacesim/tests/baseline/console_listeners.json` |
+| **P3 Seats and requests** | For each seat (white, blue, red, observer), after `seat()` and with the poll loop stopped: `body[data-cell]`, how many `.white-only` elements are displayed, `#issue` and the `#order-panel` controls' disabled state, which panels have content, no page error; and the sorted request templates (session id removed, seat kept) of one explicit `refresh()`, which pins 12 `GET`s for a player and 14 for White, the `/scene/blue` request for White and `/scene/observer` for the Observer as built (F3). | Generated file `spacesim/tests/baseline/console_requests.json` plus assertions |
+| **P4 Pop-outs** | For each `LAYOUT_PANELS` token (seven), open `/?layout=<token>&cell=<seat>#<sid>`: the set of visible `main > [id]`, `#brief-panel` and `#viewers-panel > [id]`, `body.popout`, `data-layout`, and the seat the window takes (`cell=observer` gives Blue, as built, F5); and the View → Pop out button opens a window with that URL (`expect_popup`). | Assertions |
+| **P5 Click paths** | One small case per region not covered above, each asserting a visible result and no page error: the list in "Not covered". Prompts and downloads through Playwright's dialog and download handlers. | Assertions, one parametrised module |
+
+Also in move 0: a test helper returns the console source, the `<script src>` files of `index.html`
+concatenated in order, and the four static test files read it instead of `app.js` alone. Their
+assertions stay textually identical, and still fail when a pinned snippet is removed (verifier).
+This edits existing tests, so move 0 is a tests-only packet, not a behaviour-preserving one (§3
+rule 5). The pins carry `@pytest.mark.verifies("NFR-2840", …)` plus the requirement of each
+behaviour where the RTM names one. The three baseline files are re-blessed only as A4's is (§3).
+
+#### 9.4.6 Do not move, risks and findings
+
+| Stays | Reason |
+|---|---|
+| The 25 load statements in `app.js`, in order (§9.4.1) | Listener registration order is behaviour (the `#assets` pair, the `keydown` chain, hints before `Creator.init` and `panels.js`). |
+| `app.js`'s name and tag position; `creator.js` and `panels.js` after it; the other tags' order | The DOMContentLoaded order across files and the `IP-1174` and `panels.js` init timing. |
+| `ricview.js`, `tleexport.js`, `creator.js`, `panels.js`, `globe.js`, `graph.js`, `world.js`, `symbology.js`, `style.css`, `index.html` except tags, `server.py` | Out of scope; each reads the globals by name. |
+| The global names and kinds listed in §9.4.1 (`SID`, `CELL`, `SCENE`, `ASSETS`, `api`, `$`, `drawMap`, `REALTIME_ON`, the test-evaluated functions, `batchRender` and `refreshAarLinks` as `function`s) | Other scripts, the tests and the recorder read them. |
+| `esc` and `_esc` both, `window.JAM_PREVIEW`, the White `/scene/blue` read, the per-poll AAR read | Behaviour as built (F1, F3, F4, F9); changing them is a package, not a move. |
+
+**Risks.** (1) A duplicate declaration kills a whole file at load or silently overrides a function;
+the inventory diff and every browser test's page-error check catch it. (2) An IIFE, a module or a
+`function`-to-`const` change hides a name or a `window` property; P1 catches it. (3) A load-time
+initialiser that reaches into a later file is a temporal-dead-zone error at load; every browser test
+sees the page error. (4) A missing `"use strict"` changes semantics without an error; the inventory
+diff checks it. (5) The training footers: forgetting one fails `test_training_sources.py` loudly.
+(6) Browser caches across an upgrade (F10). (7) Defect and feature packages that edit `app.js`
+(`BL-0440`, `BL-0414`, `BL-0415`, and the fixes F1 to F9 may become) should not land between moves 1
+and 11 unless the inventory baseline is re-taken after them; the one-PR rule serialises them, and
+the owner picks before or after the split. (8) `tools/record_walkthrough.py` and the `run-spacesim`
+driver depend on DOM ids and the global names; neither changes under these rules, and the
+`run-spacesim` walk exercises the driver on every move.
+
+**Findings** (not resolved here; each is its own package or a documentation fix if the owner wants
+it):
+
+- **F1 — the jam footprint is never drawn.** `JAM_PREVIEW` is a top-level `let` (1282), but
+  `drawMap` tests `window.JAM_PREVIEW` (2092) and `onActionChange` clears it only `if
+  (window.JAM_PREVIEW)` (1171). A `let` is not a `window` property, so the jam assistant's footprint
+  overlay never appears on the 2D map and the clear branch never runs.
+- **F2 — the Creator's 2D preview draws the wrong picture.** `creator.js:183` sets `window.SCENE =
+  scene` and calls `drawMap()`, which reads `app.js`'s `let SCENE`, so the 2D half of the preview
+  shows the live session's picture (or nothing) while the globe, handed the scene directly, shows
+  the draft. GDS-08 §7.8 and `code-map.md` say the preview is 2D and 3D.
+- **F3 — White's and the Observer's viewers do not show what GDS-08 says.** `refresh` fetches
+  `/scene/blue` for White (1561), so White's map and globe draw Blue's belief, not the ground truth
+  GDS-08 §5 gives White by default. For the Observer it fetches `/scene/observer`; `build_scene`
+  keeps only objects owned by `observer`, so the Observer's viewers are empty whatever White
+  designated (GDS-08 §1, `IP-1130`), while its panels follow the designation.
+- **F4 — ground truth reaches a player tab's page.** `refreshAAR` and `aarAt` run on every poll for
+  every seat (1582); `/aar/at` is a no-cell truth read (`FR-6220`), so a Blue or Red tab fills its
+  hidden White-only `#aar-panel` with every asset's true health and both sides' objectives. Nothing
+  is drawn, but it is in the page, against GDS-08 §2's anti-pattern and §5. The server's exposure is
+  the trust model's; the client asking for it as a player is not needed (two `GET`s per poll).
+- **F5 — an Observer's pop-out opens as Blue.** `popOut` passes `cell=observer`; the boot accepts
+  only white, blue or red from `?cell=` and falls back to Blue (2455), so the window gets Blue's
+  view and command controls. The server accepts them (client-asserted seat).
+- **F6 — GDS-08 describes console features `app.js` does not have.** Undo (§7.6; `BL-0415`), live
+  ROE change and gate approval (§7.6; `BL-0414`) are already on the backlog. Not yet: AAR playback by
+  viewpoint and speed (§7.7; no static file calls the five `aar/playback/*` routes, the console
+  scrubs `/aar/at`), cyber and SIGINT figures in the assistants (§7.2; `/cyber/compute` and
+  `/sigint/compute` are never called, the cyber assistant only summarises its fields), "one
+  selection drives everything" (§4; a fleet-row click opens the drill-down only, and neither map nor
+  globe selects on click), and alarms deep-linking to the parameter (§7.3; they open the asset).
+- **F7 — GDS-08 is stale on the client.** Its verification status says 30 browser tests "as of
+  `VR-1077`" and that the Creator has no browser test; there are 42, three of them the Creator's.
+  After B7 its §3 module list misses the eleven new files (route to `03` after move 11, as §9.3.6
+  risk 7 does for the route modules).
+- **F8 — a verb offered twice.** `actionsFor` pushes `wx.schedule_collection` for a weather payload
+  at 685 and again at 688, so the Action list shows it twice.
+- **F9 — more HTML sinks than `BL-0440` names.** `app.js` assigns `innerHTML` 63 times. `BL-0440`
+  names three unescaped sinks (conjunctions, coaching, the first inject list); others interpolate
+  server text unescaped too, for example alarm text (1952), the recovery diagnosis and blocked
+  reason (2281, 2284), manoeuvre and jam `res.error` (1249, 1313), queue and SSN rows (598–600,
+  819), fleet rows (1942), drill chips (2235) and palette labels (2781). Two identical escapers exist
+  (`esc` at 37, `_esc` at 1078), a third in `ricview.js`. `BL-0440`'s package should take the full
+  list; it edits lines B7 moves (risk 7).
+- **F10 — no cache policy on the console's files.** The static mount sends `ETag` and
+  `Last-Modified` but no `Cache-Control`, so a browser may reuse a cached `app.js` or `index.html`
+  after an upgrade. Old and new halves do not mix: a new `index.html` with a cached old `app.js`
+  declares every name twice (`SyntaxError`), an old `index.html` with a new `app.js` lacks the
+  moved functions. Tests use fresh browser contexts and cannot see it. The owner chooses: a release
+  note telling users to hard-reload, or a small package adding `Cache-Control: no-cache` for the
+  static files before move 1 (a `server.py` change, serialised with B6).
+- **F11 — B7's packet text.** §5 B7 asked for "one extracted file per commit" and a by-hand walk
+  without pop-outs or seats. This plan replaces it with one §9.4.4 move per pull request, the
+  inventory diff and the pins; B7 is amended to point here.
 
 ## 10. Tier reallocation (owner, 2026-11-15: Fable quota at 90%)
 
