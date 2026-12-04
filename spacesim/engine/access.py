@@ -12,7 +12,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
 from pydantic import BaseModel
@@ -90,15 +89,15 @@ class AccessProvider:
     def __init__(
         self,
         scene: Scene,
-        propagator: Optional[Propagator] = None,
-        config: Optional[AccessConfig] = None,
+        propagator: Propagator | None = None,
+        config: AccessConfig | None = None,
     ) -> None:
         self.scene = scene
         self.prop = propagator or ModeratePropagator()
         self.cfg = config or AccessConfig()
         self._cache: dict[tuple[str, str, str, int, int], list[AccessWindow]] = {}
 
-    def invalidate(self, actor: Optional[str] = None) -> None:
+    def invalidate(self, actor: str | None = None) -> None:
         """Drop cached windows (call after a maneuver changes an orbit)."""
         if actor is None:
             self._cache.clear()
@@ -124,7 +123,7 @@ class AccessProvider:
         self._cache[key] = out
         return out
 
-    def _sensor_id_for_actor(self, actor: str) -> Optional[str]:
+    def _sensor_id_for_actor(self, actor: str) -> str | None:
         """IP-1220 (FR-1660) — resolve either a sensor's own id or its host_asset_id to the
         actual sensor id, so an observe order/window-query naming either identifier is treated
         identically."""
@@ -235,7 +234,7 @@ class AccessProvider:
 
         return access, (lambda t: max(0.0, metrics(t)[0]) / 90.0)
 
-    def _sensor_orbit(self, sensor: Sensor, t: int) -> Optional[OrbitState]:
+    def _sensor_orbit(self, sensor: Sensor, t: int) -> OrbitState | None:
         """IP-1220 (FR-1660) — a hosted sensor's position follows its host Asset's current
         propagated orbital state instead of its own (typically absent) ``orbit``. Additive:
         a sensor with no ``host_asset_id`` resolves to its own ``orbit`` exactly as before."""
@@ -378,7 +377,7 @@ def _find_windows(
     t = t0
     prev_t = t0
     prev = access_fn(t0)
-    start: Optional[int] = t0 if prev else None
+    start: int | None = t0 if prev else None
     peak = quality_fn(t0) if prev else 0.0
 
     while t < horizon:

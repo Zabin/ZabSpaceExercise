@@ -26,7 +26,6 @@ dependency) exactly as ``propagator._tle_rv`` does.
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 import numpy as np
 
@@ -221,6 +220,6 @@ def state_to_tle(r_m, v_ms, t_micros: int, *, satnum: int = PLACEHOLDER_SATNUM,
 
 
 def orbit_to_tle(orbit: OrbitState, r_m, v_ms, t_micros: int,
-                 identity: Optional[dict] = None) -> dict:
+                 identity: dict | None = None) -> dict:
     """Convenience: ``state_to_tle`` with ``orbit``'s Design-Decision-2 identity."""
     return state_to_tle(r_m, v_ms, t_micros, **(identity or tle_identity(orbit)))

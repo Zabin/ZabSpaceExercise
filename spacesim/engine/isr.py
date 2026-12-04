@@ -14,7 +14,6 @@ Beam mode hierarchy:
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 
 # Beam mode look-up by payload type.
@@ -93,7 +92,7 @@ _DEFAULT_MODE: dict[str, str] = {
 _BASE_SOC_DRAIN = 0.05
 
 
-def beam_params(payload_type: str, beam_mode: Optional[str] = None) -> tuple[dict, str]:
+def beam_params(payload_type: str, beam_mode: str | None = None) -> tuple[dict, str]:
     """Return (params_dict, resolved_mode_name) for the given payload type and requested mode.
 
     Falls back to the payload type's default mode if beam_mode is None or unrecognized.
@@ -144,10 +143,10 @@ def phase_angle_factor(phase_angle_deg: float, usable_range: tuple[float, float]
 
 
 def effective_gain(base_gain: float, look_angle_deg: float, bp: dict,
-                    target_regime: Optional[str] = None,
-                    band_affinity: Optional[str] = None,
-                    phase_angle_deg: Optional[float] = None,
-                    usable_phase_range: Optional[tuple[float, float]] = None) -> float:
+                    target_regime: str | None = None,
+                    band_affinity: str | None = None,
+                    phase_angle_deg: float | None = None,
+                    usable_phase_range: tuple[float, float] | None = None) -> float:
     """Compute confidence-gain adjusted for beam-mode and off-nadir angle.
 
     EO: off-nadir degrades resolution and thus gain (cosine weighting).

@@ -13,7 +13,7 @@ flag on the instance; reversible link effects carry a window/persistence span.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Literal, Optional, Protocol
+from typing import TYPE_CHECKING, Literal, Protocol
 
 from pydantic import BaseModel, Field
 
@@ -49,17 +49,17 @@ class EffectInstance(BaseModel):
 
     # Resolution inputs:
     success_prob: float = 0.9             # base probability / base susceptibility for safe_mode
-    access_vector: Optional[str] = None   # cyber: which modeled vulnerability
+    access_vector: str | None = None   # cyber: which modeled vulnerability
     persistence_s: float = 0.0            # reversible duration when no window span is given
-    window_start: Optional[int] = None    # filled by the order layer from the access window
-    window_end: Optional[int] = None
+    window_start: int | None = None    # filled by the order layer from the access window
+    window_end: int | None = None
     # Safe-mode inducement (12-safe-mode-loop.md §6.1); only read when intended_outcome=safe_mode:
     sm_susceptibility: float = 1.0        # White-Cell master dial multiplier
     persistence_bonus: float = 1.0        # sustained vs. one-shot attempt
     # IP-1290 (FR-1450) — the issuing order's action type (jam/engage/cyber/...), additive; used
     # only to look up a declared per-effect-class detectability override. None for any effect
     # instance built before this package (e.g. direct EffectInstance() construction in tests).
-    order_action_type: Optional[str] = None
+    order_action_type: str | None = None
 
 
 class EffectOutcome(BaseModel):
@@ -86,10 +86,10 @@ class DebrisField(BaseModel):
     region: dict = Field(default_factory=dict)
     # IP-1240 (FR-1430) — a coarse, display-only estimate; never consulted by Access Window
     # computation or conjunction-screening, per FS-124's own Scope boundary.
-    persistence_estimate: Optional[str] = None
+    persistence_estimate: str | None = None
 
 
-def _persistence_estimate(altitude_km: Optional[float]) -> Optional[str]:
+def _persistence_estimate(altitude_km: float | None) -> str | None:
     """IP-1240 (FR-1430) — a coarse debris-persistence estimate by altitude, grounded in `R117`
     v1.2 §3.1's banded real-world figures (Alfriend & Lewis): below ~300-400km, drag-dominated
     decay is weeks-to-months; 600-1000km stretches to years-decades; above ~900km, small-debris
@@ -125,14 +125,14 @@ _EVASION_RESIDUAL = 0.4
 
 
 class ModerateEffectResolver:
-    def __init__(self, detectability_config: Optional[list[dict]] = None) -> None:
+    def __init__(self, detectability_config: list[dict] | None = None) -> None:
         # IP-1290 (FR-1450) — vignette-declared per-effect-class detectability/attribution-
         # difficulty overrides, keyed by IP-1270's shared enumeration (order action type ×
         # five-D's reversibility category). Additive/optional: absent (default []) reproduces
         # FR-1410's existing single fixed attribution-confidence setting exactly.
         self.detectability_config = detectability_config or []
 
-    def _class_confidence(self, action_type: Optional[str], category: str) -> Optional[float]:
+    def _class_confidence(self, action_type: str | None, category: str) -> float | None:
         for rule in self.detectability_config:
             rt, rc = rule.get("action_type"), rule.get("reversibility_category")
             if rt is not None and rt != action_type:
@@ -254,7 +254,7 @@ def _victim_cell(world: WorldState, effect: EffectInstance) -> str:
     return target.owner if target is not None else "unknown"
 
 
-def is_link_denied(world: WorldState, target_id: str, t: int, link: Optional[str] = None) -> bool:
+def is_link_denied(world: WorldState, target_id: str, t: int, link: str | None = None) -> bool:
     """``link`` scopes the check to a single channel (``uplink``/``downlink``/``crosslink``);
     omitted, it matches any jammed link — back-compat for callers that predate §N9 scoping.
     """

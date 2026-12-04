@@ -10,8 +10,6 @@ of time (no hidden mutation) and stays deterministic under replay.
 
 from __future__ import annotations
 
-from typing import Optional
-
 from pydantic import BaseModel, Field
 
 from spacesim.engine.orbit import OrbitState
@@ -34,11 +32,11 @@ class Track(BaseModel):
     confidence: float = 1.0            # value AT last_observation
     characterized: bool = False
     classification: str = "unknown"    # friend|hostile|neutral|unknown
-    state_estimate: Optional[OrbitState] = None
+    state_estimate: OrbitState | None = None
     uncertainty: TrackUncertainty = Field(default_factory=TrackUncertainty)
     uncertainty_at_obs: TrackUncertainty = Field(default_factory=TrackUncertainty)
     source: str = "own_sensor"
-    last_footprint: Optional[list[list[float]]] = None   # 4 × [lat_deg, lon_deg] from last ISR collect
+    last_footprint: list[list[float]] | None = None   # 4 × [lat_deg, lon_deg] from last ISR collect
     last_beam_mode: str = "stripmap"
     last_collection_t: int = 0
 
@@ -55,8 +53,8 @@ class Track(BaseModel):
 
 
 def confidence_at_decision(
-    tracks: list[Track], cell: str, target: Optional[str], now: int,
-) -> Optional[float]:
+    tracks: list[Track], cell: str, target: str | None, now: int,
+) -> float | None:
     """Read-only: the issuing cell's live track confidence for ``target`` at decision time ``now``.
 
     Mirrors ``WorldState.track_for`` but takes the track list directly rather than a ``WorldState``
@@ -80,7 +78,7 @@ def observe(
     now: int,
     quality: float = 1.0,
     characterizes: bool = True,
-    classification: Optional[str] = None,
+    classification: str | None = None,
 ) -> None:
     """Apply a sensor report: reset confidence/last-observation and collapse the uncertainty volume."""
     track.confidence = max(0.0, min(1.0, quality))

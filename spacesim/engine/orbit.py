@@ -9,7 +9,7 @@ and converted to radians for the math.
 from __future__ import annotations
 
 import math
-from typing import Literal, Optional
+from typing import Literal
 
 import numpy as np
 from pydantic import BaseModel
@@ -24,18 +24,18 @@ class OrbitState(BaseModel):
     epoch: int = 0  # sim time (micros) the elements are valid at
 
     # Keplerian (metres / degrees)
-    a_m: Optional[float] = None
-    e: Optional[float] = None
-    i_deg: Optional[float] = None
-    raan_deg: Optional[float] = None
-    argp_deg: Optional[float] = None
-    ta_deg: Optional[float] = None  # true anomaly at epoch
+    a_m: float | None = None
+    e: float | None = None
+    i_deg: float | None = None
+    raan_deg: float | None = None
+    argp_deg: float | None = None
+    ta_deg: float | None = None  # true anomaly at epoch
 
     # TLE
-    tle_line1: Optional[str] = None
-    tle_line2: Optional[str] = None
+    tle_line1: str | None = None
+    tle_line2: str | None = None
 
-    regime: Optional[Regime] = None
+    regime: Regime | None = None
 
     def model_post_init(self, _ctx) -> None:
         if self.regime is None and self.source == "kepler" and self.a_m is not None:
