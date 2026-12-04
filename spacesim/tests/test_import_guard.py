@@ -173,12 +173,12 @@ def test_engine_reads_no_wall_clock():
         bare_wall_names = _byname_wall_clock_imports(tree)
         if bare_wall_names:
             for node in ast.walk(tree):
-                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                    if node.func.id in bare_wall_names:
-                        offenders.append(
-                            f"{path.name}: calls by-name wall-clock function "
-                            f"{node.func.id}()"
-                        )
+                if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                        and node.func.id in bare_wall_names):
+                    offenders.append(
+                        f"{path.name}: calls by-name wall-clock function "
+                        f"{node.func.id}()"
+                    )
 
     assert not offenders, "engine reads the wall clock: " + "; ".join(offenders)
 
@@ -196,11 +196,8 @@ def test_only_rng_module_imports_random():
         tree = ast.parse(path.read_text(), filename=str(path))
         roots = _imported_roots(tree)
         for r in roots:
-            if r == "random" or r.startswith("random."):
-                offenders.append(f"{path.name}: imports {r}")
-            elif r == "numpy.random" or r.endswith(".numpy.random"):
-                offenders.append(f"{path.name}: imports {r}")
-            elif r.endswith(".random"):
+            if (r == "random" or r.startswith("random.")
+                    or r == "numpy.random" or r.endswith((".numpy.random", ".random"))):
                 offenders.append(f"{path.name}: imports {r}")
     assert not offenders, "engine modules importing a 'random' module: " + ", ".join(offenders)
 
@@ -218,9 +215,9 @@ def test_engine_uses_no_dynamic_import():
                 if dotted and dotted.endswith("import_module"):
                     offenders.append(f"{path.name}: calls {dotted}")
             # `__import__(...)` — bare-name call.
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                if node.func.id == "__import__":
-                    offenders.append(f"{path.name}: calls __import__()")
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                    and node.func.id == "__import__"):
+                offenders.append(f"{path.name}: calls __import__()")
     assert not offenders, "engine uses dynamic import: " + "; ".join(offenders)
 
 
@@ -242,9 +239,9 @@ def _scan_for_wall_clock(src: str) -> list[str]:
             tail = ".".join(dotted.split(".")[-2:])
             if tail in WALL_CLOCK_ATTRS:
                 offenders.append(f"attr:{tail}")
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            if node.func.id in bare_names:
-                offenders.append(f"call:{node.func.id}")
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id in bare_names):
+            offenders.append(f"call:{node.func.id}")
     return offenders
 
 
@@ -277,9 +274,9 @@ def _scan_for_dynamic_imports(src: str) -> list[str]:
             dotted = _dotted_attr(node.func)
             if dotted and dotted.endswith("import_module"):
                 found.append(dotted)
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            if node.func.id == "__import__":
-                found.append("__import__")
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == "__import__"):
+            found.append("__import__")
     return found
 
 

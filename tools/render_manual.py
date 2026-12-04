@@ -76,7 +76,7 @@ def draw_world(d, project, maxjump=None):
 
 def canvas(cell, subtitle):
     img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img)
-    accent = CELL_ACCENT[cell] if cell in CELL_ACCENT else BORDER
+    accent = CELL_ACCENT.get(cell, BORDER)
     _ACTIVE_CELL[0] = cell
     d.rectangle([0, 0, W, 36], fill=(17, 22, 29))
     # FW user-added #11/#12 — cell-accent toolbar underline (mirrors web CSS).
@@ -97,7 +97,7 @@ def canvas(cell, subtitle):
 
 
 def panel(d, x, y, w, h, title):
-    accent = CELL_ACCENT[_ACTIVE_CELL[0]] if _ACTIVE_CELL[0] in CELL_ACCENT else BORDER
+    accent = CELL_ACCENT.get(_ACTIVE_CELL[0], BORDER)
     d.rounded_rectangle([x, y, x + w, y + h], radius=6, fill=PANEL, outline=BORDER)
     # FW user-added #3/#4/#5 — left-side cell accent bar + tinted h2 underline.
     d.line([x + 1, y + 1, x + 1, y + h - 1], fill=accent, width=3)
@@ -162,7 +162,7 @@ def draw_map(d, x, y, w, h, scene, title):
             run.append((X, Y)); prev = (X, Y)
         if len(run) > 1: d.line(run, fill=track_col)
     # Cell-accent for own-asset markers (matches the live UI).
-    accent = CELL_ACCENT[_ACTIVE_CELL[0]] if _ACTIVE_CELL[0] in CELL_ACCENT else GREEN
+    accent = CELL_ACCENT.get(_ACTIVE_CELL[0], GREEN)
     if accent == BORDER: accent = GREEN
     for a in scene.assets:
         px, py = P(a.lon_deg, a.lat_deg)
@@ -577,7 +577,7 @@ def draw_globe(img, d, x, y, w, h, scene, title, cam):
     for lat in range(-60, 61, 30):
         seg(lambda t, L=lat: (L, t), -180, 180)
     # FW user-added #1 — orbital paths on the globe (own assets only).
-    accent = CELL_ACCENT[_ACTIVE_CELL[0]] if _ACTIVE_CELL[0] in CELL_ACCENT else GREEN
+    accent = CELL_ACCENT.get(_ACTIVE_CELL[0], GREEN)
     if accent == BORDER: accent = GREEN
     track_col = (110, 124, 142)
     for a in scene.assets:

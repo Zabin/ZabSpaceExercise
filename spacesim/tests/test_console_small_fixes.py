@@ -70,7 +70,7 @@ def test_bulk_import_duplicate_asset_id_in_one_file_keeps_the_first():
     api = InProcessSession()
     sid = api.load_vignette("leo-isr-denial", seed=1)
     mgr = api._sessions[sid]
-    text = "\n".join(["FIRST", _TLE1, _TLE2, "SECOND", _TLE1, _TLE2_B])
+    text = f"FIRST\n{_TLE1}\n{_TLE2}\nSECOND\n{_TLE1}\n{_TLE2_B}"
     reports = mgr.bulk_import("tle", text, {"FIRST": {"asset_id": "DUP-1", "owner": "blue"},
                                             "SECOND": {"asset_id": "DUP-1", "owner": "blue"}})
     assert [r["ok"] for r in reports] == [True, False]

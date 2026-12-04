@@ -566,7 +566,7 @@ def test_bulk_import_tle_route_end_to_end():
         in_epoch_tle,  # IP-1086: a TLE valid at the 2030 exercise start
     )
     tle1, tle2 = in_epoch_tle()
-    content = "\n".join(["HTTP-BULK-1", tle1, tle2])
+    content = f"HTTP-BULK-1\n{tle1}\n{tle2}"
     resp = c.post(f"/api/sessions/{sid}/force/bulk_import?cell=white",
                    json={"format": "tle", "content": content,
                          "assignments": {"HTTP-BULK-1": {"asset_id": "HTTP-BULK-1", "owner": "blue"}}})

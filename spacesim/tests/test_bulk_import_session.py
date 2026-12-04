@@ -115,7 +115,7 @@ def test_bulk_import_unrecognizable_file_raises():
 def test_bulk_import_object_missing_assignment_reported_as_failure_not_dropped():
     api, sid = _unstarted()
     mgr = api._sessions[sid]
-    text = "\n".join(["SAT-X", _TLE1, _TLE2])
+    text = f"SAT-X\n{_TLE1}\n{_TLE2}"
     reports = mgr.bulk_import("tle", text, {})
     assert len(reports) == 1
     assert reports[0]["ok"] is False
@@ -128,7 +128,7 @@ def test_bulk_import_against_started_session_returns_empty_no_assets_added():
     api, sid = _unstarted()
     mgr = api._sessions[sid]
     api.start(sid)
-    text = "\n".join(["SAT-X", _TLE1, _TLE2])
+    text = f"SAT-X\n{_TLE1}\n{_TLE2}"
     reports = mgr.bulk_import("tle", text, {"SAT-X": {"asset_id": "SAT-X"}})
     assert reports == []
     assert "SAT-X" not in mgr.world.assets

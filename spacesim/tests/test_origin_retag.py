@@ -360,7 +360,7 @@ def test_no_check_in_the_guard_calls_skip_or_is_skipif_marked():
 
 
 def _run_guard(tmp_path, *marker_args):
-    xml = tmp_path / ("j%d.xml" % len(marker_args))
+    xml = tmp_path / (f"j{len(marker_args)}.xml")
     cmd = [sys.executable, "-m", "pytest", str(_THIS), "-q", "-p", "no:cacheprovider", "--junitxml", str(xml),
            "-k", "not test_no_double_skip_across_the_three_ways", *marker_args]
     proc = subprocess.run(cmd, cwd=bi.TESTS_DIR.parent.parent, capture_output=True, text=True, timeout=300)

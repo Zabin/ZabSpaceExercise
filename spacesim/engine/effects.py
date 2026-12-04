@@ -219,17 +219,16 @@ class ModerateEffectResolver:
         p = effect.success_prob
         target = world.assets.get(effect.target)
 
-        if effect.category == "cyber":
-            if target is not None:
-                for vuln in target.cyber_vulnerabilities:
-                    if vuln.get("vector") == effect.access_vector:
-                        if vuln.get("patched"):
-                            return 0.0  # patched vulnerability: the access vector is closed
-                        break
-                else:
-                    if effect.access_vector is not None:
-                        return 0.0  # no matching access vector → no foothold
-                p *= _POSTURE_FACTOR.get(getattr(target, "cyber_posture", "medium"), 1.0)
+        if effect.category == "cyber" and target is not None:
+            for vuln in target.cyber_vulnerabilities:
+                if vuln.get("vector") == effect.access_vector:
+                    if vuln.get("patched"):
+                        return 0.0  # patched vulnerability: the access vector is closed
+                    break
+            else:
+                if effect.access_vector is not None:
+                    return 0.0  # no matching access vector → no foothold
+            p *= _POSTURE_FACTOR.get(getattr(target, "cyber_posture", "medium"), 1.0)
 
         # Audit 2026-06 §C1 — defender-side modifiers. Without these the trainee's
         # frequency-hop / user-shift / evasion burns only change the telemetry display

@@ -13,11 +13,7 @@ _TLE2B = "2 43013  98.5691 100.1234 0001234  90.1234 270.1234 14.19560570123456"
 
 @pytest.mark.verifies("FR-5220")
 def test_parse_multi_tle_with_and_without_name_lines():
-    text = "\n".join([
-        "ISS (ZARYA)",
-        _TLE1, _TLE2,
-        _TLE1B, _TLE2B,
-    ])
+    text = f"ISS (ZARYA)\n{_TLE1}\n{_TLE2}\n{_TLE1B}\n{_TLE2B}"
     objects = parse_multi_tle(text)
     assert len(objects) == 2
     assert objects[0]["raw_id"] == "ISS (ZARYA)"
