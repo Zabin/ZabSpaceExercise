@@ -1310,6 +1310,20 @@ the integration review of the 40 unreviewed packages (`10`).
 
 **Not planned here.** Other test-gap rows (`BL-0463`'s allow-list entry is a separate cleanup); the other C5 rows, each its own package.
 
+## Refactor packet C5: `BL-0455` (2026-12-04)
+
+**Input:** backlog `BL-0455` (Low), found by C3b; project owner's "Yes to all" to authorizing the Low defect packages, 2026-12-04 (MSTR-006 §3).
+
+| Unit | Work | Seam | Package |
+|---|---|---|---|
+| 1 | The five browser fixtures (`browser_path`, `content`, `server`, `pw_browser`, `console`) move from `test_browser_console_rules.py` to `conftest.py`; the Chromium lookup, page init script and `Console` driver they build on move to a plain helper module `browser_support.py`; the two importing modules drop their imports and `noqa` comments | `tests/` only | IP-1098 |
+
+**Why one package.** One move; the fixtures, their helpers and the two importers cannot be split without leaving a broken intermediate state.
+
+**Why no production code and no test change.** No test body, assertion, marker or skip condition is touched; the collected test-id lists (all, `-m browser`, `-m "not browser"`) are identical before and after.
+
+**Not planned here.** Other test-structure rows; the other C5 rows, each its own package.
+
 ## Related
 
 [`00-master-build-plan.md`](00-master-build-plan.md) · [`packages/INDEX.md`](packages/INDEX.md) ·
