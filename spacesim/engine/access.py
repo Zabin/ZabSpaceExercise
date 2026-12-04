@@ -1,6 +1,6 @@
 """AccessProvider — computes the gating windows for all six access channels.
 
-This is the second fidelity seam (``03-simulation-engine.md`` §2-3). Every player action is gated
+This is the second fidelity seam (GDS-03 §2.1, ``docs/architecture/03-architecture.md``). Every player action is gated
 by a window from here: you can only command/observe/jam/engage/rendezvous when geometry permits.
 The moderate v1 model uses elevation masks, line-of-sight, lighting, altitude reach, and range
 thresholds; a high-fidelity link-budget / Lambert-intercept model can replace it behind the same
@@ -68,7 +68,7 @@ class AccessConfig:
     isl_max_range_m: float = 60_000e3   # max crosslink range (allows LEO<->relay geometry)
     sample_step_s: float = 20.0         # base sampling step (auto-refined for short LEO passes)
     edge_refine_s: float = 1.0          # bisection precision for window edges
-    atmospheric_refraction: bool = False  # FUTURE-WORK §10.C.13: Saemundsson bend angle on elevation
+    atmospheric_refraction: bool = False  # former future-work list §10.C.13: Saemundsson bend angle on elevation
 
 
 def _refracted_elevation(h_true_deg: float) -> float:
@@ -185,7 +185,7 @@ class AccessProvider:
 
     def _ground_sat_predicate(self, site: GroundSite, sat: OrbitState, mask_deg: float):
         refract = self.cfg.atmospheric_refraction
-        # FUTURE-WORK §10.C.12 — per-azimuth mask table (terrain-aware horizon).
+        # Former future-work list §10.C.12 — per-azimuth mask table (terrain-aware horizon).
         table = getattr(site, "mask_table", None) or []
         def site_mask(az_deg: float) -> float:
             if not table:

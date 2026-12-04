@@ -143,7 +143,7 @@ def srp_acceleration(r_eci: np.ndarray, sun_unit_vec: np.ndarray, srp_area_m2: f
                       eclipse_fraction: float = 1.0) -> np.ndarray:
     """Solar radiation pressure acceleration (m/s²).
 
-    eclipse_fraction: 1.0 = fully sunlit, 0.0 = in umbra, intermediate = penumbra (FW §10).
+    eclipse_fraction: 1.0 = fully sunlit, 0.0 = in umbra, intermediate = penumbra (former future-work list §10).
     """
     if srp_area_m2 <= 0.0 or mass_kg <= 0.0 or eclipse_fraction <= 0.0:
         return np.zeros(3)

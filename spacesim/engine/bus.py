@@ -1,4 +1,4 @@
-"""Bus & payload state-of-health model (``01-research/06`` §5, ``12-safe-mode-loop.md`` §8).
+"""Bus & payload state-of-health model (``01-research/06`` §5, GDS-05 ``FR-B5``).
 
 Every satellite carries a small live ``BusState`` — power (battery + eclipse), attitude,
 thermal, propulsion, onboard storage (C&DH), and comms — each limit-checked to green/yellow/red.
@@ -64,7 +64,7 @@ class ThermalState(BaseModel):
     status: Status = "green"
     mode: Literal["nominal", "survival", "operational"] = "operational"
     heater_on: bool = False
-    # FW §11.B.11 — extended thermal model.
+    # Former future-work list §11.B.11 — extended thermal model.
     temp_c: float = 20.0                       # current bus temperature (°C)
     temp_low_c: float = -20.0                  # survival-mode trigger when below this
     temp_high_c: float = 40.0                  # survival-mode trigger when above this
@@ -102,7 +102,7 @@ class SafeModeState(BaseModel):
     defender_diagnosis: str = "unknown"      # unknown|suspected_attack|fault|<subsystem>
     passes_used: int = 0
     blocked_reason: str | None = None     # e.g. "root cause persists: unpatched ground_modem"
-    # FUTURE-WORK §5: per-step recovery deep-links so the recovery strip can highlight progress.
+    # Former future-work list §5: per-step recovery deep-links so the recovery strip can highlight progress.
     # Steps are tracked deterministically by the RecoverySystem handlers; the operator can see
     # which step is "current" (next to run) vs "done" or "blocked".
     current_step: str = "establish_contact"  # establish_contact|dump_telemetry|diagnose|patch|re_enable|done|blocked
@@ -280,8 +280,8 @@ def advance_bus(bus: BusState, payload: PayloadState | None, now: int, sunlit: f
     direction in busmodel.py). A ``bool`` is also accepted (True→1.0, False→0.0) for the unit
     tests and legacy callers. A tick that straddles the terminator blends charge and drain by
     the lit fraction rather than binary-switching — so the battery curve ramps smoothly through
-    penumbra instead of stepping off a cliff (audit Jun 2026 §TT&C FIX 2; FW §11.B.10).
-    ``space_weather`` ∈ {"none", "minor", "severe"} scales eclipse drain (FUTURE-WORK §10.C.11).
+    penumbra instead of stepping off a cliff (audit Jun 2026 §TT&C FIX 2; former future-work list §11.B.10).
+    ``space_weather`` ∈ {"none", "minor", "severe"} scales eclipse drain (former future-work list §10.C.11).
     """
     dt = max(0.0, (now - bus.last_update) / 1_000_000)
     lit = max(0.0, min(1.0, float(sunlit)))

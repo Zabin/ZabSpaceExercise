@@ -1,4 +1,4 @@
-"""Bus & payload command verbs — a first real, deterministic batch (``13-operator-command-catalog.md``).
+"""Bus & payload command verbs — a first real, deterministic batch (this module is the as-built command catalog).
 
 Each verb mutates the asset's ``BusState``/``PayloadState`` **inside the deterministic event loop**
 (via the ``execute_command`` handler in ``orders.py``), so it is replay-safe and its effect shows up
@@ -156,7 +156,7 @@ def apply_command(world, actor_id: str, verb: str, params: dict, now: int) -> tu
         return True, "collecting"
 
     if verb == "isr.shutter_sensor":
-        # Closes the optical shutter against laser dazzle/blinding (docs/AUDIT-2026-06-COMMANDS.md
+        # Closes the optical shutter against laser dazzle/blinding (docs/reviews/AUDIT-2026-06-COMMANDS.md
         # §N8); while shut the sensor cannot collect, so an open shutter is required first.
         p = a.payload_state
         if p is None:
@@ -311,7 +311,7 @@ def apply_command(world, actor_id: str, verb: str, params: dict, now: int) -> tu
         return True, "evasion_burn_executed"
 
     if verb == "sigint.task_collection":
-        # FW §11.A.6 — extended params: band, intercept_mode (scan/track/geolocate),
+        # Former future-work list §11.A.6 — extended params: band, intercept_mode (scan/track/geolocate),
         # dwell_s, confidence_threshold.  Persists in payload_state.detail for telemetry.
         if a.payload_state is None: return False, "no_payload"
         a.payload_state.collecting = True
@@ -328,7 +328,7 @@ def apply_command(world, actor_id: str, verb: str, params: dict, now: int) -> tu
         return True, "scheduled"
 
     # ------------------------------------------------------------------
-    # FUTURE-WORK §3 catalog-verb gap fill (batch).  Most of these capture
+    # Former future-work list §3 catalog-verb gap fill (batch).  Most of these capture
     # a posture / configuration flag in the catch-all ``detail`` dict so
     # they remain observable in telemetry without growing the typed model.
     # ------------------------------------------------------------------
@@ -419,7 +419,7 @@ def apply_command(world, actor_id: str, verb: str, params: dict, now: int) -> tu
         return True, "escort_posture_set"
 
     # ------------------------------------------------------------------
-    # FUTURE-WORK §3 batch 6a — second tranche of catalog verbs.
+    # Former future-work list §3 batch 6a — second tranche of catalog verbs.
     # ------------------------------------------------------------------
     if verb == "prop.cancel_burn":
         # Cancel any queued maneuver for this actor (best-effort; one verb-cancel per call).
@@ -527,10 +527,10 @@ def apply_command(world, actor_id: str, verb: str, params: dict, now: int) -> tu
         return True, f"nulled_{target}"
 
     # ------------------------------------------------------------------
-    # Final catalog-verb fill — completes §3 of FUTURE-WORK.md.
+    # Final catalog-verb fill — completes §3 of the former future-work list.
     # ------------------------------------------------------------------
     if verb == "satcom.set_frequency_plan":
-        # FW §11.A.5 — beam-shaping params: plan, beam_pattern, polarization, eirp_dbm,
+        # Former future-work list §11.A.5 — beam-shaping params: plan, beam_pattern, polarization, eirp_dbm,
         # freq_hopping_rate_hz, null_steering_targets.  All optional; any subset persists in detail.
         if a.payload_state is None: return False, "no_payload"
         plan = params.get("plan", "default")

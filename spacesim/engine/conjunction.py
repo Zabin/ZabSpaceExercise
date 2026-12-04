@@ -1,4 +1,4 @@
-"""Conjunction screening (FUTURE-WORK §2).
+"""Conjunction screening (former future-work list §2).
 
 Read-only / advisory: given the live `WorldState` and a propagator, find pairs of orbital
 assets whose ranges drop below a threshold within a horizon. Operators use the output to

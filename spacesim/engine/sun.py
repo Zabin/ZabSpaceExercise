@@ -56,7 +56,7 @@ def eclipse_fraction(r_eci_sat: np.ndarray, micros: int) -> float:
                    the umbra and penumbra cone radii at the satellite's distance.
 
     Used by `engine/bus.py` to ramp battery drain smoothly through terminator
-    crossings instead of binary-switching (FW §11.B.10).
+    crossings instead of binary-switching (former future-work list §11.B.10).
     """
     sun = sun_unit_eci(micros)
     proj = float(np.dot(r_eci_sat, sun))

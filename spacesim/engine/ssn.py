@@ -1,6 +1,7 @@
 """Mock Space Surveillance Network — per-cell, request-tasked observation enterprise.
 
-Implements the design in ``docs/SSN-DESIGN.md``. Each cell owns one ``SSNNetwork`` of
+Implements the mock SSN of GDS-03 §2.3 and GDS-04 §1.13 (``FR-3210``, ``FR-3220``; the preset table, processing
+delays and capacity rule are defined only in this module). Each cell owns one ``SSNNetwork`` of
 ``network: True`` sensors instantiated at vignette load from a **dispersion preset**
 (``sparse``/``regional``/``global``/``proliferated``). Operators submit **requests** (intent +
 target + regime + priority); the network resolves them at submission via the existing
@@ -9,7 +10,7 @@ delay, schedule two deterministic events (``ssn_collect`` then ``ssn_deliver``) 
 timeline. Replay reproduces both events byte-identically; cancel-before-collect is replay-safe
 via the scheduler's tag-cancel (the events never log).
 
-Affiliations (per `SSN-DESIGN.md` §3): Blue → coalition (broader spread, higher processing delay,
+Affiliations (retired v1 SSN design note §3): Blue → coalition (broader spread, higher processing delay,
 −1 concurrency); Red → national (preset as-is). Networks are fog-scoped — requests, queue, and
 products belong only to the requester; White sees both.
 """
@@ -36,13 +37,13 @@ _CONCURRENCY = {"sparse": 1, "regional": 2, "global": 3, "proliferated": 5}
 # Hybrid SLA: max-wait per priority (seconds); processing/dissemination delay per priority.
 MAX_WAIT_S       = {"immediate": 900, "priority": 3600, "routine": 21600}
 PROCESSING_DELAY_S = {"immediate": 120, "priority": 600, "routine": 1800}
-# FUTURE-WORK §7 — per-priority "cost" (collection-budget units). Forces White-Cell triage
+# Former future-work list §7 — per-priority "cost" (collection-budget units). Forces White-Cell triage
 # when the budget is finite; defaults are tuned so a 100-unit budget covers ~5 immediate /
 # ~15 priority / ~50 routine requests over a session.
 PRIORITY_COST    = {"immediate": 20, "priority": 7, "routine": 2}
 COALITION_DELAY_MULTIPLIER = 1.5         # coalition queues a partner-shared product (§7.1)
 
-# Sensor type → regimes the SSN deems eligible (`SSN-DESIGN.md` §5 matrix). Ground radar is
+# Sensor type → regimes the SSN deems eligible (retired v1 SSN design note §5 matrix). Ground radar is
 # intentionally NOT eligible for GEO (forces sparse radar-only nets to fail GEO requests cleanly).
 _REGIME_FOR_KIND = {
     "ground_radar":   {"LEO", "MEO"},
@@ -103,7 +104,7 @@ class SSNRequest:
     product_at: int | None = None
     state: str = "DRAFT"                      # DRAFT | SCHEDULED | COLLECTED | DELIVERED | CANCELLED | FAILED
     fail_reason: str | None = None
-    # FUTURE-WORK §7 — route through a non-organic network (e.g. "commercial"). When empty,
+    # Former future-work list §7 — route through a non-organic network (e.g. "commercial"). When empty,
     # uses the cell's own network (legacy default). When set, looks up self.networks[network].
     network: str = ""
 
@@ -132,7 +133,7 @@ def instantiate_network(world: WorldState, cell: str, dispersion: str,
 
     ``dispersion=='off'`` returns ``None``. Affiliations default per the design: Blue → coalition,
     Red → national. ``sensor_owner`` lets the commercial network use ``neutral`` sensors while
-    keeping the network keyed by ``cell="commercial"`` (FUTURE-WORK §7).
+    keeping the network keyed by ``cell="commercial"`` (former future-work list §7).
     """
     if dispersion in (None, "off", ""):
         return None
@@ -189,7 +190,7 @@ class SSNSystem:
         self.access_config = access_config
         self._bookings: dict[str, list[tuple[int, int]]] = {}     # sensor_id -> [(start, end)]
         self._inflight: dict[str, int] = {c: 0 for c in networks}
-        # FUTURE-WORK §7 — collection-budget triage. None = unlimited (current default).
+        # Former future-work list §7 — collection-budget triage. None = unlimited (current default).
         # Otherwise: per-cell remaining budget units, decremented by PRIORITY_COST on submit.
         self.budgets: dict[str, int] | None = dict(budgets) if budgets is not None else None
         sim.register_handler("ssn_collect", self._h_collect)
@@ -219,7 +220,7 @@ class SSNSystem:
 
     def submit_request(self, cell: str, req: SSNRequest) -> SSNAck:
         """Hybrid resolution + deterministic scheduling. Read-only on failure paths."""
-        # FUTURE-WORK §7 — third-party / commercial network routing. If req.network is set
+        # Former future-work list §7 — third-party / commercial network routing. If req.network is set
         # (e.g. "commercial"), use that network's sensors instead of the cell's organic SSN.
         # Falls back to the cell's own network when unset (legacy behaviour).
         net_key = req.network or cell
@@ -232,7 +233,7 @@ class SSNSystem:
             return SSNAck(ok=False, reason="bad_priority")
         if req.target not in self.world.assets:
             return SSNAck(ok=False, reason="no_such_target")
-        # FUTURE-WORK §7 — collection-budget triage. Commercial requests cost 2× as much.
+        # Former future-work list §7 — collection-budget triage. Commercial requests cost 2× as much.
         if self.budgets is not None:
             cost = PRIORITY_COST[req.priority] * (2 if req.network == "commercial" else 1)
             remaining = self.budgets.get(cell, 0)

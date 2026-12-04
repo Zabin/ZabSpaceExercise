@@ -1,4 +1,4 @@
-"""Propagator — the orbit-propagation fidelity seam (``03-simulation-engine.md`` §2).
+"""Propagator — the orbit-propagation fidelity seam (GDS-03 §2.1).
 
 The moderate v1 implementation propagates fictional Keplerian assets analytically (two-body + J2
 secular) and real TLE assets via sgp4 (lazy-imported so the engine still imports without the
@@ -58,7 +58,7 @@ class ModeratePropagator:
 
 
 class HighFidelityPropagator:
-    """Stub for the P8 high-fidelity propagator seam (FUTURE-WORK §2 / build-spec/04 §10 M8).
+    """Stub for the P8 high-fidelity propagator seam (former future-work list §2; retired v1 build specification §10 M8).
 
     Drop-in replacement for ``ModeratePropagator`` — same ``Propagator`` Protocol, higher physics:
     - Numerical integration (RK4/RK78) with solar-radiation pressure, atmospheric drag, luni-solar.

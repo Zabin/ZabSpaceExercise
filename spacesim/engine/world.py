@@ -3,7 +3,7 @@
 This is the deterministic core's single source of truth. Phase 1 keeps it intentionally small
 (a clock value plus generic entity/counter maps) so the determinism machinery can be proven end
 to end; later phases extend it with assets, orbits, custody/tracks, fuel, and bus state per
-``04-data-model.md``. Keep every field JSON-serializable so snapshots/saves round-trip exactly.
+GDS-07 §2 (``docs/architecture/07-data-model.md``). Keep every field JSON-serializable so snapshots/saves round-trip exactly.
 """
 
 from __future__ import annotations
@@ -31,10 +31,10 @@ class WorldState(BaseModel):
     messages: list[dict] = Field(default_factory=list)       # injects/alerts addressed to cells
     mission: dict = Field(default_factory=dict)              # vignette-level objective flags
     ssn_staged: dict = Field(default_factory=dict)           # SSN: rid → staged measurement at collect; popped at deliver
-    # FUTURE-WORK §10.C.11 — space-weather environmental state. severity ∈ {none, minor, severe};
+    # Former future-work list §10.C.11 — space-weather environmental state. severity ∈ {none, minor, severe};
     # when active, advance_bus scales eclipse drain so fleets in eclipse degrade faster.
     space_weather: dict = Field(default_factory=lambda: {"severity": "none"})
-    # FUTURE-WORK §2 — pending conjunction warnings. Each entry: {a, b, range_km, t_close}.
+    # Former future-work list §2 — pending conjunction warnings. Each entry: {a, b, range_km, t_close}.
     # Pre-loaded via `conjunction_warning` inject; consumed by the prop.collision_avoid verb.
     conjunctions: list[dict] = Field(default_factory=list)
 

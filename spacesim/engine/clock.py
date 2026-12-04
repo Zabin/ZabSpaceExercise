@@ -3,7 +3,7 @@
 The clock holds the single authoritative ``now`` (sim-UTC microseconds). The scheduler is a
 time-ordered priority queue; its key invariant is **sub-stepping**: callers advance the clock by
 firing every event with ``t <= target`` in time order and never jumping past one, so a 600x
-fast-forward can't skip a short LEO pass (see ``03-simulation-engine.md`` §1).
+fast-forward can't skip a short LEO pass (see GDS-03 §2.1, ``docs/architecture/03-architecture.md``).
 
 Ordering is fully deterministic: events are keyed by ``(time, insertion_index)`` where the
 insertion index is a monotonic counter, so ties break by insertion order and the event payloads
