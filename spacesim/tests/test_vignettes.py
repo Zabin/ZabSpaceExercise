@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import list_vignettes, load_vignette
-from spacesim.engine.access import AccessProvider, COMMAND_UPLINK
+from spacesim.engine.access import COMMAND_UPLINK, AccessProvider
 from spacesim.engine.orders import scene_from_world
+from spacesim.session.inprocess import InProcessSession
 from spacesim.session.manager import SessionManager
 from spacesim.session.redai import RedDoctrine
-from spacesim.session.inprocess import InProcessSession
 
 # Canonical valid ISS TLE (Vallado sgp4 test vector).
 TLE1 = "1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  2927"

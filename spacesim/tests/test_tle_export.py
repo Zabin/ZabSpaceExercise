@@ -20,7 +20,10 @@ from spacesim.engine.geometry import R_EARTH_EQ, micros_to_jd
 from spacesim.engine.orbit import OrbitState, elements_to_rv
 from spacesim.engine.propagator import ModeratePropagator
 from spacesim.engine.tle_export import (
-    PLACEHOLDER_SATNUM, ROUND_TRIP_BOUND_M, state_to_tle, tle_identity,
+    PLACEHOLDER_SATNUM,
+    ROUND_TRIP_BOUND_M,
+    state_to_tle,
+    tle_identity,
 )
 
 _T = simtime.from_iso("2030-01-01T06:00:00Z")

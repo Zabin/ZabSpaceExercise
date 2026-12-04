@@ -35,6 +35,7 @@ def user_save_dir(tmp_path, monkeypatch):
 # A real, valid TLE pair (ISS, arbitrary epoch) — mirrors the existing force/tle test fixtures'
 # convention of using a real satellite's elements so sgp4 validation passes.
 from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
+
 _TLE1, _TLE2 = in_epoch_tle()
 
 

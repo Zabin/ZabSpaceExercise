@@ -14,7 +14,6 @@ from spacesim.engine.orders import Order
 from spacesim.session.aar import export_csv, report
 from spacesim.session.manager import SessionManager
 
-
 # ---------------------------------------------------------------------------
 # §10.E.20 AAR export
 # ---------------------------------------------------------------------------
@@ -49,6 +48,7 @@ def test_aar_csv_export_round_trips_objectives():
 def test_aar_json_export_endpoint_serves_csv_and_json():
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
+
     from spacesim.ui_web.server import create_app
     c = TestClient(create_app())
     sid = c.post("/api/sessions", json={"vignette_id": "leo-isr-denial", "seed": 1}).json()["session"]
@@ -167,7 +167,7 @@ def test_refraction_extends_pass_duration_marginally():
 @pytest.mark.verifies("FR-1220")
 def test_mask_table_shrinks_passes_relative_to_scalar_mask():
     """A high mask_table value across the whole sky shrinks pass durations vs. the default mask."""
-    from spacesim.engine.access import AccessProvider, COMMAND_UPLINK
+    from spacesim.engine.access import COMMAND_UPLINK, AccessProvider
     from spacesim.engine.orders import scene_from_world
     from spacesim.engine.propagator import ModeratePropagator
     mgr = SessionManager(load_vignette("leo-isr-denial"), seed=1)
@@ -296,6 +296,7 @@ def test_non_civilian_link_denial_does_not_raise_consequence():
 def test_vignette_source_endpoint_returns_yaml():
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
+
     from spacesim.ui_web.server import create_app
     c = TestClient(create_app())
     r = c.get("/api/vignettes/leo-isr-denial/source")
@@ -307,6 +308,7 @@ def test_vignette_source_endpoint_returns_yaml():
 def test_vignette_source_endpoint_404s_unknown_id():
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
+
     from spacesim.ui_web.server import create_app
     c = TestClient(create_app())
     r = c.get("/api/vignettes/nope-not-a-vignette/source")
@@ -530,7 +532,7 @@ def test_ssn_commercial_network_instantiated_and_routable():
 @pytest.mark.verifies("FR-3210")
 def test_commercial_costs_double_against_budget():
     """A commercial-network request costs 2× the priority's base PRIORITY_COST."""
-    from spacesim.engine.ssn import SSNRequest, PRIORITY_COST
+    from spacesim.engine.ssn import PRIORITY_COST, SSNRequest
     mgr = SessionManager(load_vignette("sda-custody-hunt"),
                          overrides={"ssn_blue_budget": PRIORITY_COST["routine"] * 2 - 1,
                                     "ssn_commercial_dispersion": "regional"}, seed=1)

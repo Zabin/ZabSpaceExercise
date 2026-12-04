@@ -7,6 +7,7 @@ walkthrough a *verified* sequence even though the browser GUI is unverified head
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.engine.orders import Order
 from spacesim.session.manager import SessionManager

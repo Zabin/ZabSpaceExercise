@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import pytest
 import numpy as np
+import pytest
 
 from spacesim.engine.geometry import (
-    GeoPoint,
     R_EARTH_EQ,
+    GeoPoint,
     ecef_to_geodetic,
     eci_to_ecef,
     look_angles,

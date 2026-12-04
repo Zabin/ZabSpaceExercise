@@ -9,6 +9,7 @@ probe every candidate command on each tick without polluting the queue or breaki
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.engine.orders import Order
 from spacesim.session.manager import SessionManager

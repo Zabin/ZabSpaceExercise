@@ -5,6 +5,7 @@ UI-facing state, aar.export_csv, and save_state — never re-derived independent
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.session import aar
 from spacesim.session.inprocess import InProcessSession

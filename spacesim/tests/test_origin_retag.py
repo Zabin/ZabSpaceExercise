@@ -13,9 +13,8 @@ and ``-m "not browser"`` checks the rest; the unfiltered run checks all. No chec
 
 from __future__ import annotations
 
-import pytest
-
 import baseline_ids as bi
+import pytest
 
 pytestmark = pytest.mark.verifies("NFR-2820")
 

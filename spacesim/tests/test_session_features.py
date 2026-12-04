@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.engine.orders import Order
+from spacesim.engine.simtime import minutes
 from spacesim.session import aar
 from spacesim.session.manager import SessionManager
 from spacesim.session.redai import RedDoctrine
-from spacesim.engine.simtime import minutes
 
 
 def _capstone():

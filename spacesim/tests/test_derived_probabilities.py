@@ -26,7 +26,6 @@ import pytest
 
 from spacesim.engine.engage import INTERCEPTORS, kill_probability_from_class
 
-
 # --------------------------------------------------------------------------- #
 # §M2 — INTERCEPTORS database structure and Pk math.
 # --------------------------------------------------------------------------- #

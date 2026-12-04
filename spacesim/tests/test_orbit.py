@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import pytest
 import math
 
 import numpy as np
+import pytest
 
 from spacesim.engine.geometry import MU_EARTH, R_EARTH_EQ
 from spacesim.engine.orbit import (

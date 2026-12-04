@@ -18,7 +18,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from spacesim.content.vignette import RoleRequirement, list_vignettes, load_vignette
-from spacesim.engine.buscommands import BUS_VERBS, COMMAND_VERBS, DEFENSE_VERBS, PAYLOAD_VERBS
+from spacesim.engine.buscommands import (
+    BUS_VERBS,
+    COMMAND_VERBS,
+    DEFENSE_VERBS,
+    PAYLOAD_VERBS,
+)
 from spacesim.engine.orders import Order
 from spacesim.session.inprocess import InProcessSession
 from spacesim.session.manager import ROLE_SCOPE_BY_VERB, SessionManager

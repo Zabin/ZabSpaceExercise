@@ -6,7 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from spacesim.config import ContentConfig, ServerConfig, load_content_config, load_server_config
+from spacesim.config import (
+    ContentConfig,
+    ServerConfig,
+    load_content_config,
+    load_server_config,
+)
 
 
 @pytest.mark.verifies("NFR-2700")

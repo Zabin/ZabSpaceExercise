@@ -11,6 +11,7 @@ Coverage:
 from __future__ import annotations
 
 import math
+
 import pytest
 
 from spacesim.engine.isr import (
@@ -21,7 +22,6 @@ from spacesim.engine.isr import (
     ground_heading_deg,
     soc_drain,
 )
-
 
 # ---------------------------------------------------------------------------
 # beam_params
@@ -392,11 +392,11 @@ def _make_world_with_eo_satellite():
 
     Both share the same orbit.  The target is a Red satellite slightly ahead in the same plane.
     """
-    from spacesim.engine.world import WorldState
-    from spacesim.engine.entities import Asset, Sensor
-    from spacesim.engine.bus import PayloadState, BusState
-    from spacesim.engine.orbit import OrbitState
+    from spacesim.engine.bus import BusState, PayloadState
     from spacesim.engine.custody import Track
+    from spacesim.engine.entities import Asset, Sensor
+    from spacesim.engine.orbit import OrbitState
+    from spacesim.engine.world import WorldState
 
     world = WorldState()
     leo = OrbitState(
@@ -431,8 +431,8 @@ def _make_world_with_eo_satellite():
 
 
 def _sim_with_orders(world):
-    from spacesim.engine.simulation import Simulation
     from spacesim.engine.orders import OrderSystem
+    from spacesim.engine.simulation import Simulation
 
     sim = Simulation(world, seed=42)
     osys = OrderSystem(sim)
@@ -550,14 +550,14 @@ def test_observe_ground_sensor_no_footprint():
     The footprint computation requires the actor to have an orbit; ground sensors don't,
     so the footprint field stays None on the track.
     """
-    from spacesim.engine.orders import Order
     from spacesim.engine.entities import Sensor
     from spacesim.engine.geometry import GeoPoint
+    from spacesim.engine.orders import Order
 
     world = _make_world_with_eo_satellite()
     # Add a ground radar placed directly below TGT1's current position for immediate access
+    from spacesim.engine.geometry import ecef_to_geodetic, eci_to_ecef
     from spacesim.engine.propagator import ModeratePropagator
-    from spacesim.engine.geometry import eci_to_ecef, ecef_to_geodetic
     prop = ModeratePropagator()
     r, _ = prop.rv(world.assets["TGT1"].orbit, 0)
     geo = ecef_to_geodetic(eci_to_ecef(r, 0))

@@ -7,8 +7,9 @@ the only two attributes ``session/assessment.py`` and ``aar.state_at`` actually 
 
 from __future__ import annotations
 
-import pytest
 from dataclasses import dataclass
+
+import pytest
 
 from spacesim.engine.custody import Track
 from spacesim.engine.entities import Asset, AssetResources

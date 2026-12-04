@@ -9,9 +9,10 @@ Route segments (`/api/...`) and globs are not checked.
 """
 from __future__ import annotations
 
-import pytest
 import re
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 TRAINING = ROOT / "docs" / "training"

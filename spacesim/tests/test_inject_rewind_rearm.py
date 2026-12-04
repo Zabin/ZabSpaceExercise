@@ -329,6 +329,7 @@ def test_schedule_adds_no_message_but_cancel_and_edit_still_do():
 # 19 HTTP -------------------------------------------------------------------------------------
 def _http():
     from fastapi.testclient import TestClient
+
     from spacesim.session.inprocess import InProcessSession
     from spacesim.ui_web.server import create_app
     api = InProcessSession()

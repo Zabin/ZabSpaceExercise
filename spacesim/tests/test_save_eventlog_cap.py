@@ -3,13 +3,16 @@
 
 from __future__ import annotations
 
-
 import pytest
 
 from spacesim.session.inprocess import InProcessSession
 from spacesim.session.manager import SessionManager
-
-from spacesim.tests.test_save_load_robustness import LOAD, _client, _good_state, _sessions
+from spacesim.tests.test_save_load_robustness import (
+    LOAD,
+    _client,
+    _good_state,
+    _sessions,
+)
 
 CAP = 100_000
 

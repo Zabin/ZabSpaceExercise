@@ -3,15 +3,16 @@
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.engine.custody import Track, observe
 from spacesim.engine.entities import Asset
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.orders import Order
 from spacesim.engine.simtime import minutes
+from spacesim.engine.world import WorldState
 from spacesim.session.manager import SessionManager
 from spacesim.session.scene import build_scene
-from spacesim.engine.world import WorldState
 
 
 @pytest.mark.verifies("FR-6210")

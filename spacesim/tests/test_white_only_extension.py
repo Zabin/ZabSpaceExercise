@@ -17,6 +17,7 @@ from spacesim.ui_web.server import create_app
 pytestmark = pytest.mark.verifies("FR-4320")
 
 from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
+
 TLE1, TLE2 = in_epoch_tle()
 
 NON_WHITE = ["blue", "red", "observer", None]

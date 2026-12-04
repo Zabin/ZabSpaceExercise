@@ -11,9 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 import baseline_ids as bi
+import pytest
 
 pytestmark = pytest.mark.verifies("NFR-2820")
 

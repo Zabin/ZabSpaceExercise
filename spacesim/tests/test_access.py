@@ -3,20 +3,21 @@
 from __future__ import annotations
 
 import pytest
+
 from spacesim.engine.access import (
-    AccessConfig,
-    AccessProvider,
-    Scene,
     COMMAND_UPLINK,
     JAM_FOOTPRINT,
     RPO_PROXIMITY,
     SENSOR_OBSERVATION,
     WEAPON_ENGAGEMENT,
+    AccessConfig,
+    AccessProvider,
+    Scene,
 )
 from spacesim.engine.entities import GroundSite, Sensor
 from spacesim.engine.geometry import (
-    GeoPoint,
     R_EARTH_EQ,
+    GeoPoint,
     ecef_to_geodetic,
     eci_to_ecef,
 )
@@ -156,8 +157,9 @@ def test_exclusion_angle_rejects_near_sun_and_accepts_far_from_sun():
     """FR-1620 — a ground-optical sensor's declared solar exclusion cone rejects an observation
     whose target line of sight falls too close to the Sun, and accepts one that doesn't."""
     import numpy as np
-    from spacesim.engine.sun import sun_unit_eci
+
     from spacesim.engine.geometry import ecef_to_eci, geodetic_to_ecef
+    from spacesim.engine.sun import sun_unit_eci
 
     loc = GeoPoint(lat_deg=0.0, lon_deg=0.0)
 

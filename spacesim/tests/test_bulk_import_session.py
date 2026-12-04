@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import pytest
+from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
+
 from spacesim.session import InProcessSession
 
-from tle_helpers import in_epoch_tle  # IP-1086: a TLE valid at the 2030 exercise start
 _TLE1, _TLE2 = in_epoch_tle()
 
 

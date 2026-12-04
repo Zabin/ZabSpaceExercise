@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+
 from spacesim.engine.bus import BusState, PayloadState, refresh_ground_view
 from spacesim.engine.busmodel import BusSystem
 from spacesim.engine.effects import EffectInstance, ModerateEffectResolver

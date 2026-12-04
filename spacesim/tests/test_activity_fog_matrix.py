@@ -11,12 +11,12 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
+from spacesim.content.vignette import Vignette
 from spacesim.engine.effects import ActiveEffect
 from spacesim.engine.orders import Order
 from spacesim.session.cells import CellController
 from spacesim.session.inprocess import InProcessSession
 from spacesim.session.manager import BUS_TICK_PERIOD_S, SessionManager
-from spacesim.content.vignette import Vignette
 from spacesim.ui_web.server import create_app
 
 US = 1_000_000

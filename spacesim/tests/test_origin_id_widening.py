@@ -8,9 +8,8 @@ from __future__ import annotations
 import ast
 import re
 
-import pytest
-
 import baseline_ids as bi
+import pytest
 
 pytestmark = pytest.mark.verifies("NFR-2820", "NFR-2850")
 

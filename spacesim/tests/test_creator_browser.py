@@ -11,7 +11,6 @@ from __future__ import annotations
 import json
 
 import pytest
-
 from test_browser_console_rules import browser_path, content, pw_browser, server  # noqa: F401 — fixtures
 from tle_helpers import in_epoch_tle
 

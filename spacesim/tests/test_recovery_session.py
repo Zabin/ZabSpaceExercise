@@ -9,6 +9,7 @@ while staying replay-safe. Built on the training-basics vignette (Blue ISR-EO-1 
 from __future__ import annotations
 
 import pytest
+
 from spacesim.content.vignette import load_vignette
 from spacesim.engine.bus import enter_safe_mode
 from spacesim.session.manager import SessionManager

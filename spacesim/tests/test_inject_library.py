@@ -16,7 +16,6 @@ from spacesim.content.vignette import Vignette
 from spacesim.session.inprocess import InProcessSession
 from spacesim.session.manager import SessionManager
 
-
 # Effect types accepted by manager._apply_inject_effects (must stay in sync with that helper).
 _KNOWN_EFFECT_TYPES = {
     "message", "reveal_asset", "political_consequence", "patch_cyber_vuln",

@@ -5,8 +5,12 @@ from __future__ import annotations
 import pytest
 import yaml
 
-from spacesim.content.vignette import Vignette, build_world, list_vignettes, load_vignette
-
+from spacesim.content.vignette import (
+    Vignette,
+    build_world,
+    list_vignettes,
+    load_vignette,
+)
 
 # ---------------------------------------------------------------------------
 # Helpers

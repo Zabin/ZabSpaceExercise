@@ -12,7 +12,6 @@ import pytest
 from spacesim.content.vignette import list_vignettes, load_vignette
 from spacesim.session.manager import SessionManager
 
-
 # The library partitions vignette ids by track prefix (see §1 of the architecture doc).
 MISSION_TRIALS = {"mt-isr-sar", "mt-sigint-geolocate", "mt-weather-collect"}
 RED_COA = {"coa-russia-ml", "coa-russia-md", "coa-china-ml", "coa-china-md", "coa-misc-iran-ml"}
