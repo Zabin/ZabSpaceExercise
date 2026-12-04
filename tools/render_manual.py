@@ -16,13 +16,13 @@ from PIL import Image, ImageDraw, ImageFont
 from spacesim.content.vignette import list_vignettes, load_vignette
 from spacesim.engine import simtime
 from spacesim.engine.custody import Track
+from spacesim.engine.effects import EffectInstance, ModerateEffectResolver
 from spacesim.engine.entities import Asset, AssetResources, Sensor
 from spacesim.engine.geometry import R_EARTH_EQ, GeoPoint, ecef_to_geodetic, eci_to_ecef
 from spacesim.engine.orbit import OrbitState
 from spacesim.engine.orders import Order, OrderSystem
 from spacesim.engine.propagator import ModeratePropagator
 from spacesim.engine.recovery import RecoverySystem
-from spacesim.engine.effects import EffectInstance, ModerateEffectResolver
 from spacesim.engine.simulation import Simulation
 from spacesim.engine.world import WorldState
 from spacesim.session import aar
@@ -611,11 +611,12 @@ def draw_globe(img, d, x, y, w, h, scene, title, cam):
 
 
 def s_globe():
-    from spacesim.session import build_scene
+    from spacesim.engine.custody import Track
+
     # A GEO HVA + a tracked inspector + a couple of LEO assets for a fuller globe.
     from spacesim.engine.entities import Asset
-    from spacesim.engine.custody import Track
     from spacesim.engine.orbit import OrbitState
+    from spacesim.session import build_scene
     world = WorldState(now=simtime.minutes(40))
     world.assets["BLUE-HVA"] = Asset(id="BLUE-HVA", owner="blue", kind="satellite",
                                      orbit=OrbitState(a_m=42164e3, e=0, i_deg=0.05, raan_deg=0, argp_deg=0, ta_deg=0, epoch=0))
@@ -637,7 +638,7 @@ def s_globe():
 
 
 def s_white_controls():
-    from spacesim.content.vignette import load_vignette, build_world
+    from spacesim.content.vignette import build_world, load_vignette
     vig = load_vignette("multi-domain-taiwan")
     _, ctx = build_world(vig)
     img, d = canvas("white", "White Cell control panel — scenario dials, time controls, and injects")
@@ -816,8 +817,8 @@ def _param_panel(d, x, y, w, h, world, asset_id, t, title):
 
 def s_telemetry_jam():
     from spacesim.engine import telemetry as tel
-    from spacesim.engine.effects import ActiveEffect
     from spacesim.engine.bus import BusState
+    from spacesim.engine.effects import ActiveEffect
     world = WorldState(now=simtime.minutes(20))
     world.assets["BLUE-SATCOM"] = Asset(id="BLUE-SATCOM", owner="blue", kind="satellite", bus_state=BusState())
     world.active_effects.append(ActiveEffect(target="BLUE-SATCOM", outcome="deny", start=0,

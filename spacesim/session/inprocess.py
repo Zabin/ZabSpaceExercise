@@ -12,12 +12,11 @@ from pathlib import Path
 
 from spacesim.content.vignette import Vignette, list_vignettes, load_vignette
 from spacesim.engine.orders import Order
+from spacesim.session import aar, assessment
 from spacesim.session.api import Ack, CellView, OrderAck
 from spacesim.session.cells import CellController
-from spacesim.session import aar, assessment
 from spacesim.session.manager import SessionManager
 from spacesim.session.redai import RedDoctrine
-
 
 PLAYBACK_REFUSED = "playback_seat_refused"
 
@@ -850,11 +849,15 @@ class InProcessSession:
         it; this preview matches that contract).
         """
         self.catch_up(session)
-        from spacesim.engine.engage import (
-            closing_geometry, debris_cone_estimate, kill_probability,
-            kill_probability_from_class, INTERCEPTORS,
-        )
         import numpy as np
+
+        from spacesim.engine.engage import (
+            INTERCEPTORS,
+            closing_geometry,
+            debris_cone_estimate,
+            kill_probability,
+            kill_probability_from_class,
+        )
         mgr = self._sessions[session]
         a = mgr.world.assets.get(actor)
         b = mgr.world.assets.get(target)
@@ -915,7 +918,10 @@ class InProcessSession:
         """Preview a cyber order: success prob × detect prob × attribution + payload effect."""
         self.catch_up(session)
         from spacesim.engine.cyber import (
-            attribution_score, effective_success, payload_params, vector_params,
+            attribution_score,
+            effective_success,
+            payload_params,
+            vector_params,
         )
         mgr = self._sessions[session]
         b = mgr.world.assets.get(target)
@@ -945,7 +951,10 @@ class InProcessSession:
         """Preview a SIGINT collection: expected geolocation accuracy + power draw."""
         self.catch_up(session)
         from spacesim.engine.sigint import (
-            band_params, geolocation_error_km, mode_params, soc_drain,
+            band_params,
+            geolocation_error_km,
+            mode_params,
+            soc_drain,
         )
         mgr = self._sessions[session]
         a = mgr.world.assets.get(actor)
@@ -978,11 +987,14 @@ class InProcessSession:
              success_prob, detectability, power_draw_w, attribution_default}
         """
         self.catch_up(session)
+        from spacesim.engine.geometry import ecef_to_geodetic, eci_to_ecef
         from spacesim.engine.jam import (
-            effective_radius_km, effective_success_prob, jam_footprint_polygon,
-            modulation_params, power_draw_w,
+            effective_radius_km,
+            effective_success_prob,
+            jam_footprint_polygon,
+            modulation_params,
+            power_draw_w,
         )
-        from spacesim.engine.geometry import eci_to_ecef, ecef_to_geodetic
 
         mgr = self._sessions[session]
         asset = mgr.world.assets.get(actor)

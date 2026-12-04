@@ -15,7 +15,7 @@ from typing import Literal
 
 from spacesim.content.vignette import Vignette, build_world, evaluate_objectives
 from spacesim.engine import telemetry
-from spacesim.engine.access import AccessProvider, COMMAND_UPLINK, TELEMETRY_DOWNLINK
+from spacesim.engine.access import COMMAND_UPLINK, TELEMETRY_DOWNLINK, AccessProvider
 from spacesim.engine.bus import enter_safe_mode, exit_safe_mode
 from spacesim.engine.buscommands import BUS_VERBS, PAYLOAD_VERBS
 from spacesim.engine.busmodel import BusSystem
@@ -1218,6 +1218,7 @@ class SessionManager:
         eventlog); pending scheduled events and the order registry are persisted alongside so
         queued orders, bus ticks, and scripted injects survive a save/load."""
         import copy
+
         from spacesim.version import simulator_version
         baseline = copy.deepcopy(self.sim._initial_state)
         # IP-1101 (FR-7220, Design Decision 2) — the vignette as originally loaded, verbatim, with
@@ -1828,6 +1829,7 @@ class SessionManager:
         bus, or — for ``subsystem: bus`` — is already in safe mode. Records ``payload["fired"]`` in
         place, as `_h_condition_check` does, so AAR shows each firing."""
         import math as _math
+
         from spacesim.engine.perturbations import anomaly_rate_multiplier
         block = self.vignette.environmental_anomalies or {}
         rate = float(block.get("base_rate_per_day", 0.0))
