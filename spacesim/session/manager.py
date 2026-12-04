@@ -461,9 +461,12 @@ class SessionManager:
     @staticmethod
     def _require_finite(name: str, value) -> None:
         """IP-1082 (NFR-1600, FR-4330) — the manager-level backstop behind the route layer's shared
-        non-finite check: a non-HTTP caller cannot poison a session with ``NaN``/``Infinity`` either."""
+        non-finite check: a non-HTTP caller cannot poison a session with ``NaN``/``Infinity`` either.
+        IP-1095 (BL-0457) — an ``int`` is always finite: ``math.isfinite`` is applied to floats only,
+        since it raises ``OverflowError`` on an ``int`` too large for a float."""
         import math
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) \
+                or (isinstance(value, float) and not math.isfinite(value)):
             raise ValueError(f"{name} must be a finite number (got {value!r}); state and clock unchanged")
 
     def step(self, dt_sim_s: float) -> None:

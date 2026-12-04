@@ -1268,6 +1268,20 @@ the integration review of the 40 unreviewed packages (`10`).
 
 **Not planned here.** README refresh and `BL-0271` (manual impact, training author); training option-D snippets; rc5 `N7`, `R-2` (see `IP-1094`); a requirement leaf for the save-format gate (routed to `04`).
 
+## Refactor packet C5: `BL-0457` (2026-12-04)
+
+**Input:** backlog `BL-0457` (Low), found by the C3l lint audit (refactor plan §12.2); project owner's "Yes to all" to authorizing the Low defect packages, 2026-12-04 (MSTR-006 §3).
+
+| Unit | Work | Seam | Package |
+|---|---|---|---|
+| 1 | `_require_finite` treats every `int` as finite; regression tests for the three White routes, the manager methods and the unchanged rules | `session/manager.py`, `tests/` | IP-1095 |
+
+**Why one package.** One expression in one shared check; the three routes and `set_clock` fail for the same reason, so a per-route split would edit the same line.
+
+**Why the shared check, not each caller.** The routes, `InProcessSession` and the span and count checks are already correct; only the finite test raised the wrong exception. `step` keeps its own check (C3l `PLR0124`), which is already safe.
+
+**Not planned here.** A new upper limit on the undo count (a huge positive count on a non-empty log undoes everything, as any count above the log length already does; `FR-4330` criterion 2); the other C5 rows (`BL-0436`–`BL-0442`), each its own package.
+
 ## Related
 
 [`00-master-build-plan.md`](00-master-build-plan.md) · [`packages/INDEX.md`](packages/INDEX.md) ·
