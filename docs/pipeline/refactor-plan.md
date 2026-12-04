@@ -58,7 +58,8 @@
 | C3k | Lint fixes, eleven low-risk style rules (26 findings), each by hand (ruff 0.17.6, no `--unsafe-fixes`; the only mechanical fix is the RUF022 `__all__` reorder), each change checked for identical behaviour: RUF022 (2, `__all__` in `spacesim/engine/__init__.py` and `spacesim/session/__init__.py` sorted; same 54 and 10 names, no duplicates, checked by script), RUF019 (1, `"region" in params and params["region"]` to `params.get("region")`; `params` is a `dict`), RET501 (1, redundant `return None` after the docstring of the no-op `_handler_error`), PLR1730 (1, `n = max(n, 2)` in `telemetry.series`), UP031 (1, `f"j{len(marker_args)}.xml"`), EXE001 (1, `.claude/skills/run-spacesim/driver.py` made executable in the index and tree: it is a command-line harness with a shebang and usage text, so the bit is what the shebang promises; no content change), FLY002 (6, `"\n".join([...])` of string values to f-strings, output identical), SIM102 (6, nested `if` merged with `and`, same order and short-circuit), SIM114 (2, three identical arms of one `if/elif` chain merged with `or`, same order), SIM103 (2, `return not (...)`; one was a ruff finding, the other appeared when the SIM102 in `access.py` was merged, and was fixed too), SIM401 (4, `CELL_ACCENT[k] if k in CELL_ACCENT else d` to `.get(k, d)` in `tools/render_manual.py`: a plain dict whose values are colour tuples, never `None`, and the default is a module constant). Engine changes (5 files) are itemised in the pull request. `ruff check --statistics`: 72 to 46 (exactly the 26 fixed, no other rule moved). CI now fails on the eleven new codes (all in `extend-select`); report-only step unchanged. Collected tests unchanged (2322). Determinism, import guard, baseline (JSON unchanged) and the suite unchanged and green | Done (PR #126) |
 | C3l | Lint audit, read-only (no code changed): each of the last 46 ruff findings (13 rules) read in context and given a verdict in §12. 0 defects, 28 deliberate (BLE001 14, TRY004 7, B023 4, PLR0124, S102, S110), 18 style (RUF007 5, FURB192 4, PLW1510 4, RUF015 2, SIM115, RUF012, B017). No broad `except` in the engine among them. One defect found next to a finding: `_require_finite` raises `OverflowError` on a huge `int`, so White `/advance`, `/rewind` and `/undo` return 500 (`BL-0457`). Style packet C3m filed (`BL-0458`). Recommended end state: `ignore = ["TRY004"]`, 17 inline reasoned `noqa`, then one blocking `ruff check .` in CI (checked in a throwaway worktree: all checks pass, determinism and baseline green) | Done (PR #127) |
 | C3m | Lint fixes, the last 46 findings, as §12 dispositions them: 18 style rewrites by hand (RUF007 5 to `itertools.pairwise`, 3 of them in `engine/perturbations.py`, `engine/simulation.py` and `session/aar.py`; FURB192 4 to `min()`; PLW1510 4 `check=False`; RUF015 2 to `next(...)`; SIM115 `read_text`; RUF012 list to tuple; B017 narrowed to `FileNotFoundError`), each equivalent in ties, NaN, falsy values and evaluation order (itemised in the pull request); `test_inject_rewind_rearm.py:270` narrowed to `ValueError`; the redundant `ValueError` dropped from `inprocess.py:607`; 17 inline `# noqa: <code> — <reason>` (BLE001, B023, S102, S110, PLR0124), no per-file ignores; `ignore = ["TRY004"]` (ValueError is the refusal contract, mapped to 400). The only engine changes are the two `pairwise` rewrites. `BL-0457` not touched. CI: the report-only step and the enforced-codes grep step replaced by one blocking plain `ruff check .` (the report-only step no longer adds value: it would print nothing); `extend-select` comment cleaned, enabled rule set unchanged except TRY004 now ignored. `ruff check .`: 46 to 0. **C3 is complete.** Collected tests unchanged (2322); determinism, import guard, baseline (JSON unchanged) and the suite green | Done (PR #128) |
-| C4 | Comment corrections, comments and docstrings only (behaviour-preserving): 49 files (41 `.py`, 8 `.js`/`.css`/`.html`/`.svg`/`.yaml`). Pre-split basenames repointed to their GDS successors by §8.1 (`03-simulation-engine.md` to GDS-03 §2.1 or GDS-07 §3/§6, `04-data-model.md` to GDS-04 §1.x or GDS-07 §2, `05-cell-interfaces.md` and `10-sda-3d-viewer.md` to GDS-08, `07-api-and-networking.md` to GDS-09, `12-safe-mode-loop.md` to GDS-05 `FR-B5`, §16.9 to GDS-08 §6, `SSN-DESIGN.md` to GDS-03 §2.3 and GDS-04 §1.13); the `13-operator-command-catalog.md` citations now say the catalog is `engine/buscommands.py`; the retired domain-document citations in `session/assessment.py` and `tools/research_batch.py` repointed per §11 (FS-201, IP-2010, ADR-0032, GDS-06 NFR-3); `build-spec/04` M6 and M8 and the safe-mode §6 formulas, which have no verified successor, now name the retired source generically; every `FUTURE-WORK §n` and `FW §n` comment now reads `former future-work list §n`; the retired root decision log and the `docs/AUDIT-2026-06-*.md` paths corrected (the latter to `docs/reviews/`). Untouched by design: the `DISCLOSURE` string in `session/assessment.py` (`BL-0453`), two runtime tooltip strings in `app.js`. Proof: all 41 changed `.py` files have an identical `ast.dump` before and after with docstrings stripped; 58 docstrings changed and are listed in the pull request. `ruff check .`, the five gates and `pytest -m "not browser"` (2275 passed, 5 skipped) green; collected tests 2322 unchanged; baseline JSON unchanged | Done (this pull request) |
+| C4 | Comment corrections, comments and docstrings only (behaviour-preserving): 49 files (41 `.py`, 8 `.js`/`.css`/`.html`/`.svg`/`.yaml`). Pre-split basenames repointed to their GDS successors by §8.1 (`03-simulation-engine.md` to GDS-03 §2.1 or GDS-07 §3/§6, `04-data-model.md` to GDS-04 §1.x or GDS-07 §2, `05-cell-interfaces.md` and `10-sda-3d-viewer.md` to GDS-08, `07-api-and-networking.md` to GDS-09, `12-safe-mode-loop.md` to GDS-05 `FR-B5`, §16.9 to GDS-08 §6, `SSN-DESIGN.md` to GDS-03 §2.3 and GDS-04 §1.13); the `13-operator-command-catalog.md` citations now say the catalog is `engine/buscommands.py`; the retired domain-document citations in `session/assessment.py` and `tools/research_batch.py` repointed per §11 (FS-201, IP-2010, ADR-0032, GDS-06 NFR-3); `build-spec/04` M6 and M8 and the safe-mode §6 formulas, which have no verified successor, now name the retired source generically; every `FUTURE-WORK §n` and `FW §n` comment now reads `former future-work list §n`; the retired root decision log and the `docs/AUDIT-2026-06-*.md` paths corrected (the latter to `docs/reviews/`). Untouched by design: the `DISCLOSURE` string in `session/assessment.py` (`BL-0453`), two runtime tooltip strings in `app.js`. Proof: all 41 changed `.py` files have an identical `ast.dump` before and after with docstrings stripped; 58 docstrings changed and are listed in the pull request. `ruff check .`, the five gates and `pytest -m "not browser"` (2275 passed, 5 skipped) green; collected tests 2322 unchanged; baseline JSON unchanged | Done (PR #129) |
+| A5c | Split plan for `ui_web/server.py` (§9.3): inventory of the 92 API routes (42 mutating), the eight seat and session closures and how each seat rule is applied; twelve target modules (`validation.py`, `models.py`, `guards.py`, nine routers under `routes/`) built by per-app factories so every handler moves byte-identical; nine handler rules; eleven ordered moves with tier and check; four pins to add first (route table, order, OpenAPI, seat matrix); do-not-move list, risks and eight findings (F1 fog filter in the `conjunctions` route, F2 engine import, F5 GDS-09 one route short, F7 B6 order rule amended). `app.js` (A5d) not planned yet. No code changed | Done (this pull request) |
 | 4c, 4e, 4f, 5, 6, 7 | See the packets below | Paused |
 
 ## 3. Rules for every session, whatever its tier
@@ -194,12 +195,15 @@ to what is current) is a maintenance pull request. The test half is a code packa
    The test itself is a code package.
 5. Done when: A8's checklist is fully ticked and Tier A has reviewed the diff.
 
-### B6 — Split `ui_web/server.py` into routers. Input: A5.
+### B6 — Split `ui_web/server.py` into routers. Input: A5 (§9.3).
 
-Behaviour-preserving code package. Route order matters (`export.csv` is declared before the
-`{param}` route so it is not captured), and the guard dependencies are pinned by a route-table
-test: the live route table before and after must be identical in path, method, order and guards.
-Dump it before, dump it after, diff. The baseline (A4) must be unchanged.
+Behaviour-preserving code package, one §9.3.4 move per pull request. Route order matters only
+where two routes can match one URL (`export.csv` is declared before the `{param}` route so it is
+not captured; `ephemeris/truth` before `ephemeris/{cell}`), and the guard dependencies are pinned by
+a route-table test. The live route table before and after must be identical in path, method, name,
+guards and parameters as a sorted table, with the overlapping pairs and the static mount in their
+order (§9.3.5 P1, P2; this replaces "identical order", §9.3.6 F7). Dump it before, dump it after,
+diff. The baseline (A4) must be unchanged.
 
 ### B7 — Split `static/app.js`. Input: A5.
 
@@ -460,9 +464,9 @@ misses. C4 uses the table above: for example `07-operator-console.md` §16.9 bec
 
 ## 9. A5 split plans
 
-One subsection per file. A5a is `session/manager.py` and A5b is `engine/orders.py`;
-`ui_web/server.py` and `static/app.js` (A5c, A5d) are not planned yet. Line numbers are `main` at
-`f49f710` (§9.1) and `a6c085c` (§9.2).
+One subsection per file. A5a is `session/manager.py`, A5b is `engine/orders.py` and A5c is
+`ui_web/server.py`; `static/app.js` (A5d) is not planned yet. Line numbers are `main` at
+`f49f710` (§9.1), `a6c085c` (§9.2) and `106cf11` (§9.3).
 
 ### 9.1 `session/manager.py` (1,917 lines)
 
@@ -826,6 +830,280 @@ cancels one order per cell and changes one ROE flag. It does **not** run:
 **Not part of any move:** splitting `_exec_payload` per action, hoisting imports, removing the
 unused import, unifying the two release paths, or renaming a private method. Each is a separate
 package with its own tests.
+
+### 9.3 `ui_web/server.py` (1,276 lines)
+
+#### 9.3.1 Responsibility inventory
+
+`server.py` is one module-level prelude and one factory. **92 API routes** (50 `GET`, 42 mutating:
+39 `POST`, 1 `PUT`, 1 `PATCH`, 1 `DELETE`; counted from the live table, `app.routes`), plus
+FastAPI's own `/openapi.json`, `/docs`, `/docs/oauth2-redirect` and `/redoc`, plus the static
+mount: 97 entries. Route names are unique.
+
+| Lines | What | Owns |
+|---|---|---|
+| 10–34 | Imports | FastAPI, pydantic; `spacesim.engine.orders.Order` (an engine import, §9.3.6 F2); `session.ephemeris`, `session.aar.PlaybackSession`, `session.api` (`Ack`, `CellView`, `OrderAck`), `session.inprocess` (`PLAYBACK_REFUSED`, `InProcessSession`, `PlaybackSeatRefused`, `playback_seat_decision`), `session.scene.SceneView`. |
+| 36 | `STATIC_DIR` | The console's directory, next to `server.py`. |
+| 38–56 | `_ID_RE`, `_validate_id`, `_SEAT_RE`, `_validate_seat` | Identifier and operator-seat charset checks, used by seven validators in five models and by the `roles/scope` route body. |
+| 59–118 | `_first_nonfinite`, `_NUMBER_ONLY`, `_body_problem`, `_body_refusal`, `_refuse_nonfinite` | The non-finite and boolean-as-number body policy (`IP-1082`). `_NUMBER_ONLY` is keyed by **path suffix** (`path.endswith("/advance")`, `"/edit"`, …). |
+| 121–392 | 34 request models (`LoadRequest` … `SeatDeclarationRequest`) | Request bodies and their validators. Class names are the OpenAPI component names; validator messages (`"TleRequest.id must match …"`) are asserted by tests. |
+| 395–411 | `_vignette_load_errors` | Maps a refused vignette load to 400 `invalid_vignette` / 404 / 400 (`IP-1310`); imports `VignetteValidationError` inside the function. |
+| 414–416 | `create_app(api=None)` head | `api = api or InProcessSession()`; `FastAPI(title=…)`. Tests pass their own `InProcessSession` (15 call sites). |
+| 418–502 | Eight closures over `api` | `_require` (404; reads `api._sessions`), `_reject_observer`, `_require_white`, the four guard dependencies `_finite_json_guard`, `_finite_json_guard_open`, `_inject_finite_guard`, `_playback_finite_guard` (calls `api._playback_current`), `_refuse_player_seat_on_create`. |
+| 504–1267 | The 92 handlers, plus `_playback_ack` (1145–1149) | Each a closure over `api` and the guards; grouped by target module below. |
+| 1269–1270 | Static mount | `StaticFiles(html=True)` at `/`, only if `STATIC_DIR` exists, registered **last**. |
+| 1272–1273 | `app.state.api = api`; `return app` | Eight test files read `app.state.api`. |
+| 1276 | `app = create_app()` | Built at import: the `uvicorn spacesim.ui_web.server:app` target. |
+
+The handlers by target module (lines, then count):
+
+| Target | Lines in `create_app` | Routes |
+|---|---|---|
+| `routes/lifecycle.py` | 555–573, 582–614, 630–638, 1255–1267 | 11: `GET /api/vignettes`, `/api/vignettes/{vid}/source`, `/api/vignettes/{vid}/tutorial`; `POST /api/sessions`, `/api/sessions/draft`, `/save_vignette`; `GET /api/sessions`; `POST /param`, `/start`; `GET /save`; `POST /api/sessions/load_save` |
+| `routes/time.py` | 616–628, 640–676, 775–778 | 7: `POST`/`GET /clock`, `POST /step`, `/advance`, `/rewind`, `/undo`, `/red_step` |
+| `routes/facilitation.py` | 504–553, 678–693, 879–891, 947–978, 1098–1105 | 15: `POST`/`GET /observer/view`, `GET /observer/designation`, `POST /roles/assign`, `GET /roles/staffing`, `GET /roles/scope`, `POST /inject`, `GET /inject_library`, `POST /gate/decide`, `/roe/change`, `GET /injects`, `/injects/pending`, `POST /injects/{handle}/cancel`, `/edit`, `GET /controller_view` |
+| `routes/creator.py` | 695–773 | 11: `POST /force/tle`, `/force/bulk_import`, `/force/ground`, `GET /api/ground_sites`, `GET`/`PUT /creator/state`, `PATCH`/`DELETE /creator/asset/{asset_id}`, `GET /creator/scene`, `POST`/`GET /creator/seats` |
+| `routes/orders.py` | 780–832, 874–877, 907–945 | 16: `POST /order`, `/order/validate`, `GET /orders/{cell}`, `POST /maneuver/compute`, `/jam/compute`, `/engage/compute`, `/cyber/compute`, `/sigint/compute`, `/preview/consequence`, `/cancel`, `GET`/`POST /recovery/{cell}/{asset}`, `POST /ssn/{cell}/request`, `GET /ssn/{cell}/requests`, `POST /ssn/{cell}/cancel`, `GET /ssn/{cell}/coverage` |
+| `routes/views.py` | 575–580, 834–872, 893–905, 980–1001, 1208–1211 | 10: `GET /brief/{cell}`, `/activity/{cell}`, `/coaching/{cell}`, `/conjunctions/{cell}`, `/windows/{cell}/{asset}`, `/next_contacts/{cell}`, `/view/{cell}`, `/scene/{cell}`, `/ric_view/{cell}`, `/alarms/{cell}` |
+| `routes/telemetry.py` | 1016–1091 | 5: `GET /telemetry/{cell}/{asset}`, `…/export.csv`, `…/{param}`, `/maneuver_ledger/{cell}/{asset}`, `…/export.csv` |
+| `routes/exports.py` | 1003–1014, 1213–1253 | 3: `GET /tle/{cell}`, `/ephemeris/truth`, `/ephemeris/{cell}` |
+| `routes/aar.py` | 1093–1096, 1107–1143, 1145–1198, 1200–1206 | 14: `GET /godview`, `/eventlog`, `/objectives`, `/aar`, `/aar/objectives`, `/aar/at`, `/aar/export.csv`, `/aar/export.json`, `POST /aar/playback/start`, `/advance`, `GET /aar/playback/state`, `POST /aar/playback/viewpoint`, `/speed`, `GET /assessment` |
+
+(Paths are relative to `/api/sessions/{sid}` unless absolute.) 11 + 7 + 15 + 11 + 16 + 10 + 5 + 3 + 14 = 92.
+
+**What is not there.** No lifespan, startup or shutdown hook; no background clock task (the clock is
+`SessionManager`'s lazy clock, advanced by `catch_up` on each read, ADR-0014); no middleware,
+exception handler, CORS or trusted-host setting; no WebSocket. The session registry is not in
+`server.py`: it is `InProcessSession._sessions` (32-session cap), reached only through `api`.
+Module-level state is `STATIC_DIR`, `_ID_RE`, `_SEAT_RE`, `_NUMBER_ONLY` and `app`; everything else
+is per app, held by the closures and by `app.state.api`.
+
+**Seat and role checks, as built** (CLAUDE.md trust model; GDS-09 §4). All are rejection rules at
+the client-asserted-seat level, not authentication.
+
+| Mechanism | Where | Routes | Answer order |
+|---|---|---|---|
+| `_require(sid)` | closure, 418–420 | Every `{sid}` route except `GET /brief/{cell}` (§9.3.6 F6) | 404 first |
+| `_finite_json_guard` | route dependency, 440–448 | The 20 White controls (`FR-4310`, `FR-4320`): `observer/view`, `roles/assign`, `save_vignette`, `clock`, `param`, `start`, `step`, `advance`, `rewind`, `undo`, `inject`, three `force/*`, `PUT creator/state`, `PATCH`/`DELETE creator/asset`, `POST creator/seats`, `red_step`, `load_save` | 404, then 403 unless the query `cell` is `white`, then 400 for a non-finite or boolean-as-number body. The handler body **repeats** `_require(sid); _require_white(cell)` (defence in depth). |
+| `_inject_finite_guard` | dependency, 458–465 | `injects/{handle}/cancel`, `/edit` | 404, 403 with this family's wording (`only White Cell may cancel an inject`; verb from the path suffix), 400. Body repeats the check. |
+| `_finite_json_guard_open` | dependency, 450–456 | The other 16 mutating routes | 404, then 400; the seat rule is in the body. |
+| `_reject_observer(req.cell)` | body | `order`, `order/validate`, five `*/compute`, `preview/consequence`, `cancel`, `gate/decide`, `roe/change` (11) | 403 for the Observer seat (`IP-1130`). Gate and ROE are then role-checked in the session layer. |
+| `_reject_observer(cell)` (path) | body | `POST recovery/{cell}/{asset}`, `ssn/{cell}/request`, `ssn/{cell}/cancel` (3) | 403 for the Observer seat. |
+| `_refuse_player_seat_on_create(cell)` | body | `POST /api/sessions`, `/api/sessions/draft` | 403 when the query names blue, red or observer; no seat is allowed (`IP-1072`). |
+| `_playback_finite_guard` + session rule | dependency 467–491; `playback_seat_decision` in `inprocess.py`; `_playback_ack` and `PlaybackSeatRefused` in the bodies | four `aar/playback/*` POSTs; `GET aar/playback/state` | 404; a seat the playback rule refuses gets 403 even with a bad body; else 400; else the session's rule (`FR-7340`). |
+| In-body read checks | body | `GET controller_view` (403 unless `white`), `GET roles/scope` with `seat` (422 bad charset; 403 unless `cell` is white, blue or red) | — |
+
+**Fog.** Every cell-scoped read passes `cell` to an `api` method and the session layer filters
+(`SessionAPI`/`CellController`). One exception: `GET /conjunctions/{cell}` (857–872) filters in the
+route, reading `mgr.world` through the private `api._locked_read` (§9.3.6 F1).
+
+**Who reaches in** (`git grep` over the whole repository: `spacesim/`, `tools/`, `.claude/`, docs):
+
+- `from spacesim.ui_web.server import create_app`: 29 test files. `create_app(api)` with an injected
+  `InProcessSession`: 15 call sites, so every closure must capture **the `api` passed in**.
+- `from spacesim.ui_web.server import app` (the module-level instance, its sessions shared across a
+  test module): `test_jam_delivery_paths.py`, `test_observe_order_remediation.py`,
+  `test_order_param_hardening.py`.
+- `app.state.api`: 8 test files. Guard `__name__`s: `test_white_control_nonfinite.py` reads
+  `{d.call.__name__ for d in route.dependant.dependencies}` and requires one of the four names on
+  every mutating route.
+- The string `spacesim.ui_web.server:app`: `ui_web/__main__.py`, `.claude/skills/run-spacesim/driver.py`
+  and `SKILL.md`, `spacesim.config.yaml`, `CLAUDE.md`, training and architecture documents.
+  `test_browser_console_rules.py` serves `create_app()` with `uvicorn.Server` (the 42 browser tests).
+- Nothing imports a model, a helper or `STATIC_DIR` from `server.py`; nothing monkeypatches it;
+  `spacesim/ui_web/__init__.py` exports nothing. About 30 live documents (training Sources footers,
+  the RTM, FS and ADS files) cite `ui_web/server.py` as a file, never by line; only implementation
+  packages cite old line numbers (`server.py:445-448`), and they are records, left as they are.
+
+#### 9.3.2 Target modules
+
+All new files are under `spacesim/ui_web/`; the routers are a package, `routes/` (with an
+`__init__.py`, so `include = ["spacesim*"]` packages it).
+
+| Module | Moves in | One-line responsibility |
+|---|---|---|
+| `validation.py` | Lines 38–118 and 395–411 whole | Request-input policy: id and seat charsets, the non-finite body check, the vignette-load error mapping. |
+| `models.py` | Lines 121–392 whole (34 classes) | Request bodies and their validators. |
+| `guards.py` | The eight closures of lines 418–502, as `make_guards(api) -> Guards` | The seat and session rules (404, 403, 400) every router applies. |
+| `routes/lifecycle.py` | §9.3.1 table | Vignette catalogue, session creation, parameters, start, save and load. |
+| `routes/time.py` | " | White time control and the Red doctrine step. |
+| `routes/facilitation.py` | " | White facilitation: injects and the pending queue, ROE, gates, roles, Observer designation, controller view. |
+| `routes/creator.py` | " | Force edits and the Vignette Creator. |
+| `routes/orders.py` | " | Player intents: orders, previews, cancellation, safe-mode recovery, SSN tasking. |
+| `routes/views.py` | " | Cell-scoped picture reads. |
+| `routes/telemetry.py` | " | Per-asset telemetry, series, manoeuvre ledger and their CSV exports. |
+| `routes/exports.py` | " | TLE and ephemeris exports (truth and cell-observed). |
+| `routes/aar.py` | " | Ground-truth reads, the AAR, its exports and playback, the assessment. |
+
+**Stays in `server.py`** (about 45 lines): the module docstring, `STATIC_DIR`, and `create_app`
+with its signature, `api = api or InProcessSession()`, the `FastAPI(title=…)` line, one
+`g = make_guards(api)`, nine `app.include_router(<module>.build_router(api, g))` calls, the static
+mount after them, `app.state.api = api`, and `app = create_app()`. `uvicorn
+spacesim.ui_web.server:app`, `python3 -m spacesim.ui_web` and every existing import keep working
+unchanged. Models and helpers are **not** re-exported: no file imports them from `server.py`, and an
+unused re-export would trip `F401`.
+
+The families follow GDS-09 §3 with two departures: `ground_sites` goes with the Creator (its only
+caller, `FR-5140`), and `/ephemeris/truth` goes with `/ephemeris/{cell}` (so that the overlapping
+pair sits in one module, rule 5) while the other ground-truth reads join the AAR. `/red_step` sits
+with time control, as GDS-09 places it.
+
+#### 9.3.3 Handler and dependency rules
+
+1. **Router factories, not shared state.** Each router module has one function,
+   `build_router(api: InProcessSession, g: Guards) -> APIRouter`. Its first line binds the guard
+   names the bodies use (`_require, _require_white = g.require, g.require_white`, …), then the
+   handlers are defined inside it exactly as they are inside `create_app` today. Both are one
+   indentation level deep, so **every moved handler is byte-identical** except `@app.` becoming
+   `@router.` in its decorator. No module-level `api`, no `request.app.state.api` dependency, no
+   global registry: tests build several apps with different sessions.
+2. **Guards keep their identity.** `make_guards(api)` defines the eight closures with the same
+   `def` names and signatures (`request, sid=None, cell=None`; the guards' parameters are part of
+   each route's OpenAPI parameters) and returns them in a frozen dataclass `Guards` whose fields drop
+   the leading underscore (a field cannot start with one; the functions keep their `__name__`).
+   One `make_guards` call per app, so every route of an app shares the same guard objects.
+   `_playback_ack` is not a guard; it moves into `routes/aar.py`'s factory.
+3. **Guards stay where they are attached.** Each route keeps `dependencies=[Depends(<guard>)]` on
+   its own decorator, in the same position. **No** router-level `dependencies=`, `prefix=`, `tags=`,
+   `responses=` or `default_response_class=`: each changes the dependant list, the answer order,
+   the paths or the OpenAPI document. Paths are written in full, as now.
+4. **Seat checks and fog stay at the seam.** Every handler body moves verbatim, so each still calls
+   the same `api` method with the same `cell` or `seat`; filtering stays in `InProcessSession`,
+   `SessionManager` and `CellController`. No check moves into the browser, none moves out of a body
+   into a guard or back, and the repeated `_require(sid); _require_white(cell)` lines stay (they are
+   defence in depth, not dead code). The one route that filters in the server (`conjunctions`) moves
+   verbatim too; relocating that filter is a separate package (F1).
+5. **Order where matching depends on it.** Only two pairs of routes can match the same URL:
+   `telemetry/{cell}/{asset}/export.csv` before `…/{param}`, and `ephemeris/truth` before
+   `ephemeris/{cell}`. Each pair stays in one module, in that order, and the static mount stays the
+   last entry of `app.routes`. Global route order otherwise changes with each move (routers are
+   included at the end of `create_app`, just above the mount, in move order); it decides nothing,
+   and the pin compares a sorted table.
+6. **Annotations resolve from the router module's globals.** With `from __future__ import
+   annotations`, FastAPI resolves `req: OrderRequest`, `-> Ack`, `-> list[OrderAck]`, `-> CellView`
+   and `-> SceneView` through the endpoint's `__globals__`, which is the router module. Every name
+   used in a handler annotation must be a **module-level runtime import** in that router, never under
+   `TYPE_CHECKING` and never inside `build_router`. (`Query`, `Depends`, `PlainTextResponse` are
+   evaluated at definition time and must be imported too.)
+7. **Imports.** Leaves first: `validation.py` imports nothing from `ui_web`; `models.py` imports
+   `validation`; `guards.py` imports `validation` and the session types; each router imports
+   `models`, `validation`, `guards` (type only) and the session or engine names its bodies use. **No
+   new module imports `spacesim.ui_web.server`.** Function-local imports stay in their functions
+   (`load_vignette`, `load_ground_sites`, `VignetteValidationError`, `export_csv`, `csv`, `io`).
+   The `Order` import moves to `routes/orders.py` as it is (F2).
+8. **Nothing runs at import** except what runs now: `server.py`'s `app = create_app()`. Router,
+   guard and model modules define things only.
+9. **Bodies move verbatim,** comments and docstrings included: docstrings are the OpenAPI
+   `description`, and error strings are asserted by tests. Package-history comments move with their
+   code (the §9.1.6 ruling). Each move adds its module to `docs/architecture/code-map.md` in the same
+   pull request.
+
+#### 9.3.4 The moves, in order: invariant, check and tier
+
+One move per pull request. **Every move** runs the whole suite, including the 42 `-m browser`
+console tests (CI runs them; a session without Chromium says so in the PR), and: the route-table
+and OpenAPI pins (§9.3.5) are byte-identical (`git diff --exit-code spacesim/tests/baseline/`); the
+behaviour baseline is byte-identical; `test_determinism.py` and `test_import_guard.py` pass; no test
+file is in the diff; for every moved function, `inspect.getsource` before and after differs only in
+`@app.` → `@router.` (module-level helpers and models: identical); `python3 -I -c "import
+spacesim.ui_web.server"` succeeds as the first import of a fresh interpreter, and so does each new
+module (the cycle check); `ruff check .` is clean; and the console is driven once with the
+`run-spacesim` skill (`uvicorn spacesim.ui_web.server:app`: load a vignette, start, a Blue order, a
+White inject, the AAR, the Creator), the PR saying what was driven. "Opus-safe" means the tier under
+Tier A can do it against these checks; a fresh Opus session verifies (§10).
+
+| # | Move | Could break | Tests that judge it (beyond the pins) | Tier |
+|---|---|---|---|---|
+| 0 | **Tests first** (tests and their baseline files only): the four pins of §9.3.5 | Nothing; it makes every later move judgeable | Itself; each pin must fail when its behaviour is deliberately broken (verifier) | Opus, verified by a fresh session (§10 "Move 0") |
+| 1 | `validation.py` | `_NUMBER_ONLY`'s suffix keys; the refusal strings; `_vignette_load_errors`' local import and its 400/404/400 order | `test_white_control_nonfinite.py` (84), `test_authoring_boundary_validation.py` (78), `test_vignette_load_validation.py` (23), `test_vignette_id_scan.py`, `test_role_scope_enforcement.py` (34) | Opus-safe: module-level, pure |
+| 2 | `models.py` | OpenAPI component names; validator messages; defaults; `Any`/`Literal` resolved from the new module | OpenAPI pin; `test_authoring_boundary_validation.py`, `test_web.py` (57), `test_observer.py` (35) | Opus-safe: declarations only |
+| 3 | `guards.py`, and the empty `routes/__init__.py` | The answer order 404 → 403 → 400 on all 42 mutating routes; guard names; the closures capturing the injected `api`; `_playback_finite_guard`'s body re-reads and its private call | `test_white_control_nonfinite.py`, `test_white_only_controls.py` (72), `test_white_only_extension.py` (49), `test_observer.py`, `test_aar_playback_seats.py` (14); move 0's seat matrix | Opus, with Fable reading the diff if the owner adds it to §10 F2 (it carries the trust-model rules); otherwise Opus with a fresh Opus verifier |
+| 4 | `routes/aar.py` | The playback 403 mapping (`_playback_ack`, `PlaybackSeatRefused`); ground-truth reads stay unbound (`FR-6220`) | `test_aar_playback_seats.py`, `test_white_control_nonfinite.py` (playback), `test_aar.py`, `test_web.py`, `test_defensive_audit_2026.py` (37) | Opus-safe |
+| 5 | `routes/telemetry.py` and `routes/exports.py` | The two overlap pairs; CSV text; 400 versus 404 on spans and fog | Move 0's order pin; `test_span_bounds.py` (40), `test_telemetry.py`, `test_ephemeris.py`, `test_tle_export.py`, the ledger tests in `test_web.py` and `test_session_features.py` | Opus-safe after move 0 |
+| 6 | `routes/views.py` | Fog on ten cell-scoped reads, including the in-route `conjunctions` filter and its lock | `test_defensive_audit_2026.py` (fog endpoint matrix), `test_activity_fog_matrix.py` (16), `test_inject_notice_fog.py` (40), `test_web.py` | Opus-safe: bodies verbatim; the fog tests watch the result |
+| 7 | `routes/creator.py` | White-only edits; the 422 schema refusals (`owner`, `lat_deg`, `lon_deg`) | `test_vignette_creator_ui.py` (16), `test_authoring_boundary_validation.py`, `test_white_only_extension.py`, `test_bulk_import.py`, `test_bulk_import_session.py`, `test_creator_browser.py` | Opus-safe |
+| 8 | `routes/orders.py` | Observer refusal by body and by path; the `Order` construction; the role-scope `seat` hand-off | `test_observer.py`, `test_role_scope_enforcement.py`, `test_order_param_hardening.py`, `test_jam_delivery_paths.py`, `test_observe_order_remediation.py` (the three that use the module-level `app`), `test_gated_order_resume.py`, `test_web.py` | Opus-safe |
+| 9 | `routes/facilitation.py` | White-only facilitation, the inject-queue 403 wording, `controller_view`'s in-body 403, `roles/scope`'s 422/403 | `test_white_only_controls.py`, `test_pending_inject_queue.py` (27), `test_controller_view.py` (10), `test_role_scope_enforcement.py`, `test_observer.py`, `test_session_setup.py` (13) | Opus-safe |
+| 10 | `routes/time.py` and `routes/lifecycle.py`; `create_app` is then composition only | Clock refusals (400 with the reason); creation's seat asymmetry; `load_save`'s 400 for an unusable save | `test_white_control_correctness.py`, `test_time_advance_bound.py`, `test_undo_clock_floor.py`, `test_clock_lag_watchdog.py`, `test_save_load_robustness.py` (57), `test_save_format_gate.py`, `test_vignette_load_validation.py`, `test_session_setup.py` | Opus-safe |
+
+Every move is mechanical against the pins: no body changes, and the pins see every route's
+path, method, name, guards, parameters, models and seat answers. Move 3 is the only one that
+re-homes logic (the closures); the rest move handlers. If the owner wants the smallest safe split,
+stop after move 3 (`server.py` is then about 820 lines of routes over three helper modules).
+
+#### 9.3.5 What the existing tests do not pin (move 0)
+
+Checked against `spacesim/tests/` at `106cf11`. What exists: `test_white_control_nonfinite.py`
+derives the 42 mutating routes from the live table and requires a guard on each and a 400 for a
+`NaN` body; `test_white_only_controls.py`, `test_white_only_extension.py`, `test_observer.py` (27 of
+the 42 routes, hand-listed) and `test_aar_playback_seats.py` check seat refusals; the fog tests list
+seven cell-scoped reads by hand. Nothing pins the route table itself, the OpenAPI document, the
+order constraints, or the seat answer of every route.
+
+| Pin (move 0) | What it fixes | Form |
+|---|---|---|
+| **P1 Route table** | For each API route, sorted by path then method: methods, path, name, `response_model` (as a string), `status_code`, response class, `include_in_schema`, the guard names in order, and the parameters from `route.dependant` (path, query and body names, required or default, annotation; sub-dependency parameters included); then the four FastAPI routes and the mount (`name == "static"`, `html=True`). Plus the counts 92 / 42. | Generated file `spacesim/tests/baseline/route_table.json`, re-blessed only as A4's file is (§3) |
+| **P2 Order** | Generated from the live table: for any two routes sharing a method whose paths can match the same URL, the one with a literal where the other has a parameter comes first; the last entry of `app.routes` is the static mount. | Assertions, no file |
+| **P3 OpenAPI** | `app.openapi()` with each operation's `description` (the docstring) removed, dumped with sorted keys. Operation ids, parameters, request and response schemas and component names stay in. | Generated file `spacesim/tests/baseline/openapi.json` |
+| **P4 Seat matrix** | Every mutating route of the live table must have an entry in a policy table in the test (White-only, White-only inject wording, create, Observer-by-body, Observer-by-path, playback); a route without one fails. For each route and each seat (none, blue, red, observer, white): 403 exactly where the policy says, never elsewhere; plus `controller_view`, `roles/scope?seat=` and `aar/playback/state`. For every `{sid}` route, with its required parameters supplied: an unknown session is 404 before any seat check, except `GET /brief/{cell}` (500 today, `BL-0436`), named in the test and removed when `BL-0436` is fixed. Also `create_app(api).state.api is api` and `from spacesim.ui_web.server import app, create_app`. | Assertions, no file |
+
+P4 is the refusal half of the live-route-table test the process review asked for (finding P-4,
+packet B5 item 4); the fog half stays with B5. A dependency refresh (NFR-1510) may change P1 and
+P3 (FastAPI renders them); that packet re-blesses them and says why.
+
+#### 9.3.6 Do not move, risks and findings
+
+| Stays | Reason |
+|---|---|
+| `create_app`'s signature and default, the `FastAPI(title=…)`, `app.state.api`, `app = create_app()`, `STATIC_DIR`, the conditional static mount registered last | The import surface, the uvicorn target, the 29 + 3 test importers, and the catch-all mount. |
+| The guard names and signatures; the repeated seat checks in bodies; `_NUMBER_ONLY`'s suffix keys; `_inject_finite_guard`'s verb and `_playback_finite_guard`'s action taken from the path | The guard test reads the names; the parameters are OpenAPI parameters; the rest is behaviour the pins only partly see. |
+| The overlapping pairs together and in order | Path matching. |
+| The `conjunctions` filter, the `Order` import, the private calls (`_sessions`, `_playback_current`, `_locked_read`), the content imports | Moved verbatim; changing them is F1 to F4's work, not a move. |
+
+**Risks.** (1) A closure that captures a module-level `api` or reads `app.state.api` at import
+would share sessions between apps; P4's identity check and the 15 `create_app(api)` sites catch it.
+(2) A name imported under `TYPE_CHECKING` or inside `build_router` breaks annotation resolution:
+FastAPI then fails at include time or treats a body as a query parameter; P1 and P3 catch it.
+(3) Router-level options silently reorder dependencies or change the schema (rule 3). (4) An import
+cycle if a router imports `server`. (5) `include_router` copies each route; nothing may keep a
+reference to the router's own route objects. (6) Defect packages that touch `server.py` (`BL-0436`,
+`BL-0439`, `BL-0441` and `BL-0442`, which add a host check, middleware or limits to `create_app`)
+should not land between moves 3 and 10; the one-PR rule serialises them, and the owner picks
+before or after the split. (7) Documents that cite `ui_web/server.py` stay true at file level only;
+no move edits them except `code-map.md`; a later documentation pass (`08-training-manual-authoring`
+for training Sources, `04` for the RTM) may repoint them to the router files.
+
+**Findings** (not resolved here; each is its own package or a documentation fix if the owner wants
+it):
+
+- **F1 — fog logic in the route layer.** `GET /conjunctions/{cell}` filters `mgr.world.conjunctions`
+  by owner inside the route. GDS-03's presentation section says the route layer "contains no
+  simulation or fog-of-war logic itself"; GDS-09 §1 and ADR-0004 put fog at
+  `SessionAPI`/`CellController`; CLAUDE.md invariant 3 says the same. The fix is a session-layer
+  method returning the same rows, with a fog test, not a move.
+- **F2 — the presentation layer imports the engine.** `server.py` builds `Order` from
+  `spacesim.engine.orders`. GDS-03 says the presentation layer has no direct dependency on the
+  engine; GDS-09 §1 and the CLAUDE.md layout say `ui_web` depends on `session`, not `engine`. The
+  import guard polices only `engine/`, so nothing checks this direction.
+- **F3 — and the content layer.** `load_vignette`, `VignetteValidationError` and
+  `load_ground_sites` are imported from `spacesim.content`, and `vignette_source` reads a file path
+  from disk; GDS-03 says the presentation layer reaches content only through the session API.
+- **F4 — private reach-ins.** The server calls `InProcessSession._sessions`, `_playback_current`
+  and `_locked_read`; the seam has no public "session exists" or playback-viewpoint read.
+- **F5 — GDS-09 is one route short.** §3 says 91 API routes; the live table has 92. The missing one
+  is `GET /roles/scope` (`IP-1160`, `FR-3510`), absent from the family table, and its seat rule (422
+  for a bad seat, 403 unless the console seat is white, blue or red) is not in §4. FastAPI's
+  `/docs`, `/redoc` and `/openapi.json` are also served and not mentioned.
+- **F6 — one route skips the session check.** `GET /brief/{cell}` has no `_require(sid)`, so an
+  unknown session is a 500 (`BL-0436` already records it). P4 names it as the only exception.
+- **F7 — B6's order rule cannot hold for a split by concern.** §5 B6 asked for an identical route
+  table "in path, method, order and guards". Global order cannot survive moving interleaved routes
+  into routers without a central route list in `server.py`, which would defeat the split; and it
+  decides nothing except for the two pairs. This plan replaces "identical order" with P1 (sorted)
+  plus P2 (the order that matters); B6 is amended to point here.
+- **F8 — a stale exemption in a test.** `test_defensive_audit_2026.py` lists
+  `/api/sessions/{sid}/objectives/red` as an exempt authored-content read; that route does not exist
+  (`/objectives` takes no cell). Harmless; noted for whoever next edits the file.
 
 ## 10. Tier reallocation (owner, 2026-11-15: Fable quota at 90%)
 
