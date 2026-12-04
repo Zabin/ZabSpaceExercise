@@ -91,7 +91,7 @@ def test_in_session_controls_refused_for_non_white(name, seat, save_dir):
 
 @pytest.mark.parametrize("seat", NON_WHITE, ids=str)
 def test_seat_declaration_refused_for_non_white(seat, save_dir):
-    c, api = _client()
+    c, _api = _client()
     sid = _draft_with_asset(c)
     before = c.get(f"/api/sessions/{sid}/creator/seats").json()
     r = _call(c, "creator_seats", sid, seat)
@@ -113,7 +113,7 @@ def test_creation_refused_when_it_names_a_player_seat(seat):
 
 
 def test_save_vignette_writes_nothing_for_refused_seat_and_one_file_for_white(save_dir):
-    c, api = _client()
+    c, _api = _client()
     sid = _draft_with_asset(c)
     for seat in NON_WHITE:
         assert _call(c, "save_vignette", sid, seat).status_code == 403
@@ -124,7 +124,7 @@ def test_save_vignette_writes_nothing_for_refused_seat_and_one_file_for_white(sa
 
 
 def test_white_succeeds_everywhere(save_dir):
-    c, api = _client()
+    c, _api = _client()
     r = c.post("/api/sessions", params={"cell": "white"}, json={"vignette_id": "leo-isr-denial", "seed": 1})
     assert r.status_code == 200
     started = r.json()["session"]

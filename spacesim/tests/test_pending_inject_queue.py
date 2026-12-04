@@ -246,7 +246,7 @@ def client_and_sid():
 
 @pytest.mark.verifies("FR-4450")
 def test_http_pending_list_cancel_and_edit(client_and_sid):
-    c, sid, mgr = client_and_sid
+    c, sid, _unused_mgr = client_and_sid
     r = c.get(f"/api/sessions/{sid}/injects/pending")
     assert r.status_code == 200 and "white-1" in [p["handle"] for p in r.json()]
     r = c.post(f"/api/sessions/{sid}/injects/white-1/edit?cell=white",
@@ -270,7 +270,7 @@ def test_http_non_white_is_403(client_and_sid, cell):
 
 @pytest.mark.verifies("FR-4450")
 def test_http_refused_edit_is_400(client_and_sid):
-    c, sid, mgr = client_and_sid
+    c, sid, _unused_mgr = client_and_sid
     r = c.post(f"/api/sessions/{sid}/injects/white-1/edit?cell=white", json={"effects": [{"type": "bogus"}]})
     assert r.status_code == 400 and "bogus" in r.json()["detail"]
     assert c.post(f"/api/sessions/{sid}/injects/nope/cancel?cell=white").status_code == 400
@@ -279,7 +279,7 @@ def test_http_refused_edit_is_400(client_and_sid):
 # 12 save / resume ------------------------------------------------------------------------------
 @pytest.mark.verifies("FR-4450")
 def test_save_resume_keeps_an_edited_pending_inject_and_the_white_counter(client_and_sid):
-    c, sid, mgr = client_and_sid
+    _c, _sid, mgr = client_and_sid
     mgr.edit_inject("white-1", effects=[{"type": "message", "to": ["blue"], "text": "h-edited"}])
     resumed = SessionManager.from_state(mgr.save_state())
     resumed.set_clock(False)

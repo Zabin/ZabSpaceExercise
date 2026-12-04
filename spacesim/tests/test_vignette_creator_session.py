@@ -77,7 +77,7 @@ def test_save_as_vignette_produces_a_loadable_file():
         assert Path(path).exists()
         vig = load_vignette(vignette_id)
         assert vig.title == "Round Trip Test"
-        world, ctx = build_world(vig)
+        world, _ctx = build_world(vig)
         assert "SAT-3" in world.assets
         assert world.assets["SAT-3"].owner == "blue"
     finally:

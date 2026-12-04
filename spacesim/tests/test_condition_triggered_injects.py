@@ -115,7 +115,7 @@ def test_condition_inject_fires_at_identical_tick_under_replay():
     replayed_fired_count = sum(1 for m in replayed.messages if m["text"] == "condition-fired")
     assert replayed_fired_count == 1
     # And the replayed world's message carries the same sim time the live run recorded it at.
-    fired_seq, fired_time = live_fired_entries[0]
+    _fired_seq, fired_time = live_fired_entries[0]
     assert any(m["text"] == "condition-fired" and m["t"] == fired_time for m in replayed.messages)
 
 

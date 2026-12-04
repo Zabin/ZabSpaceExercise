@@ -162,7 +162,7 @@ def test_load_save_refused_for_non_white_accepted_for_white(seat):
 @pytest.mark.verifies("FR-4320")
 @pytest.mark.parametrize("seat", ["blue", "red"])
 def test_seat_assignment_and_observer_designation_refused_for_player_seats(seat):
-    c, api = _client()
+    c, _api = _client()
     sid = _session(c, started=False)
     staffing = c.get(f"/api/sessions/{sid}/roles/staffing").json()
     designation = c.get(f"/api/sessions/{sid}/observer/designation").json()

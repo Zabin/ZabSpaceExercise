@@ -174,7 +174,7 @@ def test_seat_routes_refuse_by_query_seat(route, body, seat):
 @pytest.mark.verifies("FR-4320")
 @pytest.mark.parametrize("route,body", [("roles/assign", ASSIGN), ("observer/view", OBSERVE)])
 def test_body_seat_is_not_authority(route, body):
-    c, api, sid = _fresh()
+    c, _api, sid = _fresh()
     # body white, query blue: refused (the reported hole)
     assert c.post(f"/api/sessions/{sid}/{route}", json=body, params={"cell": "blue"}).status_code == 403
     # body blue, query white: the query seat decides
@@ -195,6 +195,6 @@ def test_white_succeeds_with_effect_visible():
 
 @pytest.mark.verifies("FR-4320")
 def test_session_layer_still_refuses_a_non_white_cell():
-    c, api, sid = _fresh()
+    _c, api, sid = _fresh()
     assert api.assign_role(sid, "blue", "seat-1", "ISR-EO-1", "both").ok is False
     assert api.set_observer_view(sid, "red", "blue").ok is False

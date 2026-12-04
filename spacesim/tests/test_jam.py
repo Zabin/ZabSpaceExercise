@@ -36,13 +36,13 @@ def test_modulation_params_known():
 
 @pytest.mark.verifies("FR-1410")
 def test_modulation_params_fallback_to_barrage():
-    mp, name = modulation_params(None)
+    _mp, name = modulation_params(None)
     assert name == "barrage"
 
 
 @pytest.mark.verifies("FR-1410")
 def test_modulation_params_unknown_falls_back():
-    mp, name = modulation_params("magnetic_resonance_disruptor")
+    _mp, name = modulation_params("magnetic_resonance_disruptor")
     assert name == "barrage"
 
 

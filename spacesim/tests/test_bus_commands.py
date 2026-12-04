@@ -333,7 +333,7 @@ def test_isr_set_mode_changes_payload_mode():
 def test_isr_set_mode_standby_stops_collecting():
     w = _sat_with_payload("isr_eo")
     w.assets["SAT"].payload_state.collecting = True
-    ok, label = apply_command(w, "SAT", "isr.set_mode", {"mode": "standby"}, 0)
+    ok, _label = apply_command(w, "SAT", "isr.set_mode", {"mode": "standby"}, 0)
     assert ok and w.assets["SAT"].payload_state.collecting is False
 
 

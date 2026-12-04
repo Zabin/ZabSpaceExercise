@@ -862,7 +862,7 @@ class OrderSystem:
             # asymptotes to a near-certain raw threshold (defender state knocks it down).
             base_prob = min(0.98, 0.6 + 0.3 * math.sqrt(max(0.0, power_w) / 100.0))
             adj_prob = _jam_prob(base_prob, modulation, bandwidth_hz, victim_bw_hz)
-            mod_params, resolved_mod = _jam_mod(modulation)
+            mod_params, _resolved_mod = _jam_mod(modulation)
             # Deceptive jamming is overt-once-detected; all other modulations carry the
             # modulation's default attribution_bias. Operators do not override.
             attribution = mod_params["attribution_bias"]
@@ -1086,8 +1086,8 @@ class OrderSystem:
         target_asset = self.world.assets.get(order.target or "")
         target_posture = target_asset.cyber_posture if target_asset else "medium"
         dwell_s = float(p.get("dwell_s", 0.0))
-        vp, resolved_vec = _cyb_vec(vector)
-        pp, resolved_pl = _cyb_pl(payload_name)
+        vp, _resolved_vec = _cyb_vec(vector)
+        pp, _resolved_pl = _cyb_pl(payload_name)
         succ = _cyb_succ(vector, target_posture, dwell_s)
         # Safe-mode susceptibility stays a White-Cell / scripted dial (not operator-typed
         # — the order form will not surface it). Persistence is a physical input on the

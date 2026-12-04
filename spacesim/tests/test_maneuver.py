@@ -275,7 +275,7 @@ def test_hohmann_same_altitude_raises():
 def test_plane_change_magnitude_formula():
     """Cost ≈ 2 v sin(Δi/2) — the classic textbook result."""
     orbit = _leo_orbit(alt_km=500.0)
-    r, v = PROP.rv(orbit, 0)
+    _r, v = PROP.rv(orbit, 0)
     v_mag = float(np.linalg.norm(v))
     delta_i_deg = 5.0
     delta_i = math.radians(delta_i_deg)

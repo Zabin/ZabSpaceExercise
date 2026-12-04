@@ -161,5 +161,5 @@ def test_all_19_vignettes_load_and_build_unchanged_with_new_optional_fields():
     assert len(vignettes) == 19
     for v in vignettes:
         vig = load_vignette(v["id"])
-        world, ctx = build_world(vig)
+        world, _ctx = build_world(vig)
         assert len(world.assets) > 0

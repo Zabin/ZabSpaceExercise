@@ -200,7 +200,7 @@ def test_seat_check_precedes_the_bound():
 # 10
 @pytest.mark.verifies("FR-4310")
 def test_draft_sessions_keep_their_refusal():
-    c, api = _client()
+    _c, api = _client()
     dsid = api.create_draft_session(VIG)
     for ack in (api.advance_to(dsid, 0), api.step(dsid, 10.0)):
         assert ack.ok is False and "draft" in ack.reason

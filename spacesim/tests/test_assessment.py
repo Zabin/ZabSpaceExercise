@@ -72,7 +72,7 @@ def _read_only_tests_setup():
 
 @pytest.mark.verifies("FR-10110")
 def test_custody_quality_disciplined_when_confidence_stays_high():
-    sat, world = _read_only_tests_setup()
+    _sat, world = _read_only_tests_setup()
     world.tracks.append(Track(object="RSAT", owner="blue", last_observation=0, confidence=0.95, characterized=True))
     mgr = _mgr(world)
     _jam_order(mgr, "blue", "RSAT", "JAM")
@@ -81,7 +81,7 @@ def test_custody_quality_disciplined_when_confidence_stays_high():
 
 @pytest.mark.verifies("FR-10110")
 def test_custody_quality_speculative_when_confidence_is_low():
-    sat, world = _read_only_tests_setup()
+    _sat, world = _read_only_tests_setup()
     world.tracks.append(Track(object="RSAT", owner="blue", last_observation=0, confidence=0.2, characterized=True))
     mgr = _mgr(world)
     _jam_order(mgr, "blue", "RSAT", "JAM")
@@ -100,7 +100,7 @@ def test_custody_quality_defaults_to_speculative_with_no_qualifying_decisions():
 
 @pytest.mark.verifies("FR-10110")
 def test_window_discipline_disciplined_with_zero_rejections():
-    sat, world = _read_only_tests_setup()
+    _sat, world = _read_only_tests_setup()
     world.tracks.append(Track(object="RSAT", owner="blue", last_observation=0, confidence=0.9, characterized=True))
     mgr = _mgr(world)
     _jam_order(mgr, "blue", "RSAT", "JAM")
@@ -142,7 +142,7 @@ def test_belief_truth_divergence_low_when_belief_matches_truth():
 
 @pytest.mark.verifies("FR-10110")
 def test_belief_truth_divergence_unaware_when_confidence_is_high_but_belief_is_wrong():
-    sat, world = _read_only_tests_setup()
+    _sat, world = _read_only_tests_setup()
     # Believed position is the opposite side of the orbit (ta=180) from the true position
     # (ta=0) — thousands of km apart, far beyond the track's (tiny, freshly-reset) uncertainty
     # band — while confidence is high (>= WEAPONS_QUALITY_THRESHOLD): nothing visible to the
@@ -157,7 +157,7 @@ def test_belief_truth_divergence_unaware_when_confidence_is_high_but_belief_is_w
 
 @pytest.mark.verifies("FR-10110")
 def test_belief_truth_divergence_aware_when_confidence_is_low_and_belief_is_wrong():
-    sat, world = _read_only_tests_setup()
+    _sat, world = _read_only_tests_setup()
     wrong_belief = _leo(ta=180.0)
     world.tracks.append(Track(object="RSAT", owner="blue", last_observation=0, confidence=0.3,
                               characterized=True, state_estimate=wrong_belief))
@@ -218,7 +218,7 @@ def test_belief_truth_divergence_reads_recorded_confidence_not_replay_recomputed
     *different* (lower) value than what was captured at issue time — proving the scorer used the
     stored custody_confidence_at_decision, not a live/replay recomputation.
     """
-    sat, world = _read_only_tests_setup()
+    _sat, world = _read_only_tests_setup()
     track = Track(object="RSAT", owner="blue", last_observation=0, confidence=0.3, characterized=True,
                   state_estimate=_leo(ta=180.0))
     world.tracks.append(track)

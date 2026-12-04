@@ -785,7 +785,7 @@ def test_script_recovery_without_the_patch_does_not_stick():
 @pytest.mark.parametrize("seed", [2, 3])
 def test_script_recovery_failed_exploit_is_retried(seed):
     """Red step 3/2: the exploit is chance-based - some seeds need a re-fire, as the text says."""
-    red, blue = _learn_pair(seed=seed)
+    red, _blue = _learn_pair(seed=seed)
     for _ in range(8):
         red.do(2); red.do(3)
         if red.obj() == {"keep_safed": True}:

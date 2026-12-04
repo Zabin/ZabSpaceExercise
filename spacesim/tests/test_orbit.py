@@ -46,7 +46,7 @@ def test_mean_to_true_extraction_did_not_change_elements_to_rv():
     dt = 600.0
     from spacesim.engine.orbit import _j2_rates, _solve_kepler
     i = math.radians(51.6)
-    raan_dot, argp_dot, m_dot = _j2_rates(LEO_A, e, i)
+    _raan_dot, _argp_dot, m_dot = _j2_rates(LEO_A, e, i)
     mean_anom = true_to_mean(math.radians(45), e) + m_dot * dt
     ecc_anom = _solve_kepler(mean_anom, e)
     expected_nu = math.atan2(math.sqrt(1 - e * e) * math.sin(ecc_anom), math.cos(ecc_anom) - e)

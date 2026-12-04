@@ -190,7 +190,7 @@ def test_spawn_debris_without_message_tells_nobody(env):
 
 @pytest.mark.verifies("FR-6210")
 def test_custody_effects_emit_no_message(env):
-    _, sid, mgr, c = env
+    _, sid, _mgr, c = env
     _fire(c, sid, [{"type": "reveal_asset", "to": "blue", "target": R_SAT}])
     _fire(c, sid, [{"type": "forced_custody_loss", "cell": "blue", "target": R_SAT, "mode": "drop"}])
     assert _all(c, sid) == {"white": [], "blue": [], "red": []}
@@ -216,7 +216,7 @@ def test_every_effect_type_is_in_the_matrix():
 
 @pytest.mark.verifies("FR-6210")
 def test_non_message_effects_append_no_message(env):
-    _, sid, mgr, c = env
+    _, _sid, mgr, _c = env
     n = len(mgr.world.messages)
     mgr._apply_inject_effects(mgr.world, [{"type": "political_consequence", "note": "x"},
                                           {"type": "patch_cyber_vuln", "target": B_SAT, "vector": "v"}],
@@ -293,7 +293,7 @@ def test_environmental_anomaly_tick_obeys_addressing_and_rng_is_untouched():
 
 @pytest.mark.verifies("FR-6210")
 def test_red_cell_scoped_reads_carry_no_blue_sentinel_or_cause(env):
-    _, sid, mgr, c = env
+    _, sid, _mgr, c = env
     _fire(c, sid, [_anom(B_SAT, cause=CAUSE), _anom(B_SAT, subsystem="telemetry", cause=CAUSE),
                    {"type": "sensor_outage", "target": B_SENS, "cause": CAUSE}])
     for path in ("view", "scene", "alarms", "activity", "coaching", "conjunctions", "orders",
@@ -309,7 +309,7 @@ def test_red_cell_scoped_reads_carry_no_blue_sentinel_or_cause(env):
 
 @pytest.mark.verifies("FR-6210")
 def test_blue_cell_scoped_reads_carry_no_red_sentinel_or_cause(env):
-    _, sid, mgr, c = env
+    _, sid, _mgr, c = env
     _fire(c, sid, [_anom(R_SAT, cause=CAUSE), {"type": "sensor_outage", "target": R_SENS, "cause": CAUSE}])
     for path in ("view", "scene", "alarms", "activity", "coaching", "conjunctions", "orders",
                  "next_contacts"):
@@ -320,7 +320,7 @@ def test_blue_cell_scoped_reads_carry_no_red_sentinel_or_cause(env):
 
 @pytest.mark.verifies("FR-6210", "FR-4620")
 def test_controller_view_panels(env):
-    _, sid, mgr, c = env
+    _, sid, _mgr, c = env
     _fire(c, sid, [_anom(B_SAT, cause=CAUSE)])
     cv = c.get(f"/api/sessions/{sid}/controller_view?cell=white").json()
     assert [m["text"] for m in cv["truth"]["messages"]] == [f"{B_SAT}: anomaly declared ({CAUSE})",
@@ -402,7 +402,7 @@ def test_inject_edit_at_sim_t_boolean_is_a_400(env):
 @pytest.mark.verifies("NFR-1600", "FR-4330")
 @pytest.mark.parametrize("bad", [True, False])
 def test_manager_backstop_rejects_boolean_at_sim_t(env, bad):
-    _, sid, mgr, c = env
+    _, _sid, mgr, _c = env
     with pytest.raises(ValueError, match="at_sim_t"):
         mgr.fire_inject([_anom(B_SAT)], at_sim_t=bad)
     api = InProcessSession()

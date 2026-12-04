@@ -464,7 +464,7 @@ def test_m4_a_request_for_another_cells_asset_gets_the_no_seat_ack_whatever_seat
 
 @pytest.mark.verifies("FR-3520", "NFR-2300")
 def test_m4_red_naming_blues_gated_asset_gets_not_owner_never_a_role_code_over_http():
-    c, api, sid = _http(_fog_mgr())
+    c, _api, sid = _http(_fog_mgr())
     for route in ("order", "order/validate"):
         replies = set()
         for seat in SEATS_FOR_FOG:

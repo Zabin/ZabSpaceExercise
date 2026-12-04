@@ -195,12 +195,12 @@ def test_scripted_manoeuvre_changes_orbit_via_eci_mode_bypassing_delta_v_budget(
 def test_scripted_manoeuvre_changes_orbit_via_hohmann_mode():
     mgr = _bare_manager()
     mgr.world.assets["SAT-1"] = Asset(id="SAT-1", owner="blue", orbit=_orbit())
-    r0, v0 = mgr.osys.prop.rv(mgr.world.assets["SAT-1"].orbit, mgr.world.now)
+    _r0, v0 = mgr.osys.prop.rv(mgr.world.assets["SAT-1"].orbit, mgr.world.now)
     mgr._apply_inject_effects(mgr.world, [
         {"type": "scripted_manoeuvre", "target": "SAT-1", "mode": "hohmann",
          "params": {"target_alt_km": (_LEO_A - R_EARTH_EQ) / 1000.0 + 50.0}},
     ], mgr.sim.rng)
-    r1, v1 = mgr.osys.prop.rv(mgr.world.assets["SAT-1"].orbit, mgr.world.now)
+    _r1, v1 = mgr.osys.prop.rv(mgr.world.assets["SAT-1"].orbit, mgr.world.now)
     assert not np.allclose(v0, v1)
     assert mgr.world.assets["SAT-1"].resources.delta_v_ms == 0.0
 

@@ -133,7 +133,7 @@ def test_to_ric_velocity_matches_finite_difference_of_ric_position():
 @pytest.mark.verifies("FR-7410")
 def test_truth_ephemeris_wholly_out_of_range_raises():
     mgr = _two_sat_manager_with_track()
-    lo, hi = ephemeris._valid_range(mgr)
+    _lo, hi = ephemeris._valid_range(mgr)
     with pytest.raises(ValueError):
         ephemeris.truth_ephemeris(mgr, "SAT-RED", "SAT-BLUE", hi + 10_000_000, hi + 20_000_000)
 
@@ -212,7 +212,7 @@ def test_cell_observed_ephemeris_reference_object_only_tracked_uses_stale_state_
     rows = ephemeris.cell_observed_ephemeris(mgr, "blue", "SAT-RED", "SAT-RED", t0, t0, interval_s=1.0)
     assert len(rows) == 1
     prop = ModeratePropagator()
-    r_stale, v_stale = prop.rv(stale_estimate, t0)
+    r_stale, _v_stale = prop.rv(stale_estimate, t0)
     r_truth, _ = prop.rv(mgr.world.assets["SAT-RED"].orbit, t0)
     assert not np.allclose(r_stale, r_truth)  # the fixture's staleness is real, not a no-op
     # Target == reference here, so RIC-relative position is exactly zero regardless of which
