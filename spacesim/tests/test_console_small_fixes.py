@@ -56,7 +56,7 @@ def test_activity_reports_executed_once_the_bar_has_ended():
 
 @pytest.mark.verifies("FS-101")
 def test_activity_reports_active_while_the_bar_straddles_now():
-    api, sid, mgr, ack, actor = _downlink_session()
+    api, sid, mgr, _ack, actor = _downlink_session()
     (before,) = _bar(api, sid, actor)
     mgr.advance_to(before["start"] + 1_000_000)
     (during,) = _bar(api, sid, actor)

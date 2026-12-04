@@ -108,7 +108,7 @@ def test_sensor_contention_serializes_tasks_onto_later_windows():
     world.assets["RSAT"] = Asset(id="RSAT", owner="red", kind="satellite", orbit=sat)
     world.sensors["RADAR"] = Sensor(id="RADAR", owner="blue", kind="ground_radar", location=_subpoint(sat, 0))
 
-    sim, osys = _sim(world)
+    _unused_sim, osys = _sim(world)
     first = osys.issue(Order(cell="blue", actor="RADAR", action="observe", target="RSAT", params={"intent": "track"}))
     second = osys.issue(Order(cell="blue", actor="RADAR", action="observe", target="RSAT", params={"intent": "track"}))
     assert first.status == "queued" and second.status == "queued"
@@ -127,7 +127,7 @@ def test_sensor_bookings_reconstructed_after_rewind():
     from spacesim.content.vignette import load_vignette, build_world
 
     vig = load_vignette("leo-isr-denial")
-    world, ctx = build_world(vig)
+    _world, _ctx = build_world(vig)
     mgr = SessionManager(vig, seed=42)
     mgr.start()
 

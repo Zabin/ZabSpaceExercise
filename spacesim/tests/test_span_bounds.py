@@ -134,7 +134,7 @@ def test_http_partial_clamp_wholly_out_and_max_samples_via_iso():
 
 def test_refused_bound_causes_no_replay(monkeypatch):
     from spacesim.session import aar
-    c, sid, start, end = _session()
+    c, sid, _start, end = _session()
 
     def boom(*a, **k):
         raise AssertionError("replay ran")
@@ -155,7 +155,7 @@ def test_telemetry_omitted_bounds_default_unchanged():
 
 
 def test_out_of_scope_routes_do_not_use_the_parser():
-    c, sid, start, end = _session()
+    c, sid, _start, end = _session()
     r = c.get(f"/api/sessions/{sid}/telemetry/blue/BLUE-ESCORT/snr_db",
               params={"t0": "2030-01-01T00:00:00Z", "t1": end})
     assert r.status_code == 422  # series window stays integer-only

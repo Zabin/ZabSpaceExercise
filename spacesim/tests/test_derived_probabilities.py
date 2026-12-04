@@ -243,7 +243,7 @@ def test_pnt_flex_power_changes_payload_state():
         bus_state=BusState(),
         payload_state=PayloadState(type="pnt"),
     )
-    ok, label = apply_command(w, "SV", "pnt.flex_power", {"on": True, "signal": "M-code"}, 0)
+    ok, _label = apply_command(w, "SV", "pnt.flex_power", {"on": True, "signal": "M-code"}, 0)
     assert ok
     assert w.assets["SV"].payload_state.detail.get("flex_power_on") is True
     assert w.assets["SV"].payload_state.detail.get("flex_power_signal") == "M-code"
@@ -262,7 +262,7 @@ def test_pnt_set_health_flag_logs_consequence():
         bus_state=BusState(),
         payload_state=PayloadState(type="pnt"),
     )
-    ok, label = apply_command(w, "SV", "pnt.set_health_flag",
+    ok, _label = apply_command(w, "SV", "pnt.set_health_flag",
                                {"healthy": False, "sv_id": "SV"}, 42)
     assert ok
     p = w.assets["SV"].payload_state

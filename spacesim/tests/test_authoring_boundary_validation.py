@@ -413,7 +413,7 @@ def _poisoned_session():
 
 @pytest.mark.verifies("NFR-1600")
 def test_reads_skip_an_unpropagatable_asset_instead_of_500(c):
-    api, sid, mgr = _poisoned_session()
+    api, sid, _mgr = _poisoned_session()
     blue_ids = [a.id for a in api.get_scene(sid, "blue").assets]
     assert "BROKEN" not in blue_ids and len(blue_ids) >= 1
     red_before = [a.id for a in api.get_scene(sid, "red").assets]
@@ -440,7 +440,7 @@ def test_guarded_reads_over_http_are_200_and_creator_scene_too(c):
 
 @pytest.mark.verifies("NFR-1600")
 def test_guarded_reads_mutate_nothing():
-    api, sid, mgr = _poisoned_session()
+    _api, _sid, mgr = _poisoned_session()
     before = mgr.world.model_dump_json()
     from spacesim.session.scene import build_scene
     build_scene(mgr.world, "blue"); mgr.windows_ahead("blue", "BROKEN"); mgr.next_contacts("blue")

@@ -66,7 +66,7 @@ def test_clock_refuses_a_non_finite_or_out_of_range_rate_and_changes_nothing(rat
 @pytest.mark.verifies("NFR-1600", "NFR-1100", "FR-4330")
 @pytest.mark.parametrize("rate", ["1", "60", "600", str(SessionManager.MAX_CLOCK_RATE)])
 def test_clock_accepts_in_range_rates_including_600x(rate):
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     r = _post(c, sid, "clock", f'{{"running": true, "rate": {rate}}}')
     assert r.status_code == 200 and r.json()["rate"] == float(rate)
@@ -75,7 +75,7 @@ def test_clock_accepts_in_range_rates_including_600x(rate):
 
 @pytest.mark.verifies("NFR-1600", "FR-4330")
 def test_a_paused_clock_ignores_a_finite_rate_but_refuses_a_non_finite_one():
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     assert _post(c, sid, "clock", '{"running": false, "rate": 1e18}').status_code == 200
     assert _post(c, sid, "clock", '{"running": false, "rate": -3}').status_code == 200
@@ -86,7 +86,7 @@ def test_a_paused_clock_ignores_a_finite_rate_but_refuses_a_non_finite_one():
 @pytest.mark.verifies("NFR-1600")
 def test_a_rejected_nan_rate_does_not_poison_the_session():
     """The review's reproduction: before the fix every read of the session was a 500."""
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     _assert_refused(_post(c, sid, "clock", '{"running": true, "rate": NaN}'))
     for path in ("clock", "godview", "scene/blue", "scene/red", "save", "objectives"):
@@ -156,7 +156,7 @@ def test_playback_refuses_a_non_finite_speed_or_dt_and_keeps_its_state(lit):
 
 @pytest.mark.verifies("FR-7330", "FR-4310")
 def test_a_player_seat_refused_by_the_playback_rule_still_gets_403_before_the_value_check():
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     assert _post(c, sid, "aar/playback/start", '{"viewpoint": "truth"}').status_code == 200
     for seat in ("blue", None):
@@ -172,7 +172,7 @@ def test_a_player_seat_refused_by_the_playback_rule_still_gets_403_before_the_va
     ("step", '{"dt_sim_s": NaN}'), ("undo", '{"n": NaN}'),
     ("param", '{"param_id": "x", "value": NaN}')])
 def test_a_non_white_request_with_a_nan_body_is_403_not_400(route, text, seat):
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     r = _post(c, sid, route, text, params={} if seat is None else {"cell": seat})
     assert r.status_code == 403, (r.status_code, r.text)
@@ -180,7 +180,7 @@ def test_a_non_white_request_with_a_nan_body_is_403_not_400(route, text, seat):
 
 @pytest.mark.verifies("FR-4310", "NFR-1600")
 def test_an_unknown_session_is_still_404_before_the_seat_and_value_checks():
-    c, app = _client()
+    c, _app = _client()
     assert _post(c, "nope", "clock", '{"running": true, "rate": NaN}', params={"cell": "blue"}).status_code == 404
 
 
@@ -234,7 +234,7 @@ def test_a_nan_in_the_body_of_any_mutating_route_is_a_400_never_a_500():
 
 @pytest.mark.verifies("NFR-1600", "FR-4310")
 def test_pending_inject_edit_and_cancel_refuse_nan_after_the_seat_rule():
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     for route in ("injects/white-1/edit", "injects/white-1/cancel"):
         for lit in NONFINITE:
@@ -315,7 +315,7 @@ def test_an_absurd_playback_speed_is_a_400_and_leaves_the_playback_unchanged(spe
 
 @pytest.mark.verifies("FR-7330", "NFR-1600")
 def test_playback_speed_at_the_ceiling_is_accepted_and_an_overflowing_advance_is_a_400():
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     assert _post(c, sid, "step", '{"dt_sim_s": 600}').status_code == 200
     assert _post(c, sid, "aar/playback/start", '{"speed": 10000}').status_code == 200
@@ -328,7 +328,7 @@ def test_playback_speed_at_the_ceiling_is_accepted_and_an_overflowing_advance_is
 
 @pytest.mark.verifies("FR-7330", "FR-4310")
 def test_an_out_of_range_speed_from_a_refused_seat_is_still_403():
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     assert _post(c, sid, "aar/playback/start", '{"viewpoint": "truth"}').status_code == 200
     assert _post(c, sid, "aar/playback/speed", '{"speed": 1e308}', params={"cell": "blue"}).status_code == 403
@@ -340,7 +340,7 @@ def test_the_ceilings_are_pinned_to_their_documented_literal_values():
     from spacesim.session.aar import PlaybackSession
     assert SessionManager.MAX_CLOCK_RATE == 10_000          # Design Decision 3; widening needs a new decision
     assert PlaybackSession.MAX_SPEED == 10_000.0
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     assert _post(c, sid, "clock", '{"running": true, "rate": 10000}').status_code == 200
     _assert_refused(_post(c, sid, "clock", '{"running": true, "rate": 10000.0001}'))
@@ -365,6 +365,6 @@ def test_a_boolean_in_a_numeric_field_is_a_400(route, body):
 
 @pytest.mark.verifies("NFR-1600")
 def test_a_paused_clock_request_with_a_real_boolean_running_flag_still_works():
-    c, app = _client()
+    c, _app = _client()
     sid = _started(c)
     assert _post(c, sid, "clock", '{"running": false}').status_code == 200

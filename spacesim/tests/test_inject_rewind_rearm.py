@@ -69,7 +69,7 @@ def _sched(m, text="w", at_min=120, advance_min=10):
 # 1 -------------------------------------------------------------------------------------------
 def test_reproduction_rewind_keeps_future_inject():
     m = _mgr()
-    a, f = _sched(m, "later")
+    _a, f = _sched(m, "later")
     m.advance_to(_at(m, 60))
     m.rewind_to(_at(m, 5 + 10))      # 15 min: >= A (10 min)
     p = _pend(m)["white-1"]
@@ -93,7 +93,7 @@ def test_rewind_before_scheduling_instant_withdraws_it():
 @pytest.mark.verifies("FR-4450")
 def test_rewind_to_exactly_scheduling_instant_keeps_it():
     m = _mgr()
-    a, f = _sched(m, "later")
+    a, _f = _sched(m, "later")
     m.advance_to(_at(m, 60))
     m.rewind_to(a)
     assert "white-1" in _pend(m)
@@ -104,7 +104,7 @@ def test_rewind_to_exactly_scheduling_instant_keeps_it():
 # 4, 5 ----------------------------------------------------------------------------------------
 def test_fired_then_rewind_before_fire_time_fires_again_once():
     m = _mgr()
-    a, f = _sched(m, "later", at_min=60)
+    _a, f = _sched(m, "later", at_min=60)
     m.advance_to(_at(m, 90))
     assert _texts(m).count("later") == 1
     m.rewind_to(_at(m, 30))
@@ -115,7 +115,7 @@ def test_fired_then_rewind_before_fire_time_fires_again_once():
 
 def test_fired_then_rewind_after_fire_time_not_rearmed():
     m = _mgr()
-    a, f = _sched(m, "later", at_min=60)
+    _a, f = _sched(m, "later", at_min=60)
     m.advance_to(_at(m, 90))
     m.rewind_to(_at(m, 75))
     assert "white-1" not in _pend(m)
@@ -128,7 +128,7 @@ def test_fired_then_rewind_after_fire_time_not_rearmed():
 def test_landing_exactly_on_fire_time_with_own_entry_dropped_rearms_once():
     m = _mgr()
     # Fire time on a bus-tick instant so another entry shares the instant.
-    a, f = _sched(m, "later", at_min=60)
+    _a, f = _sched(m, "later", at_min=60)
     m.advance_to(f)
     at_f = [(i, e.kind) for i, e in enumerate(m.sim.eventlog.entries) if e.sim_time == f]
     kinds = [k for _, k in at_f]
@@ -144,7 +144,7 @@ def test_landing_exactly_on_fire_time_with_own_entry_dropped_rearms_once():
 # 7, 8 ----------------------------------------------------------------------------------------
 def test_undo_past_fire_entry_makes_it_pending_again():
     m = _mgr()
-    a, f = _sched(m, "later", at_min=60)
+    _a, f = _sched(m, "later", at_min=60)
     m.advance_to(_at(m, 90))
     n = sum(1 for e in m.sim.eventlog.entries if e.sim_time >= f)
     m.undo_last(n)
@@ -168,7 +168,7 @@ def test_undo_of_scheduling_entry_withdraws_it():
 @pytest.mark.verifies("FR-4450")
 def test_schedule_edit_rewind_between_and_after():
     m = _mgr()
-    a, f = _sched(m, "orig")
+    _a, _f = _sched(m, "orig")
     m.advance_to(_at(m, 20))
     t_between = m.sim.clock.now
     m.advance_to(_at(m, 30))
@@ -228,7 +228,7 @@ def test_mixed_injects_survive_rewind_with_same_listing_and_no_handle_reuse():
 # 12-14 save / load ---------------------------------------------------------------------------
 def test_save_after_scheduling_load_then_advance_fires_once():
     m = _mgr()
-    a, f = _sched(m, "later")
+    _a, f = _sched(m, "later")
     r = SessionManager.from_state(json.loads(json.dumps(m.save_state())))
     r.set_clock(False)
     r.advance_to(_at(r, 180))
@@ -237,7 +237,7 @@ def test_save_after_scheduling_load_then_advance_fires_once():
 
 def test_save_load_then_rewind_before_fire_time_still_pending():
     m = _mgr()
-    a, f = _sched(m, "later")
+    _a, f = _sched(m, "later")
     m.advance_to(_at(m, 30))
     r = SessionManager.from_state(json.loads(json.dumps(m.save_state())))
     r.set_clock(False)
@@ -251,7 +251,7 @@ def test_save_load_then_rewind_before_fire_time_still_pending():
 @pytest.mark.verifies("IP-1083")
 def test_pre_ip1083_save_without_schedule_entry_loads_fires_once_but_rewind_loses_it():
     m = _mgr()
-    a, f = _sched(m, "later")
+    _a, _f = _sched(m, "later")
     st = json.loads(json.dumps(m.save_state()))
     el = st["eventlog"]
     entries = el["entries"] if isinstance(el, dict) else el
@@ -392,7 +392,7 @@ def test_replay_equals_live_on_library_vignettes(vid):
 @pytest.mark.verifies("IP-1083")
 def test_refused_rewind_and_nonfinite_inject_leave_pending_untouched():
     m = _mgr()
-    a, f = _sched(m, "later")
+    _a, f = _sched(m, "later")
     n = len(m.sim.eventlog.entries)
     for bad in (float("nan"), m.ctx.start_epoch - 1, m.sim.clock.now + 1):
         with pytest.raises(ValueError):

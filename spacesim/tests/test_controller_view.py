@@ -23,7 +23,7 @@ def api_sid():
 
 @pytest.mark.verifies("FR-4620")
 def test_panels_equal_godview_and_each_cells_view(api_sid):
-    api, sid, mgr = api_sid
+    _api, _sid, mgr = api_sid
     cv = mgr.controller_view()
     assert set(cv) == {"now", "truth", "blue", "red"}
     assert cv["now"] == mgr.world.now
@@ -34,14 +34,14 @@ def test_panels_equal_godview_and_each_cells_view(api_sid):
 
 @pytest.mark.verifies("FR-4620")
 def test_single_instant_through_the_locked_api(api_sid):
-    api, sid, mgr = api_sid
+    api, sid, _mgr = api_sid
     cv = api.controller_view(sid)
     assert cv["truth"]["now"] == cv["blue"]["now"] == cv["red"]["now"] == cv["now"]
 
 
 @pytest.mark.verifies("FR-4620")
 def test_each_cell_panel_is_fog_filtered(api_sid):
-    api, sid, mgr = api_sid
+    _api, _sid, mgr = api_sid
     cv = mgr.controller_view()
     assert all(a["owner"] == "blue" for a in cv["blue"]["own_assets"])
     assert all(a["owner"] == "red" for a in cv["red"]["own_assets"])
@@ -64,7 +64,7 @@ def test_read_only(api_sid):
 def client(api_sid):
     from fastapi.testclient import TestClient
     from spacesim.ui_web.server import create_app
-    api, sid, mgr = api_sid
+    api, sid, _mgr = api_sid
     return TestClient(create_app(api)), sid
 
 
@@ -86,5 +86,5 @@ def test_http_non_white_is_403(client, cell):
 
 @pytest.mark.verifies("FR-4620")
 def test_http_unknown_session_is_404(client):
-    c, sid = client
+    c, _sid = client
     assert c.get("/api/sessions/nope/controller_view?cell=white").status_code == 404

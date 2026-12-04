@@ -44,13 +44,13 @@ def test_beam_params_fallback_to_default_mode():
 
 @pytest.mark.verifies("FS-104")
 def test_beam_params_unknown_mode_falls_back():
-    bp, mode = beam_params("isr_eo", "super_secret")
+    _bp, mode = beam_params("isr_eo", "super_secret")
     assert mode == "stripmap"  # default for isr_eo
 
 
 @pytest.mark.verifies("FS-104")
 def test_beam_params_unknown_payload_type_returns_safe():
-    bp, mode = beam_params("laser_cannon")
+    bp, _mode = beam_params("laser_cannon")
     assert bp["gain_factor"] > 0
     assert bp["swath_km"] > 0
 
@@ -124,7 +124,7 @@ def test_beam_params_weather_full_disk_is_coarsest_and_slowest():
 
 @pytest.mark.verifies("IP-1170")
 def test_beam_params_mw_default_mode_is_scan():
-    bp, mode = beam_params("mw")
+    _bp, mode = beam_params("mw")
     assert mode == "scan"
 
 

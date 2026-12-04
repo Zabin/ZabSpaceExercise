@@ -133,7 +133,7 @@ def _run(kind, path, jam, **jamkw):
 @pytest.mark.parametrize("path", PATHS)
 @pytest.mark.parametrize("jam", JAMS)
 def test_jam_denies_only_the_path_it_covers(kind, path, jam):
-    world, _sim, _osys, _order_, _t = _run(kind, path, jam)
+    world, _sim, _osys, _order_unused, _t = _run(kind, path, jam)
     if (path, jam) in FAILS:
         assert _unchanged(world, kind)
         rec = world.effect_log[-1]
@@ -221,7 +221,7 @@ def test_a_real_in_reach_uplink_jam_denies_ground_uplink_only():
 @pytest.mark.parametrize("kind", ["maneuver", "command"])
 @pytest.mark.parametrize("path", PATHS)
 def test_delivery_path_and_relay_are_in_the_logged_payload(kind, path):
-    _w, sim, _o, _order_, _t = _run(kind, path, "none")
+    _w, sim, _o, _order_unused, _t = _run(kind, path, "none")
     ev = [e for e in sim.eventlog.entries if e.kind == f"execute_{kind}"]
     assert len(ev) == 1
     assert ev[0].payload["delivery_path"] == path
@@ -235,7 +235,7 @@ def test_delivery_path_and_relay_are_in_the_logged_payload(kind, path):
 @pytest.mark.parametrize("kind", ["maneuver", "command"])
 def test_a_payload_without_the_new_keys_keeps_the_pre_fix_uplink_rule(kind):
     """An event recorded before this package has no delivery_path: an uplink jam on the actor denies."""
-    world, sim, osys, params = _build("ground_uplink")
+    world, sim, _osys, _params = _build("ground_uplink")
     payload = ({"actor": "SAT", "dv": [0.0, 10.0, 0.0], "cost": 10.0, "purpose_tag": ""} if kind == "maneuver"
                else {"actor": "SAT", "verb": "adcs.set_mode", "params": {"mode": "slew"}})
     t = minutes(3)
@@ -246,7 +246,7 @@ def test_a_payload_without_the_new_keys_keeps_the_pre_fix_uplink_rule(kind):
     assert "path" not in world.effect_log[-1]   # the legacy record is byte-identical to the pre-fix one
     assert _unchanged(world, kind)
     # ...and a crosslink jam alone does not (the legacy rule never consulted it).
-    world, sim, osys, params = _build("ground_uplink")
+    world, sim, _osys, _params = _build("ground_uplink")
     _jam(world, "crosslink_actor", t)
     sim.schedule(t, f"execute_{kind}", dict(payload), actor="blue")
     sim.advance_to(t + 1)
@@ -274,7 +274,7 @@ def test_replay_equals_live_for_each_path_under_real_jams(kind, path):
 @pytest.mark.parametrize("kind", ["maneuver", "command"])
 def test_dry_run_ignores_jams_for_all_three_paths(kind):
     for path in PATHS:
-        world, sim, osys, params = _build(path)
+        world, _sim, osys, params = _build(path)
         before = osys.dry_run(_order(kind, params))
         for jam in ("uplink_actor", "crosslink_actor", "crosslink_relay"):
             _jam(world, jam, 0, start=0, end=FOREVER)

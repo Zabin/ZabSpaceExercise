@@ -56,7 +56,7 @@ def test_undo_on_empty_log_is_refused_and_changes_nothing():
 
 
 def test_undo_on_empty_log_is_400_over_http_and_clock_unchanged():
-    c, api = _client()
+    c, _api = _client()
     sid = _started(c)
     before = c.get(f"/api/sessions/{sid}/clock").json()
     r = c.post(f"/api/sessions/{sid}/undo", json={"n": 1}, params=W)
@@ -198,7 +198,7 @@ def test_save_after_undo_to_start_validates_and_reloads():
 @pytest.mark.verifies("FR-4330")
 @pytest.mark.parametrize("seat", ["observer", "blue", "red", None])
 def test_undo_still_403_for_non_white(seat):
-    c, api = _client()
+    c, _api = _client()
     sid = _started(c)
     c.post(f"/api/sessions/{sid}/step", json={"dt_sim_s": 400.0}, params=W)
     params = {} if seat is None else {"cell": seat}

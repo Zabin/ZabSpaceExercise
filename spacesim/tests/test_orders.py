@@ -281,7 +281,7 @@ def test_per_cell_roe_kinetic_divergent_gates_independently():
     world.tracks.append(Track(object="RSAT", owner="blue", last_observation=0, confidence=1.0, characterized=True))
     world.tracks.append(Track(object="BSAT", owner="red", last_observation=0, confidence=1.0, characterized=True))
 
-    sim, osys = _sim_with(world, roe={"blue": {"kinetic_authorized": True}, "red": {"kinetic_authorized": False}})
+    _sim, osys = _sim_with(world, roe={"blue": {"kinetic_authorized": True}, "red": {"kinetic_authorized": False}})
 
     blue_order = osys.issue(Order(cell="blue", actor="INT", action="engage", target="RSAT",
                                    params={"interceptor_class": "mrbm_kkv"}))
@@ -307,7 +307,7 @@ def test_per_cell_roe_cyber_divergent_gates_independently():
     world.assets["RCYB"] = Asset(id="RCYB", owner="red", kind="cyber_unit")
     world.assets["BCYB"] = Asset(id="BCYB", owner="blue", kind="cyber_unit")
 
-    sim, osys = _sim_with(world, roe={"red": {"cyber_authorized": True}, "blue": {"cyber_authorized": False}})
+    _sim, osys = _sim_with(world, roe={"red": {"cyber_authorized": True}, "blue": {"cyber_authorized": False}})
 
     red_order = osys.issue(Order(cell="red", actor="RCYB", action="cyber", target="BSAT",
                                   params={"vector": "ground_modem", "payload": "seize_c2"}))
@@ -375,7 +375,7 @@ def test_cue_dependent_sensor_rejected_without_existing_track():
     world.assets["TGT"] = Asset(id="TGT", owner="red", kind="satellite", orbit=sat)
     world.sensors["RDR"] = Sensor(id="RDR", owner="blue", kind="ground_radar",
                                   location=_subpoint(sat, 0), requires_cue=True)
-    sim, osys = _sim_with(world)
+    _sim, osys = _sim_with(world)
     order = osys.issue(Order(cell="blue", actor="RDR", action="observe", target="TGT",
                              params={"intent": "track"}))
     assert order.status == "rejected"
@@ -390,7 +390,7 @@ def test_cue_dependent_sensor_accepted_with_existing_track():
     world.sensors["RDR"] = Sensor(id="RDR", owner="blue", kind="ground_radar",
                                   location=_subpoint(sat, 0), requires_cue=True)
     world.tracks.append(Track(object="TGT", owner="blue", last_observation=0, confidence=0.5))
-    sim, osys = _sim_with(world)
+    _sim, osys = _sim_with(world)
     order = osys.issue(Order(cell="blue", actor="RDR", action="observe", target="TGT",
                              params={"intent": "track"}))
     assert order.status == "queued"
@@ -403,7 +403,7 @@ def test_cue_dependent_dry_run_also_rejects():
     world.assets["TGT"] = Asset(id="TGT", owner="red", kind="satellite", orbit=sat)
     world.sensors["RDR"] = Sensor(id="RDR", owner="blue", kind="ground_radar",
                                   location=_subpoint(sat, 0), requires_cue=True)
-    sim, osys = _sim_with(world)
+    _sim, osys = _sim_with(world)
     order = osys.dry_run(Order(cell="blue", actor="RDR", action="observe", target="TGT",
                                params={"intent": "track"}))
     assert order.status == "rejected"
