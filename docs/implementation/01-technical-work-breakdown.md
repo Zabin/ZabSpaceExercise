@@ -1282,6 +1282,20 @@ the integration review of the 40 unreviewed packages (`10`).
 
 **Not planned here.** A new upper limit on the undo count (a huge positive count on a non-empty log undoes everything, as any count above the log length already does; `FR-4330` criterion 2); the other C5 rows (`BL-0436`–`BL-0442`), each its own package.
 
+## Refactor packet C5: `BL-0453` (2026-12-04)
+
+**Input:** backlog `BL-0453` (Low), found by the A2 domain-document successor map (refactor plan §11.6 finding 5) and left untouched by C4; project owner's "Yes to all" to authorizing the Low defect packages, 2026-12-04 (MSTR-006 §3).
+
+| Unit | Work | Seam | Package |
+|---|---|---|---|
+| 1 | `DISCLOSURE` cites FS-201 "Validity checks" and GDS-05 `FR-A1` instead of the retired validation and assessment domain documents; regression tests that it names no retired document, cites the live sources and keeps its meaning | `session/assessment.py`, `tests/` | IP-1096 |
+
+**Why one package.** One string constant; both citations sit in the same sentence pair.
+
+**Why only the string.** C4 already repointed the comments and docstrings in `assessment.py` and `tools/research_batch.py`; stale comments elsewhere are `BL-0464`.
+
+**Not planned here.** The WCM-11 paraphrase of the disclosure in `docs/training/12-white-cell-manual.md` (training author; predates this package); the other C5 rows, each its own package.
+
 ## Related
 
 [`00-master-build-plan.md`](00-master-build-plan.md) · [`packages/INDEX.md`](packages/INDEX.md) ·

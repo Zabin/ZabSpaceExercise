@@ -35,9 +35,9 @@ _PROP = ModeratePropagator()
 # boundaries are first-cut, documented judgment calls (see each function's own docstring for the
 # specific numbers), not empirically calibrated thresholds.
 DISCLOSURE = (
-    "Face validity only (DOM-005 §5) — tier boundaries below are documented first-cut design "
-    "choices, not empirically validated thresholds. Not a leaderboard score; dimensions are not "
-    "commensurable and are never aggregated (ADR-0032, DOM-002 §5)."
+    "Face validity only (FS-201 Validity checks) — tier boundaries below are documented first-cut "
+    "design choices, not empirically validated thresholds. Not a leaderboard score; dimensions are "
+    "not commensurable and are never aggregated (ADR-0032, GDS-05 FR-A1)."
 )
 
 
