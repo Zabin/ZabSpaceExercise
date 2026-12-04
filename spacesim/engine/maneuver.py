@@ -267,7 +267,9 @@ def compute_maneuver(
           "duration_s":  float | None, # finite_burn duration (informational)
         }
     """
-    from spacesim.engine.propagator import ModeratePropagator  # avoids circular at module level
+    from spacesim.engine.propagator import (
+        ModeratePropagator,  # avoids circular at module level
+    )
     if prop is None:
         prop = ModeratePropagator()
 

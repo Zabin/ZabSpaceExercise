@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from spacesim.engine.access import AccessProvider, SENSOR_OBSERVATION
+from spacesim.engine.access import SENSOR_OBSERVATION, AccessProvider
 from spacesim.engine.custody import Track, observe
 from spacesim.engine.entities import GeoPoint, Sensor
 from spacesim.engine.orbit import OrbitState

@@ -14,7 +14,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel
 
-from spacesim.engine.geometry import J2, MU_EARTH, R_EARTH_EQ, MICROS_PER_SECOND
+from spacesim.engine.geometry import J2, MICROS_PER_SECOND, MU_EARTH, R_EARTH_EQ
 
 Regime = Literal["LEO", "LEO_SSO", "MEO", "GEO", "HEO", "CISLUNAR"]
 

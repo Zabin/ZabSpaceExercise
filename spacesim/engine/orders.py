@@ -16,26 +16,30 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from spacesim.engine.access import (
-    AccessConfig,
-    AccessProvider,
-    AccessWindow,
-    Scene,
     COMMAND_UPLINK,
     ISL_LINK,
     JAM_FOOTPRINT,
     SENSOR_OBSERVATION,
     TELEMETRY_DOWNLINK,
     WEAPON_ENGAGEMENT,
+    AccessConfig,
+    AccessProvider,
+    AccessWindow,
+    Scene,
 )
 from spacesim.engine.bus import downlink_storage
 from spacesim.engine.buscommands import apply_command, can_issue
 from spacesim.engine.custody import (
-    Track,
     WEAPONS_QUALITY_THRESHOLD,
+    Track,
     confidence_at_decision,
     observe,
 )
-from spacesim.engine.effects import EffectInstance, ModerateEffectResolver, is_link_denied
+from spacesim.engine.effects import (
+    EffectInstance,
+    ModerateEffectResolver,
+    is_link_denied,
+)
 from spacesim.engine.propagator import ModeratePropagator
 from spacesim.engine.world import WorldState
 
@@ -848,6 +852,8 @@ class OrderSystem:
             # is parsed for save-file back-compat but ignored.
             from spacesim.engine.jam import (
                 effective_success_prob as _jam_prob,
+            )
+            from spacesim.engine.jam import (
                 modulation_params as _jam_mod,
             )
             modulation = p.get("modulation")
@@ -958,7 +964,16 @@ class OrderSystem:
             payload_type = self._observe_payload_type(order.actor)
             from spacesim.engine.isr import (
                 BEAM_MODES as _BEAM_MODES,
-                beam_params as _bp, effective_gain as _eg, footprint_polygon, ground_heading_deg,
+            )
+            from spacesim.engine.isr import (
+                beam_params as _bp,
+            )
+            from spacesim.engine.isr import (
+                effective_gain as _eg,
+            )
+            from spacesim.engine.isr import (
+                footprint_polygon,
+                ground_heading_deg,
             )
             # IP-1222 Design Decisions 1-2 (BL-0212, FR-1610) — the order's beam_mode param wins,
             # else the executing sensor's declared beam_mode. A ground radar whose requested mode
@@ -1003,7 +1018,7 @@ class OrderSystem:
             # Compute footprint polygon from the actor's current orbit position + heading.
             footprint: list | None = None
             if actor_orbit is not None:
-                from spacesim.engine.geometry import eci_to_ecef, ecef_to_geodetic
+                from spacesim.engine.geometry import ecef_to_geodetic, eci_to_ecef
                 r, _ = self.prop.rv(actor_orbit, self.world.now)
                 geo = ecef_to_geodetic(eci_to_ecef(r, self.world.now))
                 heading = ground_heading_deg(actor_orbit, self.world.now, self.prop)
@@ -1078,7 +1093,13 @@ class OrderSystem:
         # escalation / intended_outcome. Operator overrides on success_prob / attribution /
         # outcome / reversible / escalation_weight / sm_susceptibility are removed.
         from spacesim.engine.cyber import (
-            effective_success as _cyb_succ, payload_params as _cyb_pl, vector_params as _cyb_vec,
+            effective_success as _cyb_succ,
+        )
+        from spacesim.engine.cyber import (
+            payload_params as _cyb_pl,
+        )
+        from spacesim.engine.cyber import (
+            vector_params as _cyb_vec,
         )
         vector = p.get("vector")
         payload_name = p.get("payload")
@@ -1256,7 +1277,8 @@ class OrderSystem:
         if actor_id:
             actor = world.assets.get(actor_id)
             if actor and actor.bus_state:
-                from spacesim.engine.isr import beam_params as _bp, soc_drain as _drain
+                from spacesim.engine.isr import beam_params as _bp
+                from spacesim.engine.isr import soc_drain as _drain
                 payload_type = (actor.payload_state.type
                                 if actor.payload_state else "isr_eo")
                 bp, _ = _bp(payload_type, payload.get("beam_mode"))

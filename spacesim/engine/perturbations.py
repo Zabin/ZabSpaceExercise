@@ -15,7 +15,6 @@ import numpy as np
 
 from spacesim.engine.orbit import MU_EARTH, R_EARTH_EQ
 
-
 # Standard atmosphere parameters used by the exponential model.
 # Each row: (altitude_km, base_density_kg/m³, scale_height_km).  From the U.S. Standard
 # Atmosphere supplement; coarse but sufficient for "the LEO sat lost 0.5 km in 3 days" realism.

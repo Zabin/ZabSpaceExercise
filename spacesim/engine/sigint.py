@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import math
 
-
 BANDS: dict[str, dict] = {
     "UHF": {"freq_ghz": 0.3,  "noise_factor": 1.20, "atmos_loss_db": 0.1},
     "L":   {"freq_ghz": 1.5,  "noise_factor": 1.00, "atmos_loss_db": 0.2},
