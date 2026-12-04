@@ -1,4 +1,4 @@
-"""CellController — applies fog-of-war to produce a per-cell view (``05-cell-interfaces.md``).
+"""CellController — applies fog-of-war to produce a per-cell view (GDS-08 §4-§7, ``docs/architecture/08-ui-architecture.md``).
 
 A cell sees its **own** assets/sensors in full, but other-side objects **only** through its own
 SDA tracks (custody), and effects on its assets as **symptoms** whose source is hidden unless the

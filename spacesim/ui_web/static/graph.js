@@ -63,7 +63,7 @@ window.Graph = (function () {
     if (gpts.length) { x.fillStyle = "rgba(159,176,192,0.7)"; x.fillText("- - nominal", legendX, 12); }
     x.fillStyle = "#9fb0c0";
     x.fillText(hi.toPrecision(3), 2, 14); x.fillText(lo.toPrecision(3), 2, H - 6);
-    // FUTURE-WORK §8 — surface the OVERLAY's true y-scale on the right edge so the operator
+    // Former future-work list §8 — surface the OVERLAY's true y-scale on the right edge so the operator
     // doesn't have to guess what the normalized second trace means in absolute terms.
     if (opts2.length && overlayHi !== null) {
       x.fillStyle = "#9bd3ff";

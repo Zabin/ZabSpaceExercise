@@ -3,7 +3,7 @@
 Drives N independent seeded ``SessionManager`` instances of one vignette to collect IP-2010's
 per-run rubric output at scale, for structured export via ``session/research_export.py``. Never
 introduces non-determinism inside ``engine/`` — variability comes only from varying the seed
-externally, per DOM-005 §6 / NFR-1500. Each run starts from a clean seeded initial state; no
+externally, per GDS-06 NFR-3 / NFR-1500. Each run starts from a clean seeded initial state; no
 mutable state is shared between runs.
 """
 

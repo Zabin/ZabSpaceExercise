@@ -74,7 +74,7 @@ class InProcessSession:
     # -- multiplayer plumbing --------------------------------------------------
     # Every mutation is wrapped with the session's RLock; every read first calls
     # catch_up() so the lazy server-authoritative clock advances under the lock.
-    # See docs/build-spec/04 §M8 (LAN multiplayer seam).
+    # See GDS-09 §6 (hot-seat and LAN use the same contract).
     @contextmanager
     def _locked(self, session: str) -> Iterator[SessionManager]:
         mgr = self._sessions[session]
@@ -350,7 +350,7 @@ class InProcessSession:
         return Ack()
 
     def inject_library(self) -> list[dict]:
-        """FW §11.D.19 — return the reusable inject templates from content/inject_library.yaml.
+        """Former future-work list §11.D.19 — return the reusable inject templates from content/inject_library.yaml.
 
         Returns the same shape as ``list_injects()`` plus the full ``effects`` payload so the
         UI's white-cell inject builder can prefill its form.  Cached after first load.

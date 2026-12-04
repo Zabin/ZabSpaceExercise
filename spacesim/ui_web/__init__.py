@@ -1,4 +1,4 @@
-"""Web UI layer: a FastAPI server wrapping the in-process SessionAPI (``07-api-and-networking.md``).
+"""Web UI layer: a FastAPI server wrapping the in-process SessionAPI (GDS-09, ``docs/architecture/09-api-specification.md``).
 
 This is a thin transport over ``InProcessSession`` — the request/response bodies are the same
 pydantic messages the API already speaks, so the engine and session layers are untouched. v1 is

@@ -37,7 +37,7 @@ FB = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 BG = (14, 17, 22); PANEL = (20, 26, 34); BORDER = (38, 48, 64)
 TEXT = (215, 221, 227); MUTED = (159, 176, 192)
 GREEN = (111, 207, 111); YELLOW = (224, 194, 74); RED = (224, 106, 106); BLUEc = (90, 150, 230)
-# Cell-accent palette mirrors style.css body[data-cell="..."] (FW user-added #3/#4/#5).
+# Cell-accent palette mirrors style.css body[data-cell="..."] (former future-work list user-added #3/#4/#5).
 CELL_ACCENT = {"white": (138, 150, 173), "blue": (90, 143, 224), "red": (224, 122, 122), None: BORDER}
 # Active cell threaded by canvas() into panel() so h2 headings tint correctly per screenshot.
 _ACTIVE_CELL = [None]
@@ -79,9 +79,9 @@ def canvas(cell, subtitle):
     accent = CELL_ACCENT.get(cell, BORDER)
     _ACTIVE_CELL[0] = cell
     d.rectangle([0, 0, W, 36], fill=(17, 22, 29))
-    # FW user-added #11/#12 — cell-accent toolbar underline (mirrors web CSS).
+    # former future-work list user-added #11/#12 — cell-accent toolbar underline (mirrors web CSS).
     d.line([0, 36, W, 36], fill=accent, width=2)
-    # FW user-added #8 — inline-SVG logo equivalent: small Earth + orbit + sat glyph in 24×24.
+    # former future-work list user-added #8 — inline-SVG logo equivalent: small Earth + orbit + sat glyph in 24×24.
     cx, cy, r = 16, 18, 9
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(10, 20, 36), outline=accent)
     d.ellipse([cx - r - 4, cy - 4, cx + r + 4, cy + 4], outline=accent)
@@ -99,7 +99,7 @@ def canvas(cell, subtitle):
 def panel(d, x, y, w, h, title):
     accent = CELL_ACCENT.get(_ACTIVE_CELL[0], BORDER)
     d.rounded_rectangle([x, y, x + w, y + h], radius=6, fill=PANEL, outline=BORDER)
-    # FW user-added #3/#4/#5 — left-side cell accent bar + tinted h2 underline.
+    # former future-work list user-added #3/#4/#5 — left-side cell accent bar + tinted h2 underline.
     d.line([x + 1, y + 1, x + 1, y + h - 1], fill=accent, width=3)
     d.text((x + 12, y + 9), title, font=f16b, fill=accent)
     d.line([x + 12, y + 31, x + w - 12, y + 31], fill=accent, width=2)
@@ -146,7 +146,7 @@ def draw_map(d, x, y, w, h, scene, title):
     def P(lon, lat):
         return mx + (lon + 180) / 360 * mw, my + (90 - lat) / 180 * mh
     draw_world(d, lambda lon, lat: P(lon, lat), maxjump=mw * 0.5)
-    # FW user-added #2 — ground tracks: dim polyline for each orbital asset's projected sub-points.
+    # former future-work list user-added #2 — ground tracks: dim polyline for each orbital asset's projected sub-points.
     track_col = (110, 124, 142)
     for a in scene.assets:
         track = getattr(a, "track", None) or []
@@ -178,7 +178,7 @@ def draw_map(d, x, y, w, h, scene, title):
 
 
 def _app6_marker(d, px, py, a, accent):
-    """APP-6-adapted marker shapes (mirrors ui_web/static/symbology.js, FW §4)."""
+    """APP-6-adapted marker shapes (mirrors ui_web/static/symbology.js, former future-work list §4)."""
     kind = getattr(a, "kind", "satellite")
     # Asset may not expose payload directly — best-effort sniff from the .kind enum.
     payload = ""
@@ -223,7 +223,7 @@ def save(img, name, caption):
 
 
 # ---------------------------------------------------------------------------
-# Callout helpers for the UI-reference module (FW §11 follow-up — annotated
+# Callout helpers for the UI-reference module (former future-work list §11 follow-up — annotated
 # panel screenshots with numbered red circles cross-referenced from docs/training/10-ui-reference.md).
 # ---------------------------------------------------------------------------
 CALLOUT_FILL = (224, 64, 64); CALLOUT_TEXT = (255, 255, 255); CALLOUT_R = 10
@@ -576,7 +576,7 @@ def draw_globe(img, d, x, y, w, h, scene, title, cam):
         seg(lambda t, L=lon: (t, L), -90, 90)
     for lat in range(-60, 61, 30):
         seg(lambda t, L=lat: (L, t), -180, 180)
-    # FW user-added #1 — orbital paths on the globe (own assets only).
+    # former future-work list user-added #1 — orbital paths on the globe (own assets only).
     accent = CELL_ACCENT.get(_ACTIVE_CELL[0], GREEN)
     if accent == BORDER: accent = GREEN
     track_col = (110, 124, 142)
@@ -982,7 +982,7 @@ def write_index():
 
 
 def s_maneuver_assistant():
-    """FW §11.A — Maneuver mode assistant (six entry modes with live Δv preview)."""
+    """Former future-work list §11.A — Maneuver mode assistant (six entry modes with live Δv preview)."""
     img, d = canvas("blue", "Maneuver mode assistant — six entry modes with live Δv preview")
     mx, my = panel(d, 12, 66, 580, 360, "Maneuver mode picker")
     rows = [
@@ -1011,7 +1011,7 @@ def s_maneuver_assistant():
 
 
 def s_isr_beam_modes():
-    """FW §11.A.6 + ISR expansion — beam-mode picker with footprint preview."""
+    """Former future-work list §11.A.6 + ISR expansion — beam-mode picker with footprint preview."""
     from spacesim.engine.isr import BEAM_MODES
     img, d = canvas("blue", "ISR collection — beam mode + look angle + footprint preview")
     tx, ty = panel(d, 12, 66, 700, 340, "Beam mode database (EO / SAR / SDA)")
@@ -1048,7 +1048,7 @@ def s_isr_beam_modes():
 
 
 def s_jam_preview():
-    """FW §11.A.1 — Jam parameter assistant with footprint preview."""
+    """Former future-work list §11.A.1 — Jam parameter assistant with footprint preview."""
     img, d = canvas("blue", "Jam command — modulation × power × bandwidth → footprint preview")
     tx, ty = panel(d, 12, 66, 480, 340, "Modulation database")
     rows = [
@@ -1078,7 +1078,7 @@ def s_jam_preview():
 
 
 def s_consequence_preview():
-    """FW §11.D.18 — live consequence preview for every action."""
+    """Former future-work list §11.D.18 — live consequence preview for every action."""
     img, d = canvas("blue", "Live consequence preview — escalation / attribution / reversibility before commit")
     tx, ty = panel(d, 12, 66, W - 24, 340, "Severity per action (target: own civilian / red military)")
     rows = [
@@ -1109,7 +1109,7 @@ def s_consequence_preview():
 
 
 def s_conjunction_panel():
-    """FW §11.C.14 — conjunction screening + one-click evade."""
+    """Former future-work list §11.C.14 — conjunction screening + one-click evade."""
     img, d = canvas("blue", "Conjunction screening — upcoming close approaches + one-click evade")
     tx, ty = panel(d, 12, 66, W - 24, 320, "Conjunctions (next 1 h)")
     rows = [
@@ -1136,7 +1136,7 @@ def s_conjunction_panel():
 
 
 def s_inject_builder():
-    """FW §11.D.19 — White-Cell inject library + builder with timestamp scheduler."""
+    """Former future-work list §11.D.19 — White-Cell inject library + builder with timestamp scheduler."""
     img, d = canvas("white", "White-Cell inject builder — library + JSON editor + Now/+N s/absolute UTC scheduler")
     lx, ly = panel(d, 12, 66, 460, 340, "Inject library (5 templates)")
     rows = [
@@ -1181,7 +1181,7 @@ def s_inject_builder():
 
 
 def s_accessibility_toggles():
-    """FW §11.D.20 — accessibility palette toggles."""
+    """Former future-work list §11.D.20 — accessibility palette toggles."""
     img, d = canvas("blue", "Accessibility — three toggles for colorblind / high-contrast / large-text use")
     # Three side-by-side sample panels showing each palette
     pw = (W - 48) // 3
@@ -1204,7 +1204,7 @@ def s_accessibility_toggles():
                          ("Yellow", "#F0E442", (240,228,66)),
                          ("Red",    "#D55E00", (213,94,0))], kw=80)
 
-    # High-contrast (new, FW §11.D.20)
+    # High-contrast (new, former future-work list §11.D.20)
     sx3 = sx0 + 2 * (pw + 12)
     # Draw black-bg sample
     d.rounded_rectangle([sx3, 66, sx3 + pw, 66 + 280], radius=6, fill=(0, 0, 0), outline=(255, 255, 255))
@@ -1276,7 +1276,7 @@ def s_local_time():
 
 
 # ---------------------------------------------------------------------------
-# UI-reference annotated screenshots (FW follow-up).  Each function renders a
+# UI-reference annotated screenshots (former future-work list follow-up).  Each function renders a
 # schematic of one panel with numbered red callouts that the corresponding
 # table in docs/training/10-ui-reference.md cross-references row-for-row.
 # ---------------------------------------------------------------------------
@@ -2055,7 +2055,7 @@ def main():
     s_queue_timeline()
     s_aar_scrubber()
     s_alarms_soh()
-    # FW §11 batch 11 — UX & realism upgrade screenshots.
+    # Former future-work list §11 batch 11 — UX & realism upgrade screenshots.
     s_maneuver_assistant()
     s_isr_beam_modes()
     s_jam_preview()

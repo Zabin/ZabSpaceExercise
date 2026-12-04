@@ -78,7 +78,7 @@ function localTimeStr(micros) {
   } catch { return ""; }
 }
 
-// Legal actions per asset kind (from 05-cell-interfaces.md) + a starting parameter template.
+// Legal actions per asset kind (GDS-08 §4-§7, docs/architecture/08-ui-architecture.md) + a starting parameter template.
 const ACTIONS_BY_KIND = {
   satellite: ["downlink", "maneuver"], jammer: ["jam"], interceptor: ["engage"],
   cyber_unit: ["cyber"], directed_energy: ["jam"],
@@ -192,7 +192,7 @@ async function onOpSeatChange() {
   onActorChange();          // rebuild the Action list for the new seat; re-runs the dry-run preview
 }
 
-// Plain-language tooltips for the engine's own validator reason strings (00-BUILD-SPECIFICATION.md §16.9).
+// Plain-language tooltips for the engine's own validator reason strings (GDS-08 §6, docs/architecture/08-ui-architecture.md).
 // Keys mirror OrderSystem._validate verbatim so UI and engine never drift.
 const REASON_TIPS = {
   no_window: "No access window in the planning horizon — wait for the next pass.",
@@ -455,7 +455,7 @@ async function saveAsScenario() {
   }
 }
 
-// ---- FW §11.D.19 — Inject library + builder (White Cell) -----------------
+// ---- former future-work list §11.D.19 — Inject library + builder (White Cell) -----------------
 let INJECT_LIBRARY = [];
 
 async function loadInjectLibrary() {
@@ -614,7 +614,7 @@ async function drawRibbon(actor) {
   x.fillStyle = "#0a0f15"; x.fillRect(0, 0, c.width, c.height);
   if (!wa || !wa.windows.length) { x.fillStyle = "#7a8aa0"; x.font = "11px monospace"; x.fillText("no passes / not a satellite", 8, 26); return; }
   const span = wa.horizon_s * 1e6, now = wa.now;
-  // FW §11.C.16 — Gantt ribbon: three lanes (command / telemetry / sensor_observation),
+  // Former future-work list §11.C.16 — Gantt ribbon: three lanes (command / telemetry / sensor_observation),
   // shaded blocks per window, vertical "now" line, hourly tick labels.
   const lane = { command_uplink: 6, telemetry_downlink: 18, sensor_observation: 30 };
   const col  = { command_uplink: "#6fcf6f", telemetry_downlink: "#5a96e6", sensor_observation: "#e6c95a" };
@@ -730,7 +730,7 @@ async function previewOrder() {
     out.className = "preview bad";
     out.textContent = `✗ ${tip}`;
   }
-  // FW §11.D.18 — live consequence preview alongside the validity preview.
+  // Former future-work list §11.D.18 — live consequence preview alongside the validity preview.
   renderConsequencePreview(body, mine);
 }
 
@@ -1508,7 +1508,7 @@ async function refresh() {
   // input data, so we just surface the ids the cell can see. Free-text entry still works for
   // White's god-view picks or for typing an id that hasn't been characterised yet.
   populateTargetOptions(assets, tracks);
-  // FUTURE-WORK §4 Δv-economy panel: assets with non-zero Δv reserves shown with years-of-life
+  // Former future-work list §4 Δv-economy panel: assets with non-zero Δv reserves shown with years-of-life
   // estimate at ~15 m/s/yr (typical LEO station-keeping budget). Helps the operator weigh
   // maneuver decisions against lifetime cost.
   const dv = $("deltav"); if (dv) {
@@ -1580,8 +1580,8 @@ async function refresh() {
   refreshComparePanel();    // IP-1067 — only while the Compare panel is open
   renderAlarms();
   refreshAAR();
-  renderConjunctions();   // FW §11.C.14
-  renderCoaching();       // FW §11.D.17
+  renderConjunctions();   // former future-work list §11.C.14
+  renderCoaching();       // former future-work list §11.D.17
   renderActivity();       // per-cell Gantt timeline
   if (TASK_MODE === "ssn") { ssnCoverage(); renderSsnQueue(CELL === "white" ? "blue" : CELL); }
 }
@@ -1726,7 +1726,7 @@ addEventListener("DOMContentLoaded", () => {
   $("activity-future") && $("activity-future").addEventListener("change", renderActivity);
 });
 
-// FW §11.C.14 — conjunction screening panel.  Each entry shows the two objects,
+// Former future-work list §11.C.14 — conjunction screening panel.  Each entry shows the two objects,
 // range/time-to-CA, and an "Evade" button that fires the prop.collision_avoid verb.
 // Pretty-print an objective id: "deliver_isr" → "Deliver ISR", "keep_custody" → "Keep custody".
 // Treats short trailing tokens (≤4 chars) as acronyms (ISR, EW, SDA, GS) and uppercases them.
@@ -1800,7 +1800,7 @@ async function renderConjunctions() {
   });
 }
 
-// FW §11.D.17 — coaching notes panel.
+// Former future-work list §11.D.17 — coaching notes panel.
 async function renderCoaching() {
   const el = $("coaching-list"); if (!el) return;
   const cell = CELL === "white" ? "white" : CELL;
@@ -2054,7 +2054,7 @@ function drawMap() {
   }
   // §10.A.1 — own-asset marker color tracks the active cell's accent.
   // §4 APP-6 symbology — payload-specific shapes via Symbology.draw().
-  // User-added FW #2 — ground tracks: dim polyline of the sub-satellite path for the next orbit.
+  // User-added former future-work list #2 — ground tracks: dim polyline of the sub-satellite path for the next orbit.
   const accent = window.cellAccent ? cellAccent() : "#6fcf6f";
   if (mapCam.tracks !== false) {
     x.strokeStyle = "rgba(210,225,245,0.65)"; x.lineWidth = 1.2;
@@ -2361,7 +2361,7 @@ window.addEventListener("DOMContentLoaded", () => {
   };
   if ($("save-scenario-btn")) $("save-scenario-btn").onclick = saveAsScenario;  // IP-1065
   $("fire-inject").onclick = fireInject; $("issue").onclick = issueOrder;
-  // FW §11.D.19 — inject builder
+  // Former future-work list §11.D.19 — inject builder
   if ($("inject-lib-load")) $("inject-lib-load").onclick = loadInjectTemplate;
   if ($("inject-lib")) $("inject-lib").onchange = loadInjectTemplate;
   if ($("inject-when")) $("inject-when").onchange = onInjectWhenChange;
@@ -2476,7 +2476,7 @@ function onShortcut(e) {
 }
 
 // ===================================================================
-// FUTURE-WORK §10 implementations (frontend)
+// Former future-work list §10 implementations (frontend)
 // ===================================================================
 
 // §10.A.1 — Read the active cell's accent from CSS, exposed to globe.js / map drawing.
@@ -2751,7 +2751,7 @@ const PALETTE = {
     if (isel && CELL === "white") [...isel.options].forEach((o) => {
       if (o.value) items.push({ label: `fire inject ${o.value}`, tag: "inject", run: () => { isel.value = o.value; $("fire-inject").click(); } });
     });
-    // FW §11.D.19 — library entries surface as palette commands too.
+    // Former future-work list §11.D.19 — library entries surface as palette commands too.
     if (CELL === "white") INJECT_LIBRARY.forEach((lib, idx) => {   // IP-1076 (M-4) — White-only, like the time entries
       items.push({
         label: `inject lib: ${lib.label || lib.id}`,
@@ -2856,7 +2856,7 @@ addEventListener("DOMContentLoaded", () => {
   const bc = $("batch-clear");
   if (bc) bc.addEventListener("click", () => { BATCH.clear(); batchRender(); });
 
-  // FW §11.C.13 — fleet-subset batch helpers.  Each populates BATCH with assets
+  // Former future-work list §11.C.13 — fleet-subset batch helpers.  Each populates BATCH with assets
   // matching a predicate, then renders so the user can confirm and Issue-to-all.
   const own = () => Object.entries(ASSETS).filter(([id, a]) =>
     a.owner === (CELL === "white" ? "blue" : CELL));
@@ -2925,7 +2925,7 @@ addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("coachmark-wrap").classList.contains("on")) { e.stopPropagation(); coachClose(); } });
 });
 
-// FUTURE-WORK §9 — Replay branches. Save the current AAR report as a named branch (localStorage,
+// Former future-work list §9 — Replay branches. Save the current AAR report as a named branch (localStorage,
 // scoped by vignette), then compare two branches client-side using the same diff shape that
 // session/aar.py compare_branches() returns (events_a/b + objective flips).
 function brKey() { const v = $("vignette")?.value; return "branches:" + (v || "default"); }
@@ -3133,7 +3133,7 @@ addEventListener("DOMContentLoaded", () => {
 });
 
 // ===================================================================
-// User-added future work (FUTURE-WORK.md §"User added Future work")
+// User-added future work (the former future-work list, section "User added Future work")
 // ===================================================================
 
 // #6 — Hand-off screen blank between operators. Click ⏸ Handover, the screen blurs and a big

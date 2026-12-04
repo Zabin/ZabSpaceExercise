@@ -52,7 +52,7 @@ window.Globe = (function () {
     for (let lon = -180; lon < 180; lon += 30) seg((t) => [t, lon], -90, 90);
     for (let lat = -60; lat <= 60; lat += 30) seg((t) => [lat, t], -180, 180);
     if (!scene) return;
-    // User-added FW #1 — orbital paths: brighter polyline at the asset's altitude.
+    // User-added former future-work list #1 — orbital paths: brighter polyline at the asset's altitude.
     ctx.strokeStyle = "rgba(210,225,245,0.70)"; ctx.lineWidth = 1.2;
     scene.assets.forEach((a) => {
       if (!a.on_orbit || !a.track || a.track.length < 2) return;

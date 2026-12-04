@@ -1,4 +1,4 @@
-"""Render-from-custody belief scene (``10-sda-3d-viewer.md``, ``05-cell-interfaces.md``).
+"""Render-from-custody belief scene (GDS-08 §5 and §4-§7, ``docs/architecture/08-ui-architecture.md``).
 
 Builds the geometry a cell is allowed to draw: its own assets at their true positions, and
 other-side objects ONLY as tracks (the cell's belief) — each propagated from its last measured
@@ -26,7 +26,7 @@ class RenderAsset(BaseModel):
     alt_m: float
     regime: str | None = None
     on_orbit: bool = True
-    # User-added FW #1/#2 — ground track (sub-satellite path) over the next ~one orbit period.
+    # User-added former future-work list #1/#2 — ground track (sub-satellite path) over the next ~one orbit period.
     # Each entry: [lat_deg, lon_deg, alt_m]. Empty for ground assets.
     track: list[list[float]] = Field(default_factory=list)
     # Classical Orbital Elements at the current scene time — surfaced so the UI can show
@@ -82,7 +82,7 @@ def _render_orbit_asset(a, now) -> RenderAsset:
     propagated — ``build_scene`` omits such an asset, IP-1086)."""
     g = _geo(a.orbit, now)
     regime = a.orbit.regime or (classify_regime(a.orbit.a_m, a.orbit.e or 0.0, a.orbit.i_deg or 0.0) if a.orbit.a_m else None)
-    # User-added FW #1/#2 — sample the next-orbit ground track for the 2D map AND the
+    # User-added former future-work list #1/#2 — sample the next-orbit ground track for the 2D map AND the
     # orbital arc (lat/lon/alt) for the 3D globe. ~90 min for LEO, ~24 h for GEO; cap to
     # 60 samples for payload size and pick the step accordingly.
     track_period = 90 * 60 if (regime in ("LEO", "LEO_SSO") or (a.orbit.a_m or 0) < 8e6) else \
