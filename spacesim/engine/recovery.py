@@ -10,8 +10,7 @@ scheduled events at real command-uplink windows, so the whole chain is determini
 
 from __future__ import annotations
 
-
-from spacesim.engine.access import AccessConfig, AccessProvider, COMMAND_UPLINK
+from spacesim.engine.access import COMMAND_UPLINK, AccessConfig, AccessProvider
 from spacesim.engine.bus import exit_safe_mode, refresh_ground_view
 from spacesim.engine.orders import scene_from_world
 from spacesim.engine.propagator import ModeratePropagator

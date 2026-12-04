@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import math
 
-
 # Modulation lookup.
 # -----------------------------------------------------------------------
 #   effectiveness     : success_prob multiplier (1.0 = baseline)

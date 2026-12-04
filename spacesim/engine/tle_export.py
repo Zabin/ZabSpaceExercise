@@ -85,7 +85,7 @@ def _classical_from_equinoctial(q: np.ndarray) -> tuple[float, float, float, flo
 
 def _satrec(elements, epoch_sgp4: float, satnum: int, classification: str, intldesg: str,
             bstar: float):
-    from sgp4.api import Satrec, WGS72  # lazy: optional dependency
+    from sgp4.api import WGS72, Satrec  # lazy: optional dependency
 
     a, e, inc, raan, argp, mean_anom = elements
     if not (0.0 <= e < 1.0) or a <= 0.0:

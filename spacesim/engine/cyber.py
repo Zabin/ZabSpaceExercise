@@ -16,8 +16,6 @@ Payloads (what the access does):
 """
 from __future__ import annotations
 
-
-
 VECTORS: dict[str, dict] = {
     "rf":             {"base_success": 0.30, "attribution_bias": "ambiguous", "patchable": True,
                        "detect_rate": 0.40, "min_persistence_h": 0.5},

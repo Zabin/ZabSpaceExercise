@@ -13,7 +13,12 @@ Verbs (this batch):
 
 from __future__ import annotations
 
-from spacesim.engine.bus import can_collect, payload_available, recompute_status, refresh_ground_view
+from spacesim.engine.bus import (
+    can_collect,
+    payload_available,
+    recompute_status,
+    refresh_ground_view,
+)
 
 BUS_VERBS = {"eps.shed_load", "eps.restore_load", "eps.set_charge_mode", "eps.select_bus",
              "adcs.set_mode", "adcs.desaturate", "adcs.point_payload",

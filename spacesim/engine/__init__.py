@@ -7,17 +7,17 @@ Hard invariants (enforced by ``spacesim/tests/test_import_guard.py``):
 """
 
 from spacesim.engine.access import (
+    COMMAND_UPLINK,
+    ISL_LINK,
+    JAM_FOOTPRINT,
+    RPO_PROXIMITY,
+    SENSOR_OBSERVATION,
+    TELEMETRY_DOWNLINK,
+    WEAPON_ENGAGEMENT,
     AccessConfig,
     AccessProvider,
     AccessWindow,
     Scene,
-    COMMAND_UPLINK,
-    TELEMETRY_DOWNLINK,
-    SENSOR_OBSERVATION,
-    JAM_FOOTPRINT,
-    WEAPON_ENGAGEMENT,
-    RPO_PROXIMITY,
-    ISL_LINK,
 )
 from spacesim.engine.bus import (
     BusState,
@@ -34,7 +34,7 @@ from spacesim.engine.bus import (
 )
 from spacesim.engine.busmodel import BusSystem
 from spacesim.engine.clock import Scheduler, SimClock
-from spacesim.engine.custody import Track, WEAPONS_QUALITY_THRESHOLD, observe
+from spacesim.engine.custody import WEAPONS_QUALITY_THRESHOLD, Track, observe
 from spacesim.engine.effects import (
     ActiveEffect,
     DebrisField,

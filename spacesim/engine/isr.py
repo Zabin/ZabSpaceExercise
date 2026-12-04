@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import math
 
-
 # Beam mode look-up by payload type.
 # -----------------------------------------------------------------------
 #   swath_km     : cross-track swath width at nadir (km)
@@ -188,7 +187,7 @@ def ground_heading_deg(orbit, t_us: int, prop) -> float:
     Propagates 30 seconds forward and computes the azimuth between the two sub-satellite
     points.  Accurate to ±0.5° for LEO; handles the antimeridian crossing gracefully.
     """
-    from spacesim.engine.geometry import eci_to_ecef, ecef_to_geodetic
+    from spacesim.engine.geometry import ecef_to_geodetic, eci_to_ecef
 
     dt = 30_000_000  # 30 s in microseconds
     r1, _ = prop.rv(orbit, t_us)
