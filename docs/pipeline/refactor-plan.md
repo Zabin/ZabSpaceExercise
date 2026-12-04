@@ -55,7 +55,8 @@
 | C3h | Lint fixes, UP045 (`Optional[X]` to `X \| None`) in `spacesim/engine/`: the temporary `"spacesim/engine/**" = ["UP045"]` per-file-ignore (and the then-empty `[tool.ruff.lint.per-file-ignores]` table) removed so the 119 hidden findings reappeared, fixed with `ruff check --select UP045 --fix spacesim/engine` (safe fixes only, ruff 0.17.6), then 15 now-unused `Optional` imports removed with `--select F401 --fix`; one blank line left in `custody.py` tidied (I001 stays 132). 15 engine files, none changed beyond the annotation spelling and imports; largest `orders.py` (20), `entities.py` (16), `bus.py` (13), `ssn.py` (12). Every touched module has `from __future__ import annotations` and no quoted `Optional["X"]` existed, so none was kept and no ignore remains. `ruff check --statistics`: UP045 119 to 0, total 204 (unchanged: the 119 were already counted in 323 once exposed, 204 after). CI now covers the engine for UP045. Collected tests unchanged (2322). Determinism, import guard, baseline (JSON unchanged) and the non-browser suite unchanged and green | Done (PR #123) |
 | C3i | Lint fixes, I001 (unsorted import block) outside `spacesim/engine/`: 111 of 132 fixed with `ruff check --select I001 --fix --exclude spacesim/engine .` (safe fix, ruff 0.17.6), every changed file reviewed by hand: 68 test files (import order only; `tle_helpers`, `baseline_ids` and `test_browser_console_rules` are classed third party by ruff's default, so they sort with the third-party block, and no isort config was added), `session/` (2), `content/` (2), `ui_web/server.py`, `config.py`, `tools/` (2), `.claude/skills/run-spacesim/driver.py`. No file reverted: no import crossed a `sys.path` edit, `importorskip`, `try/except` or `TYPE_CHECKING`; function-local imports stay inside their function. `noqa` blocks kept. The 21 engine findings are left to C3j: `[tool.ruff.lint.per-file-ignores]` `"spacesim/engine/**" = ["I001"]` is TEMPORARY and C3j removes it. `ruff check --statistics`: 204 to 93 (exactly the 111), I001 = 21 (engine only) before the ignore, 72 total with it. CI now also fails on I001. Collected tests unchanged (2322). Determinism, import guard, baseline (JSON unchanged) and the suite unchanged and green | Done (PR #124) |
 | C3j | Lint fixes, I001 (unsorted import block) in `spacesim/engine/`: the temporary `"spacesim/engine/**" = ["I001"]` per-file-ignore (and the then-empty `[tool.ruff.lint.per-file-ignores]` table) removed so the 21 hidden findings reappeared, fixed with `ruff check --select I001 --fix spacesim/engine` (safe fix only, ruff 0.17.6), every changed file reviewed by hand: 15 engine files (`__init__`, `access`, `buscommands`, `cyber`, `isr`, `jam`, `maneuver`, `orbit`, `orders`, `perturbations`, `propagator`, `recovery`, `sigint`, `ssn`, `tle_export`), only import lines and blank lines inside the top import block (or inside one function-local import group) touched: names sorted within `from` lists (constants first, then classes, then functions), `from x import a, b` lines split or re-wrapped, stray blank lines before the first non-import statement removed. No import moved across code, `try/except`, `TYPE_CHECKING` or a conditional; function-local imports stay in their functions (the deliberate lazy import in `maneuver.py` kept inside its function, its `avoids circular` comment kept on the name). No file reverted and no ignore remains. Clean-interpreter import (`python3 -I`) of `spacesim.engine` and all 31 engine modules succeeds. `ruff check --statistics`: 93 to 72 (exactly the 21), I001 = 0. CI now covers the engine for I001. Collected tests unchanged (2322). Determinism, import guard, baseline (JSON unchanged) and the suite unchanged and green | Done (PR #125) |
-| C3k | Lint fixes, eleven low-risk style rules (26 findings), each by hand (ruff 0.17.6, no `--unsafe-fixes`; the only mechanical fix is the RUF022 `__all__` reorder), each change checked for identical behaviour: RUF022 (2, `__all__` in `spacesim/engine/__init__.py` and `spacesim/session/__init__.py` sorted; same 54 and 10 names, no duplicates, checked by script), RUF019 (1, `"region" in params and params["region"]` to `params.get("region")`; `params` is a `dict`), RET501 (1, redundant `return None` after the docstring of the no-op `_handler_error`), PLR1730 (1, `n = max(n, 2)` in `telemetry.series`), UP031 (1, `f"j{len(marker_args)}.xml"`), EXE001 (1, `.claude/skills/run-spacesim/driver.py` made executable in the index and tree: it is a command-line harness with a shebang and usage text, so the bit is what the shebang promises; no content change), FLY002 (6, `"\n".join([...])` of string values to f-strings, output identical), SIM102 (6, nested `if` merged with `and`, same order and short-circuit), SIM114 (2, three identical arms of one `if/elif` chain merged with `or`, same order), SIM103 (2, `return not (...)`; one was a ruff finding, the other appeared when the SIM102 in `access.py` was merged, and was fixed too), SIM401 (4, `CELL_ACCENT[k] if k in CELL_ACCENT else d` to `.get(k, d)` in `tools/render_manual.py`: a plain dict whose values are colour tuples, never `None`, and the default is a module constant). Engine changes (5 files) are itemised in the pull request. `ruff check --statistics`: 72 to 46 (exactly the 26 fixed, no other rule moved). CI now fails on the eleven new codes (all in `extend-select`); report-only step unchanged. Collected tests unchanged (2322). Determinism, import guard, baseline (JSON unchanged) and the suite unchanged and green | Done (this pull request) |
+| C3k | Lint fixes, eleven low-risk style rules (26 findings), each by hand (ruff 0.17.6, no `--unsafe-fixes`; the only mechanical fix is the RUF022 `__all__` reorder), each change checked for identical behaviour: RUF022 (2, `__all__` in `spacesim/engine/__init__.py` and `spacesim/session/__init__.py` sorted; same 54 and 10 names, no duplicates, checked by script), RUF019 (1, `"region" in params and params["region"]` to `params.get("region")`; `params` is a `dict`), RET501 (1, redundant `return None` after the docstring of the no-op `_handler_error`), PLR1730 (1, `n = max(n, 2)` in `telemetry.series`), UP031 (1, `f"j{len(marker_args)}.xml"`), EXE001 (1, `.claude/skills/run-spacesim/driver.py` made executable in the index and tree: it is a command-line harness with a shebang and usage text, so the bit is what the shebang promises; no content change), FLY002 (6, `"\n".join([...])` of string values to f-strings, output identical), SIM102 (6, nested `if` merged with `and`, same order and short-circuit), SIM114 (2, three identical arms of one `if/elif` chain merged with `or`, same order), SIM103 (2, `return not (...)`; one was a ruff finding, the other appeared when the SIM102 in `access.py` was merged, and was fixed too), SIM401 (4, `CELL_ACCENT[k] if k in CELL_ACCENT else d` to `.get(k, d)` in `tools/render_manual.py`: a plain dict whose values are colour tuples, never `None`, and the default is a module constant). Engine changes (5 files) are itemised in the pull request. `ruff check --statistics`: 72 to 46 (exactly the 26 fixed, no other rule moved). CI now fails on the eleven new codes (all in `extend-select`); report-only step unchanged. Collected tests unchanged (2322). Determinism, import guard, baseline (JSON unchanged) and the suite unchanged and green | Done (PR #126) |
+| C3l | Lint audit, read-only (no code changed): each of the last 46 ruff findings (13 rules) read in context and given a verdict in §12. 0 defects, 28 deliberate (BLE001 14, TRY004 7, B023 4, PLR0124, S102, S110), 18 style (RUF007 5, FURB192 4, PLW1510 4, RUF015 2, SIM115, RUF012, B017). No broad `except` in the engine among them. One defect found next to a finding: `_require_finite` raises `OverflowError` on a huge `int`, so White `/advance`, `/rewind` and `/undo` return 500 (`BL-0457`). Style packet C3m filed (`BL-0458`). Recommended end state: `ignore = ["TRY004"]`, 17 inline reasoned `noqa`, then one blocking `ruff check .` in CI (checked in a throwaway worktree: all checks pass, determinism and baseline green) | Done (this pull request) |
 | 4c, 4e, 4f, 5, 6, 7 | See the packets below | Paused |
 
 ## 3. Rules for every session, whatever its tier
@@ -1190,3 +1191,124 @@ migrate-first targets in M4 to M6 are recommendations; the choice of the vignett
 and MSTR-006 is Tier B judgment and may be overruled.
 
 **Not independently verified** (an independent Sonnet agent did the spot check, because Fable was unavailable; it approved with two corrections, now applied): the MSTR-006 §6 "escalate" claim used for `domain 006` §6; each `FR-43xx`/`FR-44xx` leaf's text; and about 110 section citations not read in context.
+
+## 12. Lint audit of the last 46 findings
+
+Packet C3l (2026-12-04), read-only: no production or test code changed. After C3k,
+`python3 -m ruff check --output-format concise .` (ruff 0.17.6) reports 46 findings in 13 rules.
+Each was read in context and given one verdict: **defect** (wrong in some reachable case),
+**deliberate** (correct as written, or a false positive), or **style** (a rewrite that is
+provably equivalent). Line numbers are as of `a9724c9`.
+
+**Result.** 0 defects, 28 deliberate, 18 style. No broad `except` is in `spacesim/engine/`. The
+one broad `except` in the engine is `simulation.py:81` (ADR-0038: a failed handler is recorded as
+an event, not raised); it already carries `# noqa: BLE001`. One defect was found *next to* a
+finding, not in one. See §12.2 (`BL-0457`).
+
+**Disposition key.** *C3m*: fix in the style packet (`BL-0458`). *noqa*: keep the code and add an
+inline `# noqa: <code> — <reason>` in C3m. *ignore*: keep the code and add a global ruff ignore
+(§12.3).
+
+### 12.1 The 46 findings
+
+| # | File:line | Rule | Verdict | Reason | Disposition |
+|---|---|---|---|---|---|
+| 1 | `.claude/skills/run-spacesim/driver.py:56` | BLE001 | deliberate | `wait_for` polls a starting server: `urlopen` raises `URLError`, `ConnectionResetError`, `RemoteDisconnected` or a timeout until it is up. The deadline bounds the loop, which then returns `False`. | noqa |
+| 2 | `spacesim/content/bulk_import.py:126` | B023 | deliberate (false positive) | `_float` reads `block`, but it is called only in the same iteration, by the `objects.append({...})` below it. It is never stored or called after `block` changes. | noqa |
+| 3 | `spacesim/engine/perturbations.py:190` | RUF007 | style | `_interp`: `itertools.pairwise(anchors)` yields the same consecutive pairs in the same order as `zip(anchors, anchors[1:])`, and none for fewer than two items. `anchors` is a module tuple. Both forms are lazy, so the early `return` is unchanged and no float is touched. | C3m (engine: determinism and baseline) |
+| 4 | `spacesim/engine/simulation.py:265` | RUF007 | style | `replay_stepwise`: `pos` is a list; same pairs. `any()` short-circuits the same way, because both forms are lazy. | C3m (engine) |
+| 5 | `spacesim/session/aar.py:86` | RUF007 | style | `worlds_at_times`: `ts` is a list of `int`; same pairs, same short-circuit. | C3m |
+| 6 | `spacesim/session/inprocess.py:372` | BLE001 | deliberate | `inject_library` is a UI read of the shipped `content/inject_library.yaml`. A parse or shape error (`YAMLError`, `AttributeError` on a non-dict entry) gives an empty list instead of a 500. `test_inject_library_loads_nonempty` guards the shipped file. The empty result is cached and not logged; a log line would help, but this is not a defect. | noqa |
+| 7 | `spacesim/session/inprocess.py:607` | BLE001 | deliberate (UI boundary) | `compute_maneuver` is a read-only preview for the planner form; any solver failure goes back as `{"error": ...}`. The tuple `(ValueError, Exception)` is redundant: `ValueError` is a subclass, so `except Exception` catches exactly the same set. | C3m: drop `ValueError`, add noqa |
+| 8 | `spacesim/session/manager.py:473` | PLR0124 | deliberate | In `step`, `dt_sim_s != dt_sim_s` is the NaN test. Unlike `math.isnan`, it does not overflow on a huge `int` (`math.isnan(10**400)` raises `OverflowError`), so the suggested rewrite would change behaviour. | noqa |
+| 9 | `spacesim/session/manager.py:721` | BLE001 | deliberate (validation boundary) | White's add-by-TLE: a malformed TLE or asset (pydantic `ValidationError` and others) becomes `(False, reason)`, not a 500. It runs only before start and writes nothing to the event log, so determinism is not exposed. | noqa |
+| 10 | `spacesim/session/manager.py:763` | BLE001 | deliberate (validation boundary) | OMM add: `float()` of the element values, the Kepler solver (`mean_to_true`), `OrbitState`, `Asset`. Any failure is a refusal, as in #9. | noqa |
+| 11 | `spacesim/session/manager.py:841` | BLE001 | deliberate (validation boundary) | `add_ground_asset`, the `BL-0124` remediation: a bad `owner`, `kind` or lat/long gives `Ack(ok=False)` instead of a 500. | noqa |
+| 12 | `spacesim/session/manager.py:882` | BLE001 | deliberate (validation boundary) | `creator_set_state`: a missing `id` (`KeyError`), a non-dict entry (`TypeError`) or a `ValidationError` refuses the whole list atomically (FR-5120). | noqa |
+| 13 | `spacesim/session/manager.py:903` | BLE001 | deliberate (validation boundary) | `creator_edit_asset`: the merged patch failing validation is a refusal (FR-5150). | noqa |
+| 14 | `spacesim/session/manager.py:1027` | RUF012 | style | `_RECOVERY_STEPS` is only read (`list(self._RECOVERY_STEPS)` at line 1046; no other use in the repo). A tuple gives the same `list(...)` and cannot be mutated through the class. | C3m |
+| 15 | `spacesim/session/manager.py:1169` | TRY004 | deliberate | `edit_inject` refuses a boolean `at_sim_t`. `InProcessSession.edit_inject` catches only `ValueError` and turns it into `Ack(ok=False)` and a 400, so a `TypeError` would escape as a 500. | ignore |
+| 16 | `spacesim/session/manager.py:1303` | TRY004 | deliberate | `validate_save`: "save is not a JSON object". The `load_save` route catches `(ValueError, FileNotFoundError)` (`server.py:1265`, "never a 500 for an unusable save"). | ignore |
+| 17 | `spacesim/session/manager.py:1319` | TRY004 | deliberate | `validate_save`: `seed`/`final_time` must be integers; same catcher as #16. | ignore |
+| 18 | `spacesim/session/manager.py:1469` | TRY004 | deliberate | `fire_inject` refuses a boolean `at_sim_t`. `InProcessSession.fire_inject` catches `ValueError`, and `test_inject_at_sim_t_boolean_is_a_400_and_changes_nothing` pins the 400. | ignore |
+| 19 | `spacesim/session/span_bounds.py:37` | TRY004 | deliberate | The module contract is "everything else raises `ValueError` (mapped to a 400)". `test_non_integer_guards` asserts `ValueError` for `True`, `False`, NaN, inf, `1.5` and `None`. | ignore |
+| 20 | `spacesim/session/span_bounds.py:42` | TRY004 | deliberate | Same; the float branch. | ignore |
+| 21 | `spacesim/session/span_bounds.py:44` | TRY004 | deliberate | Same; the non-string branch (`None`). | ignore |
+| 22 | `spacesim/tests/test_activity_fog_matrix.py:271` | RUF015 | style | `next(r for r in ... if r["kind"] == "effect")` returns the same first match; the predicate is a pure dict read. With no match it raises `StopIteration` instead of `IndexError`, and the test fails either way. | C3m |
+| 23 | `spacesim/tests/test_browser_console_rules.py:152` | BLE001 | deliberate | A test-server readiness poll: 200 tries, then `RuntimeError`. | noqa |
+| 24 | `spacesim/tests/test_inject_rewind_rearm.py:270` | BLE001 | deliberate, too broad | Any exception from `from_state`, a regression included, becomes a skip. The realistic refusal is `ValueError`, and pydantic's `ValidationError` is one. The test passes today and is not skipped (checked). | C3m: narrow to `except ValueError` (test tightening; still passes, checked) |
+| 25 | `spacesim/tests/test_origin_retag.py:366` | PLW1510 | style | The return code is returned and asserted to be `0` by the caller. `check=False` is the default, made explicit. | C3m |
+| 26 | `spacesim/tests/test_phase_angle_gain.py:59` | RUF007 | style | `pairwise(vals)` on a list; same pairs inside `all()`. | C3m |
+| 27 | `spacesim/tests/test_phase_angle_gain.py:70` | RUF007 | style | Same. | C3m |
+| 28 | `spacesim/tests/test_reference_skyfield.py:35` | BLE001 | deliberate | This optional cross-check skips when skyfield's `load.timescale()` cannot get its data (offline). | noqa |
+| 29 | `spacesim/tests/test_role_scope_enforcement.py:453` | B023 (`cell`) | deliberate (false positive) | `o()` is called only in the same inner iteration (`validate_order`/`issue_order`) and never stored. | noqa (one comment covers #29 to #31) |
+| 30 | same line | B023 (`actor`) | deliberate (false positive) | Same. | noqa |
+| 31 | same line | B023 (`verb`) | deliberate (false positive) | Same. | noqa |
+| 32 | `spacesim/tests/test_run_tool_browser_lookup.py:23` | S102 | deliberate | `exec` runs only `find_chromium`, compiled from the AST of two checked-in scripts (`tools/record_walkthrough.py`, the skill driver), so the test can call it without importing Playwright or PIL. The input is repository source, not data. The server never loads test code, so no user or network input can reach it; the trust model is unaffected. | noqa |
+| 33 | `spacesim/tests/test_self_contained_save.py:98` | B017 | style (test tightening) | After the file is deleted or renamed, `load_vignette` raises `FileNotFoundError` (`vignette.py:311`). `pytest.raises(FileNotFoundError)` keeps the test green (checked) and stops it passing on an unrelated error. | C3m |
+| 34 | `spacesim/tests/test_test_origins.py:94` | FURB192 | style | `min()` of a set of ID strings equals `sorted(...)[0]`; tied items are equal strings. The line before asserts the set is not empty. | C3m |
+| 35 | `spacesim/tests/test_test_origins.py:123` | PLW1510 | style | The return code is asserted (`in (0, 5)`); `check=False` made explicit. | C3m |
+| 36 | `spacesim/tests/test_test_origins.py:133` | PLW1510 | style | The return code is asserted (`!= 0`); `check=False` made explicit. | C3m |
+| 37 | `spacesim/tests/test_vignette_tutorials.py:990` | SIM115 | style | `Path(...).read_text(encoding="utf-8")` reads the same text and closes the file at once, not when garbage is collected. | C3m |
+| 38 | `spacesim/tests/test_white_control_nonfinite.py:216` | FURB192 | style | `r.methods` is a non-empty set of method strings, so `min()` is the first item of `sorted()`. | C3m |
+| 39 | `spacesim/tests/test_white_control_nonfinite.py:229` | FURB192 | style | Same. | C3m |
+| 40 | `spacesim/tests/test_white_control_nonfinite.py:231` | FURB192 | style | Same. | C3m |
+| 41 | `spacesim/version.py:18` | PLW1510 | style | The return code is checked (`if result.returncode == 0`), so `check=False` is exactly the current behaviour. | C3m |
+| 42 | `spacesim/version.py:26` | S110 | deliberate | FR-5510's "never raises" contract: git missing (`FileNotFoundError`), not a repository (non-zero exit) and a timeout (`TimeoutExpired`) all fall back to `__version__`. The comment already names these cases. | noqa |
+| 43 | `spacesim/version.py:26` | BLE001 | deliberate | Same line and reason as #42. | noqa (with #42) |
+| 44 | `tools/build_coastlines.py:51` | BLE001 | deliberate | An offline generator. `_readboundarydata` is private Basemap API, and the country borders are optional. | noqa |
+| 45 | `tools/record_walkthrough.py:67` | BLE001 | deliberate | `click_if` in the walkthrough recorder is best effort and returns `False`. | noqa |
+| 46 | `tools/render_manual.py:501` | RUF015 | style | Same as #22. If ISS is missing, both forms fail the render. | C3m |
+
+**Counts by verdict.** Defect 0. Deliberate 28: BLE001 14, TRY004 7, B023 4, PLR0124, S102,
+S110. Style 18: RUF007 5, FURB192 4, PLW1510 4, RUF015 2, SIM115, RUF012, B017.
+
+**Checked, not committed.** The 18 style rewrites, the narrowing in #24 and the noqa lines were
+applied in a throwaway worktree. That run passed `test_determinism.py`,
+`test_behaviour_baseline.py` (baseline JSON unchanged), every test file touched, and the AAR,
+replay, ephemeris, telemetry, recovery and version tests. C3m must still run the whole suite.
+
+### 12.2 Defect found next to a finding (`BL-0457`)
+
+While checking #8, `step`'s `x != x` turned out to be overflow-safe, but its sibling is not.
+`SessionManager._require_finite` (`manager.py:462`) calls `math.isfinite(value)` on an `int`,
+which raises `OverflowError` for an integer above about 1.8e308. `advance_to`, `rewind_to` and
+`undo_last` use it, and their `InProcessSession` wrappers catch only `ValueError`. So a White
+request with a 309-digit integer returns 500 instead of 400. Nothing changes, and the session
+stays usable afterwards. The route models type those fields `int` (`TimeRequest.t`,
+`UndoRequest.n`), so JSON carries the integer through unchanged. `step` (a `float` field) and the
+clock rate are not affected. Reproduction (read-only, at `a9724c9`):
+
+```
+$ python3 -c 'from spacesim.content.vignette import load_vignette; from spacesim.session.manager import SessionManager
+m = SessionManager(load_vignette("leo-isr-denial"), seed=1); m.advance_to(10**400)'
+OverflowError: int too large to convert to float        (rewind_to(10**400), undo_last(10**400): the same)
+TestClient, White seat, started session: POST /advance {"t": 1 followed by 400 zeros} -> 500;
+/rewind -> 500; /undo {"n": ...} -> 500; POST /advance {"t": 1} -> 400 (normal refusal)
+```
+
+The fix belongs in its own test-first package. Accept an `int` as finite before calling
+`math.isfinite`; the span or count check then refuses it with a 400.
+
+### 12.3 Recommended final configuration
+
+After C3m merges, a plain `ruff check .` exits 0 with this change. Verified in the same worktree:
+"All checks passed!".
+
+```toml
+[tool.ruff.lint]
+extend-select = [ ...unchanged... ]   # still needed for the codes outside ruff's default set
+# TRY004: ValueError is this project's refusal contract. Callers map it to HTTP 400 and tests
+# assert it (span_bounds, validate_save, inject at_sim_t); a TypeError would become a 500.
+ignore = ["TRY004"]
+```
+
+- **No per-file ignores.** Keep BLE001, B023, S102, S110 and PLR0124 live everywhere, so new code
+  (the engine above all) is still checked. The 17 kept lines get an inline
+  `# noqa: <code> — <reason>`, as the 9 existing `# noqa: BLE001` lines already do (one each in
+  `engine/simulation.py`, `session/manager.py` and `tools/build_coastlines.py`; six in
+  `content/vignette.py`). A `tools/**` per-file ignore was tried, and it made the existing
+  noqa in `tools/build_coastlines.py:68` unused (RUF100, which is enforced). Inline comments
+  avoid that.
+- **CI.** Replace the report-only step and the grep-based enforced step with one blocking
+  `ruff check .`, and update the `[tool.ruff.lint]` comment to match.
