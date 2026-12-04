@@ -498,7 +498,7 @@ def s_tle():
     l1 = "1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  2927"
     l2 = "2 25544  51.6416 247.4627 0006703 130.5360 325.0288 15.72125391563537"
     ack = api.add_tle(sid, "ISS", l1, l2, owner="blue"); api.start(sid)
-    scene = api.get_scene(sid, "blue"); iss = [a for a in scene.assets if a.id == "ISS"][0]
+    scene = api.get_scene(sid, "blue"); iss = next(a for a in scene.assets if a.id == "ISS")
     img, d = canvas("white", "Force editor — add a real named satellite by TLE (propagates alongside fictional assets)")
     ix, iy = panel(d, 12, 66, W - 24, 230, "Add-by-TLE")
     kv(d, ix, iy, [("Name", "ISS (25544)", TEXT), ("Line 1", l1, MUTED), ("Line 2", l2, MUTED),

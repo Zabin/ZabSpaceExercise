@@ -268,7 +268,7 @@ def test_white_feed_golden_unchanged_shape():
     assert inj == [{"kind": "inject", "cell": "white", "actor": "white-cell", "action": "inject",
                     "target": None, "start": t, "end": t + MIN, "status": "scheduled",
                     "label": "inject (1 effects)", "delivery_path": None}]
-    eff = [r for r in w["activities"] if r["kind"] == "effect"][0]
+    eff = next(r for r in w["activities"] if r["kind"] == "effect")
     assert eff["label"] == f"tpl → {tgt} (degrade)" and eff["action"] == "cyber"
     assert set(eff) == {"kind", "cell", "actor", "action", "target", "start", "end", "status",
                         "label", "delivery_path"}

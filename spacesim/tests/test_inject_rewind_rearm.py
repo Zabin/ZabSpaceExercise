@@ -267,7 +267,7 @@ def test_pre_ip1083_save_without_schedule_entry_loads_fires_once_but_rewind_lose
             pl.pop("rev", None)
     try:
         r = SessionManager.from_state(st)
-    except Exception as exc:           # a hand-edited log may fail the save's own integrity check
+    except ValueError as exc:          # a hand-edited log may fail the save's own integrity check
         pytest.skip(f"hand-built legacy save refused by validation: {exc}")
     r.set_clock(False)
     r.advance_to(_at(r, 180))

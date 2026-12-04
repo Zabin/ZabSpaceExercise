@@ -363,7 +363,8 @@ def _run_guard(tmp_path, *marker_args):
     xml = tmp_path / (f"j{len(marker_args)}.xml")
     cmd = [sys.executable, "-m", "pytest", str(_THIS), "-q", "-p", "no:cacheprovider", "--junitxml", str(xml),
            "-k", "not test_no_double_skip_across_the_three_ways", *marker_args]
-    proc = subprocess.run(cmd, cwd=bi.TESTS_DIR.parent.parent, capture_output=True, text=True, timeout=300)
+    proc = subprocess.run(cmd, cwd=bi.TESTS_DIR.parent.parent, capture_output=True, text=True, timeout=300,
+                          check=False)
     import xml.etree.ElementTree as ET
     suite = ET.parse(xml).getroot().iter("testcase")
     cases = list(suite)

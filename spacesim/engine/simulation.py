@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 from collections.abc import Iterable, Iterator
+from itertools import pairwise
 
 from pydantic import BaseModel, Field
 
@@ -262,7 +263,7 @@ def replay_stepwise(
     A decreasing position raises ``ValueError``.
     """
     pos = list(positions)
-    if any(b < a for a, b in zip(pos, pos[1:])):
+    if any(b < a for a, b in pairwise(pos)):
         raise ValueError("replay_stepwise positions must be non-decreasing")
     if not pos:
         return

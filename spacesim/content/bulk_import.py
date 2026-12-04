@@ -123,7 +123,7 @@ def parse_ccsds_omm(text: str) -> list[dict]:
         raw_id = block.get("OBJECT_NAME") or block.get("OBJECT_ID") or f"OBJECT-{seq}"
 
         def _float(key: str) -> float | None:
-            value = block.get(key)
+            value = block.get(key)  # noqa: B023 — _float is called only in this iteration, never stored; `block` cannot change under it
             if value is None:
                 return None
             try:

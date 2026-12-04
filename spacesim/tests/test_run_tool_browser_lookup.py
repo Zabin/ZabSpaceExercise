@@ -20,7 +20,7 @@ def _finder(path: pathlib.Path):
     fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "find_chromium"), None)
     assert fn is not None, f"{path.name} has no find_chromium()"
     ns: dict = {}
-    exec(compile(ast.Module([fn], []), str(path), "exec"), ns)
+    exec(compile(ast.Module([fn], []), str(path), "exec"), ns)  # noqa: S102 — runs only find_chromium, compiled from checked-in repository scripts; no user input reaches it
     return ns["find_chromium"]
 
 

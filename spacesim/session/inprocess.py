@@ -369,7 +369,7 @@ class InProcessSession:
                          "effects": i.get("effects") or []}
                         for i in (doc.get("injects") or [])
                     ]
-                except Exception:
+                except Exception:  # noqa: BLE001 — UI read of the shipped inject library: a parse or shape error gives an empty list, not a 500
                     self._inject_library_cache = []
         return list(self._inject_library_cache)
 
@@ -604,7 +604,7 @@ class InProcessSession:
         from spacesim.engine.maneuver import compute_maneuver as _cm
         try:
             return _cm(asset.orbit, mode, params, mgr.world.now, mgr.osys.prop)
-        except (ValueError, Exception) as exc:
+        except Exception as exc:  # noqa: BLE001 — read-only maneuver preview: any solver failure goes back as {"error": ...}
             return {"error": str(exc)}
 
     def cell_activity(self, session: str, cell: str,

@@ -91,7 +91,7 @@ def test_the_live_baseline_resolves_one_of_each_kind():
     base = bi.load_baseline()
     for kind in ("FR", "NFR", "FS", "IP"):
         assert base[kind], kind
-        assert bi.resolve_problem(sorted(base[kind])[0], base) is None
+        assert bi.resolve_problem(min(base[kind]), base) is None
 
 
 @pytest.mark.verifies("NFR-3840")
@@ -121,7 +121,7 @@ def test_report_lists_tests_for_an_id_and_requirements_no_test_names_and_writes_
 def test_the_report_command_names_the_determinism_gate_under_nfr_1500():
     root = Path(bi.REPO)
     done = subprocess.run([sys.executable, "-m", "pytest", "--origin-report", "--origin-ids=NFR-1500",
-                           "-p", "no:cacheprovider"], cwd=root, capture_output=True, text=True)
+                           "-p", "no:cacheprovider"], cwd=root, capture_output=True, text=True, check=False)
     assert done.returncode in (0, 5), done.stdout + done.stderr
     assert "NFR-1500:" in done.stdout and "test_determinism.py" in done.stdout
 
@@ -132,7 +132,7 @@ def test_a_misspelt_marker_fails_collection_under_strict_markers(tmp_path):
     t.write_text("import pytest\n\n@pytest.mark.verfies('FR-1110')\ndef test_x():\n    pass\n", encoding="utf-8")
     done = subprocess.run([sys.executable, "-m", "pytest", "-c", str(bi.REPO / "pyproject.toml"),
                            f"--rootdir={tmp_path}", "-p", "no:cacheprovider", str(t)],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, check=False)
     assert done.returncode != 0
     assert "verfies" in done.stdout + done.stderr
 

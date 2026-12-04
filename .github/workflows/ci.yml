@@ -31,25 +31,15 @@ jobs:
         run: |
           python -m pip install -r requirements.lock
           python -m pip install --no-deps -e .
-      # Report-only lint (refactor packet C2): prints the violation count per rule and never fails
-      # the job. ruff is not in requirements.lock, so it is pinned here; keep the pin in step with
+      # Blocking lint (refactor packet C3m): a plain `ruff check .` with the whole configured rule set
+      # (ruff's defaults plus `extend-select` in pyproject.toml). Any finding fails the job. A
+      # deliberate exception carries an inline `# noqa: <code> — <reason>`; there are no per-file
+      # ignores. ruff is not in requirements.lock, so it is pinned here; keep the pin in step with
       # the `dev` extra in pyproject.toml.
-      - name: Lint report (ruff, report-only)
-        continue-on-error: true
+      - name: Lint (ruff)
         run: |
           python -m pip install ruff==0.17.6
-          ruff check --exit-zero --statistics .
-      # Blocking lint (refactor packet C3): the rule families already cleaned fail the job. The whole
-      # configured rule set is evaluated (not `--select`, which narrows the enabled rules and makes
-      # RUF100 misjudge every `# noqa` for a rule outside the list as unused); the job fails only if
-      # an enforced code appears in the output, so the other report-only findings do not fail it. A
-      # ruff crash or config error still fails the job (exit code 2 is not masked by --exit-zero).
-      # Keep the code list in step with `extend-select` under [tool.ruff.lint] in pyproject.toml.
-      - name: Lint (ruff, enforced rules)
-        run: |
-          python -m pip install ruff==0.17.6
-          ruff check --exit-zero --output-format concise . | tee ruff.out
-          ! grep -E '^[^ ]+:[0-9]+:[0-9]+: (F401|F841|F811|F541|UP037|RUF100|RUF059|FURB167|UP007|C408|UP017|UP035|PIE808|UP033|PIE807|PLR0402|UP045|I001|RUF022|RUF019|RET501|PLR1730|UP031|EXE001|FLY002|SIM102|SIM114|SIM103|SIM401) ' ruff.out
+          ruff check .
       - name: Install Chromium for the browser tests
         run: python -m playwright install --with-deps chromium
       - name: Run the suite

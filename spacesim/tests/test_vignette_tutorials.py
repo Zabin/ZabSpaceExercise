@@ -987,7 +987,7 @@ def test_coa_md_kill_is_chance_based_and_the_documented_order_hits_on_seed_1(vid
     assert mgr.objectives()["red"]["safe_satcom"] is True and mgr.objectives()["red"][obj] is True
     assert run(1, True)[1] is False                     # the review's finding: cyber first, same Seed, misses
     assert any(run(s, False)[1] is False for s in range(8))      # genuinely chance-based
-    text = open(__import__("pathlib").Path(__file__).resolve().parents[2] / "docs/training/11-vignette-playbooks.md",
-                encoding="utf-8").read()
+    text = (__import__("pathlib").Path(__file__).resolve().parents[2]
+            / "docs/training/11-vignette-playbooks.md").read_text(encoding="utf-8")
     for w in ("chance-based", "Seed 1", "Rewind"):
         assert w in text.split(f"`{vid}`")[1].split("###")[0], (vid, w)

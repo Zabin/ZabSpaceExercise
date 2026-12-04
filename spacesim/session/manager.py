@@ -470,7 +470,7 @@ class SessionManager:
         # IP-1076 (FR-4330, NFR-1600) — refuse a non-finite / negative / out-of-span step before
         # the integer conversion (a huge float must not reach ``int()`` as an OverflowError).
         if isinstance(dt_sim_s, bool) or not isinstance(dt_sim_s, (int, float)) \
-                or dt_sim_s != dt_sim_s or dt_sim_s in (float("inf"), float("-inf")):
+                or dt_sim_s != dt_sim_s or dt_sim_s in (float("inf"), float("-inf")):  # noqa: PLR0124 — NaN test; math.isnan would raise OverflowError on a huge int
             raise ValueError(f"step must be a finite number of sim seconds (got {dt_sim_s!r})")
         if dt_sim_s < 0:
             raise ValueError(f"step cannot move time backwards (dt_sim_s={dt_sim_s}); use rewind")
@@ -718,7 +718,7 @@ class SessionManager:
         orbit = OrbitState(source="tle", tle_line1=line1, tle_line2=line2, epoch=self.ctx.start_epoch)
         try:
             asset = Asset(id=asset_id, owner=owner, kind=kind, orbit=orbit)
-        except Exception as exc:  # malformed TLE/asset is a normal rejection, not a crash
+        except Exception as exc:  # noqa: BLE001 — malformed TLE/asset is a normal rejection, not a crash
             return False, f"invalid TLE: {exc}"
         # IP-1086 — the shared validator: the TLE must propagate at the exercise start epoch.
         problems = self._authoring_problems(asset)
@@ -760,7 +760,7 @@ class SessionManager:
                 epoch=self.ctx.start_epoch,
             )
             asset = Asset(id=asset_id, owner=owner, kind=kind, orbit=orbit)
-        except Exception as exc:  # malformed OMM elements are a normal rejection, not a crash
+        except Exception as exc:  # noqa: BLE001 — malformed OMM elements are a normal rejection, not a crash
             return False, f"invalid OMM element set: {exc}"
         problems = self._authoring_problems(asset)   # IP-1086 — physical bounds, shared validator
         if problems:
@@ -838,7 +838,7 @@ class SessionManager:
         try:
             asset = Asset(id=asset_id, owner=owner, kind=kind,
                           location=GeoPoint(lat_deg=lat_deg, lon_deg=lon_deg))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 — bad owner, kind or lat/long is a refusal (BL-0124), not a 500
             return False, f"invalid ground asset: {exc}"
         problems = self._authoring_problems(asset)   # IP-1086 — same id-charset rule as every path
         if problems:
@@ -879,7 +879,7 @@ class SessionManager:
             return False, "cannot edit force after start"
         try:
             validated = {a["id"]: Asset.model_validate(a) for a in assets}
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 — any entry failure refuses the whole list atomically (FR-5120)
             return False, f"invalid asset list: {exc}"
         # IP-1086 — never-valid values are refused at edit time; incompleteness (FR-5312) is not.
         for aid, asset in validated.items():
@@ -900,7 +900,7 @@ class SessionManager:
         merged = {**asset.model_dump(), **patch, "id": asset_id}
         try:
             edited = Asset.model_validate(merged)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 — a patch that fails validation is a refusal (FR-5150)
             return False, f"invalid edit: {exc}"
         problems = self._authoring_problems(edited)   # IP-1086
         if problems:
@@ -1024,8 +1024,8 @@ class SessionManager:
         return {"now": self.sim.clock.now, "next": nxt}
 
     # -- safe-mode recovery (12-safe-mode-loop.md / §5.5 recovery strip) ------
-    _RECOVERY_STEPS = ["establish_contact", "dump_telemetry", "clear_fault", "restore_loads",
-                       "set_attitude", "enable_payload", "verify_nominal"]
+    _RECOVERY_STEPS = ("establish_contact", "dump_telemetry", "clear_fault", "restore_loads",
+                       "set_attitude", "enable_payload", "verify_nominal")
 
     def recovery_status(self, cell: str, asset_id: str) -> dict | None:
         """Safe-mode + recovery state for the UI recovery strip (fog: own assets only)."""

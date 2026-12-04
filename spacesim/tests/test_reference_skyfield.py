@@ -32,7 +32,7 @@ def _skyfield():
         pytest.skip("skyfield not installed")
     try:
         ts = load.timescale()
-    except Exception as exc:  # offline / missing bundled data
+    except Exception as exc:  # noqa: BLE001 — offline / missing bundled data
         pytest.skip(f"skyfield timescale unavailable: {exc}")
     return EarthSatellite, ts, wgs84
 
