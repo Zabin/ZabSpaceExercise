@@ -365,7 +365,9 @@
 - `spacesim/tests/` support files (not tests themselves): `conftest.py` (IP-1330 — records each collected
   test's `verifies` origin once at collection; registers `--origin-report[=list|rtm]`/`--origin-ids`),
   `baseline_ids.py` (IP-1330/IP-1335 — the baseline-ledger reader, origin checks and RTM Test-column
-  generator, plain functions reusable by `test_doc_integrity.py`), `test_browser_console_rules.py`
+  generator, plain functions reusable by `test_doc_integrity.py`), `browser_support.py` (IP-1098 — the Chromium
+  lookup, page init script and `Console` driver; the browser fixtures built on them live in `conftest.py`),
+  `test_browser_console_rules.py`
   (IP-1340 — `@pytest.mark.browser`, starts the real server on loopback and drives Chromium via
   Playwright; fog of war, plan-first disabled Issue, irreversible-effect confirm; skips with a named
   reason where Playwright/Chromium is absent), `test_doc_integrity.py` (IP-1350 — broken links,

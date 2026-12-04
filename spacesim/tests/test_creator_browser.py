@@ -1,6 +1,6 @@
 """IP-1086 (VR-1086 F2/O2) — the Vignette Creator console shows a server refusal to the author.
 
-Real Chromium against the real server (same fixtures as ``test_browser_console_rules.py``): White
+Real Chromium against the real server (the browser fixtures live in ``conftest.py``): White
 opens the Creator, and (a) a save of a draft the load gate would refuse shows the 400 reason in the
 result line; (b) a stale-epoch TLE pasted into the TLE form shows the refusal reason; (c) a ground
 asset with an unusable id shows the refusal reason. Skips with a named reason where Playwright or
@@ -11,7 +11,6 @@ from __future__ import annotations
 import json
 
 import pytest
-from test_browser_console_rules import browser_path, content, pw_browser, server  # noqa: F401 — fixtures
 from tle_helpers import in_epoch_tle
 
 pytestmark = [pytest.mark.browser, pytest.mark.verifies("FR-5110")]
@@ -21,7 +20,7 @@ STALE2 = "2 25544  51.6416 247.4627 0006703 130.5360 325.0288 16.20000000999993"
 
 
 @pytest.fixture()
-def creator(server, pw_browser):                                   # noqa: F811
+def creator(server, pw_browser):
     import httpx
     http = httpx.Client(base_url=server, timeout=30)
     sid = http.post("/api/sessions", json={"vignette_id": "leo-isr-denial", "seed": 1}).json()["session"]

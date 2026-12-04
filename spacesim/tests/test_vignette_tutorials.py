@@ -795,13 +795,6 @@ def test_script_recovery_failed_exploit_is_retried(seed):
 
 
 # -- the console really offers what the steps say (headless Chromium; skipped where absent) ----------------
-from spacesim.tests.test_browser_console_rules import (  # noqa: F401
-    browser_path,
-    console,
-    content,
-    pw_browser,
-    server,
-)
 
 
 def _menu(c, actor):
@@ -812,7 +805,7 @@ def _menu(c, actor):
 
 @pytest.mark.browser
 @pytest.mark.verifies("FR-11420")
-def test_console_offers_the_verbs_and_menus_the_tutorial_steps_name(console):  # noqa: F811
+def test_console_offers_the_verbs_and_menus_the_tutorial_steps_name(console):
     c = console("mt-isr-sar")
     c.seat("blue")
     assert "isr.collect_now" in _menu(c, "SAR-1")
@@ -917,7 +910,7 @@ def test_blue_availability_objectives_measure_the_satellite_not_the_link(vid, ob
 
 @pytest.mark.browser
 @pytest.mark.verifies("FR-11420")
-def test_console_shows_the_blocked_previews_the_steps_describe(console):  # noqa: F811
+def test_console_shows_the_blocked_previews_the_steps_describe(console):
     """N3: Issue order is disabled with a red reason - not a 'REFUSED' result - and SIGINT-1 has no observe."""
     def preview(c, cell, actor, action, params=None, target=None):
         c.seat(cell)
