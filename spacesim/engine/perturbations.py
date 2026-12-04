@@ -10,6 +10,7 @@ Reference: Vallado §8 (perturbations), Curtis §10 (drag and third-body).
 from __future__ import annotations
 
 import math
+from itertools import pairwise
 
 import numpy as np
 
@@ -187,7 +188,7 @@ _F_GEO_ANCHORS: tuple[tuple[float, float], ...] = ((0.0, 1.0), (4.0, 1.0), (5.0,
 
 def _interp(anchors: tuple[tuple[float, float], ...], x: float) -> float:
     x = min(max(float(x), anchors[0][0]), anchors[-1][0])
-    for (x0, y0), (x1, y1) in zip(anchors, anchors[1:]):
+    for (x0, y0), (x1, y1) in pairwise(anchors):
         if x0 <= x <= x1:
             return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
     return anchors[-1][1]

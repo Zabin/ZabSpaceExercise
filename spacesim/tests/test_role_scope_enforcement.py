@@ -450,7 +450,7 @@ def test_m4_a_request_for_another_cells_asset_gets_the_no_seat_ack_whatever_seat
         mgr = _fog_mgr()
         for verb in ("eps.shed_load", "isr.collect_now", "def.harden"):
             def o():
-                return Order(cell=cell, actor=actor, action="command", params={"verb": verb, "via": "GS-NORTH"})
+                return Order(cell=cell, actor=actor, action="command", params={"verb": verb, "via": "GS-NORTH"})  # noqa: B023 — o() is called only in the same inner iteration, never stored
             base = _ack_key(mgr.validate_order(cell, o()))
             for seat in SEATS_FOR_FOG:
                 if cell == "blue" and actor == SAT and seat in ("bus-op",):

@@ -17,13 +17,13 @@ def simulator_version() -> str:
     try:
         result = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"],
-            cwd=REPO_ROOT, capture_output=True, timeout=2, text=True,
+            cwd=REPO_ROOT, capture_output=True, timeout=2, text=True, check=False,
         )
         if result.returncode == 0:
             commit = result.stdout.strip()
             if commit:
                 return commit
-    except Exception:
+    except Exception:  # noqa: S110, BLE001 — FR-5510 never-raises contract: git missing, not a repository or a timeout falls back
         pass  # git unavailable, not a repository, or the call failed/timed out
     from spacesim import __version__
     return __version__

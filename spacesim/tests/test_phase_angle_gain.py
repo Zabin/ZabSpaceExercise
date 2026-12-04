@@ -8,6 +8,8 @@ unaffected. The phase angle is computed only by ``engine/sun.py::cats_phase_angl
 """
 from __future__ import annotations
 
+from itertools import pairwise
+
 import pytest
 from pydantic import ValidationError
 
@@ -56,7 +58,7 @@ def test_factor_falls_linearly_to_zero_at_180_above_the_range():
     assert phase_angle_factor(90.001, rng) == pytest.approx(1.0, abs=1e-4)
     # non-increasing moving away from the range
     vals = [phase_angle_factor(t, rng) for t in (91.0, 100.0, 120.0, 150.0, 179.0, 180.0)]
-    assert all(a >= b for a, b in zip(vals, vals[1:]))
+    assert all(a >= b for a, b in pairwise(vals))
     assert all(v < 1.0 for v in vals)
 
 
@@ -67,7 +69,7 @@ def test_factor_falls_linearly_to_zero_at_0_below_the_range():
     assert phase_angle_factor(20.0, rng) == pytest.approx(0.5)
     assert phase_angle_factor(39.999, rng) < 1.0
     vals = [phase_angle_factor(t, rng) for t in (39.0, 30.0, 10.0, 0.0)]
-    assert all(a >= b for a, b in zip(vals, vals[1:]))
+    assert all(a >= b for a, b in pairwise(vals))
 
 
 @pytest.mark.verifies("FR-1670")

@@ -149,7 +149,7 @@ def server(content):
         try:
             httpx.get(base + "/api/sessions", timeout=1)
             break
-        except Exception:
+        except Exception:  # noqa: BLE001 — readiness poll of the test server: 200 tries, then RuntimeError
             time.sleep(0.05)
     else:
         raise RuntimeError("test server did not start")

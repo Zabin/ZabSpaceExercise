@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 from bisect import bisect_right
 from collections.abc import Iterable, Iterator
+from itertools import pairwise
 
 from pydantic import BaseModel, Field
 
@@ -83,7 +84,7 @@ def worlds_at_times(mgr, times: Iterable[int]) -> Iterator[tuple[int, WorldState
     Shared by `SessionManager.get_series`/`telemetry_export` and both ephemeris exports.
     """
     ts = [int(t) for t in times]
-    if any(b < a for a, b in zip(ts, ts[1:])):
+    if any(b < a for a, b in pairwise(ts)):
         raise ValueError("worlds_at_times requires non-decreasing times")
     entries = mgr.sim.eventlog.entries
     sim_times = [e.sim_time for e in entries]

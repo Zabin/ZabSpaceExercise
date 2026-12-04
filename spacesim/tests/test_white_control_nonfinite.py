@@ -213,7 +213,7 @@ def test_every_mutating_route_in_the_live_route_table_has_a_shared_non_finite_gu
     names = {r.path.rsplit("/", 1)[-1] for r in routes}
     assert {"clock", "param", "step", "advance", "rewind", "undo", "start", "inject", "edit", "cancel",
             "speed", "order", "load_save"} <= names, names          # the discovery is not vacuous
-    missing = sorted(f"{sorted(r.methods)[0]} {r.path}" for r in routes if not (_guards(r) & GUARDS))
+    missing = sorted(f"{min(r.methods)} {r.path}" for r in routes if not (_guards(r) & GUARDS))
     assert not missing, f"mutating routes without a shared non-finite guard: {missing}"
 
 
@@ -226,9 +226,9 @@ def test_a_nan_in_the_body_of_any_mutating_route_is_a_400_never_a_500():
     bad = []
     for r in _routes(app):
         for body in ('{"x": NaN}', '{"a": [1, {"b": -Infinity}]}'):
-            resp = c.request(sorted(r.methods)[0], _url(r, sid), content=body, headers=JSON, params=W)
+            resp = c.request(min(r.methods), _url(r, sid), content=body, headers=JSON, params=W)
             if resp.status_code != 400:
-                bad.append((sorted(r.methods)[0], r.path, body, resp.status_code))
+                bad.append((min(r.methods), r.path, body, resp.status_code))
     assert not bad, bad
 
 

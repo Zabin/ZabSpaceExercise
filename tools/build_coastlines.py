@@ -48,7 +48,7 @@ def _from_basemap():
     coast = list(m.coastsegs)  # already (lon, lat) in cylindrical
     try:
         borders, _ = m._readboundarydata("countries")  # list of (lon,lat) polylines
-    except Exception:
+    except Exception:  # noqa: BLE001 — offline generator: private Basemap API, country borders are optional
         borders = []
     return _simplify(coast), _simplify(borders)
 

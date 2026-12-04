@@ -95,7 +95,7 @@ def test_resume_after_vignette_file_deleted_or_renamed(tmp_path, monkeypatch, ho
         path.unlink()
     else:
         path.rename(path.with_name("renamed.yaml.bak"))
-    with pytest.raises(Exception):
+    with pytest.raises(FileNotFoundError):
         load_vignette("copy-of-base")   # the file really is gone
     resumed = SessionManager.from_state(state)
     assert _world(resumed) == _world(mgr)

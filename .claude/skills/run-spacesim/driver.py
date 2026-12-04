@@ -53,7 +53,7 @@ def wait_for(url: str, timeout: float = 30.0) -> bool:
             with urllib.request.urlopen(url, timeout=2) as r:
                 if r.status == 200:
                     return True
-        except Exception:
+        except Exception:  # noqa: BLE001 — polling a starting server: URLError, resets and timeouts until it is up; the deadline bounds the loop
             time.sleep(0.4)
     return False
 

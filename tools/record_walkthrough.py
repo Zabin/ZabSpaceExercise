@@ -64,7 +64,7 @@ def click_if(page, selector: str, timeout: int = 2000) -> bool:
     try:
         page.locator(selector).first.click(timeout=timeout)
         return True
-    except Exception:
+    except Exception:  # noqa: BLE001 — best-effort click in the recorder: returns False
         return False
 
 
