@@ -1,4 +1,4 @@
-"""SDA custody / tracks with confidence decay and the weapons-quality gate (``04-data-model.md`` §5).
+"""SDA custody / tracks with confidence decay and the weapons-quality gate (GDS-04 §1.9).
 
 A cell's knowledge of an object is a ``Track`` whose confidence **decays with time since the last
 observation** and is **reset by an observation window**; uncertainty volumes grow between

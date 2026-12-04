@@ -1,5 +1,5 @@
 "use strict";
-// FUTURE-WORK §4 — APP-6-adapted space symbology pack.
+// Former future-work list §4 — APP-6-adapted space symbology pack.
 // Mission-type-specific marker shapes shared by the 2D map (app.js) and the 3D globe (globe.js).
 // Not formally APP-6 compliant — this is a v1 visual convention that joint trainees recognise.
 //

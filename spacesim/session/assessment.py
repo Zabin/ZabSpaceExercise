@@ -1,5 +1,5 @@
 """Competency assessment: rubric-tier measurement of *how* a cell demonstrated tradecraft
-(IP-2010, FS-201 / DOM-002).
+(IP-2010, FS-201; ``FR-10110``, ADR-0032).
 
 Read-only analytics layer over existing engine/session state — no new gameplay mechanic, no
 ``WorldState`` mutation, no composite single score (ADR-0032 narrows ADR-0017's "no automated
@@ -10,7 +10,7 @@ the three dimensions FS-201 §3 derives from data the engine already unambiguous
 dimensions (resource economy, escalation discipline, time-to-decision) are intentionally absent,
 not substituted with a default (FS-201 Acceptance Criteria).
 
-Per DOM-005 §7's validation-disclosure discipline, none of these three dimensions has undergone a
+Per FS-201's validation discipline (System Behaviour) and IP-2010's Definition of Done, none of these three dimensions has undergone a
 validity check beyond face validity — ``DISCLOSURE`` states that once, and every report carries it.
 """
 
@@ -30,7 +30,7 @@ DivergenceTier = Literal["high-divergence-unaware", "high-divergence-aware", "lo
 
 _PROP = ModeratePropagator()
 
-# DOM-005 §7 face-validity disclosure — every reported dimension carries this verbatim (Definition
+# FS-201 "Validation discipline" face-validity disclosure — every reported dimension carries this verbatim (Definition
 # of Done). None of the three dimensions below has been validated beyond face validity: the tier
 # boundaries are first-cut, documented judgment calls (see each function's own docstring for the
 # specific numbers), not empirically calibrated thresholds.

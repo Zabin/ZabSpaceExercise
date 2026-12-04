@@ -1,6 +1,6 @@
 """Orbit representation and Keplerian element <-> state-vector conversion.
 
-``OrbitState`` is the serializable contract from ``04-data-model.md`` §2. Fictional assets use
+``OrbitState`` is the serializable contract of GDS-07 §2 and GDS-04 §1.3. Fictional assets use
 Keplerian elements (propagated two-body + J2 secular precession); real named satellites use a
 TLE (propagated via sgp4 in ``propagator.py``). All angles are stored in degrees at this boundary
 and converted to radians for the math.

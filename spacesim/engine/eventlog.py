@@ -4,7 +4,7 @@ The event log is the authoritative ordered history of everything that happened: 
 event in strict ``seq`` order with its sim timestamp. Together with the initial state and the
 seed it is sufficient to reproduce any later state exactly (replay), and truncating it is how
 undo/branch work. Snapshots are periodic full-state captures that let replay start from a recent
-point instead of the beginning. See ``03-simulation-engine.md`` §7 and ``04-data-model.md`` §7.
+point instead of the beginning. See GDS-07 §3 and §6 (``docs/architecture/07-data-model.md``).
 """
 
 from __future__ import annotations

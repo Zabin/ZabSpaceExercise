@@ -1,4 +1,4 @@
-# Inject library (FW §11.D.19)
+# Inject library (former future-work list §11.D.19)
 # ----------------------------------------------------------------------------
 # Reference catalog of reusable inject templates surfaced through the
 # White-Cell inject builder (UI: Inject library → pick → edit → fire).
@@ -12,7 +12,7 @@
 #                   spacesim/session/manager.py:_h_inject.  Supported types:
 #                     message, reveal_asset, political_consequence,
 #                     patch_cyber_vuln, gs_outage, space_weather,
-#                     conjunction_warning, spawn_debris (added in FW §11.D.19).
+#                     conjunction_warning, spawn_debris (added in former future-work list §11.D.19).
 #
 # Operators load the library via GET /api/sessions/{sid}/inject_library,
 # pick an entry, edit any field, and fire with POST /api/sessions/{sid}/inject

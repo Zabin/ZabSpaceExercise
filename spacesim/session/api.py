@@ -1,4 +1,4 @@
-"""SessionAPI contract and the messages that cross the UI<->engine boundary (``07-api-and-networking.md``).
+"""SessionAPI contract and the messages that cross the UI<->engine boundary (GDS-09, ``docs/architecture/09-api-specification.md``).
 
 In v1 the API is called in-process; the same message shapes become the network protocol later.
 All messages are pydantic models so they serialize cleanly when a transport is added.

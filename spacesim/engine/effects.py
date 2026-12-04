@@ -1,4 +1,4 @@
-"""Effects model and the five-D resolver (``03-counterspace-taxonomy.md``, ``04-data-model.md`` §4).
+"""Effects model and the five-D resolver (``03-counterspace-taxonomy.md``; GDS-04 §1.8).
 
 Every offensive action resolves to one of the five D's — deceive / disrupt / deny / degrade /
 destroy — via a probabilistic, seeded-RNG resolver (so outcomes are reproducible under replay).
@@ -7,7 +7,7 @@ probability modulated by target posture/defenses, then applies the world changes
 destroy/degrade, an active reversible denial for deny/disrupt/deceive) and emits side effects
 (debris + political consequence for kinetic strikes, attribution signals, resource consumption).
 
-Design decisions (see memory.md): effect success is **probabilistic**; "kinetic" is an explicit
+Design decisions (recorded in the retired root decision log, which has no successor): effect success is **probabilistic**; "kinetic" is an explicit
 flag on the instance; reversible link effects carry a window/persistence span.
 """
 
@@ -53,7 +53,7 @@ class EffectInstance(BaseModel):
     persistence_s: float = 0.0            # reversible duration when no window span is given
     window_start: int | None = None    # filled by the order layer from the access window
     window_end: int | None = None
-    # Safe-mode inducement (12-safe-mode-loop.md §6.1); only read when intended_outcome=safe_mode:
+    # Safe-mode inducement (formulas defined only in this module and recovery.py; GDS-05 FR-B5); only read when intended_outcome=safe_mode:
     sm_susceptibility: float = 1.0        # White-Cell master dial multiplier
     persistence_bonus: float = 1.0        # sustained vs. one-shot attempt
     # IP-1290 (FR-1450) — the issuing order's action type (jam/engage/cyber/...), additive; used
@@ -203,7 +203,7 @@ class ModerateEffectResolver:
                     link_target=effect.link_target,
                 )
             )
-            # FUTURE-WORK §10.D.16 — denying a CIVILIAN link raises a political consequence.
+            # Former future-work list §10.D.16 — denying a CIVILIAN link raises a political consequence.
             if target is not None and getattr(target, "civilian", False) and achieved in {"deny", "disrupt", "spoof"}:
                 side.append({"type": "political_consequence", "severity": "medium",
                              "cause": f"civilian_collateral_{effect.template}", "target": effect.target})
@@ -265,7 +265,7 @@ def is_link_denied(world: WorldState, target_id: str, t: int, link: str | None =
 
 
 def is_link_spoofed(world: WorldState, target_id: str, t: int) -> bool:
-    """FUTURE-WORK §10.C.14 — distinct from is_link_denied: the link stays up but the
+    """Former future-work list §10.C.14 — distinct from is_link_denied: the link stays up but the
     content (GPS fix, SATCOM uplink) is corrupt. Telemetry shows nominal RX power but
     an integrity flag goes red. The operator must detect spoofing through the integrity
     signal, not through link-loss symptoms.

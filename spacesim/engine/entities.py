@@ -1,4 +1,4 @@
-"""Lightweight entities the AccessProvider geometry needs (subset of ``04-data-model.md`` §3).
+"""Lightweight entities the AccessProvider geometry needs (subset of GDS-04 §1.2, §1.4, §1.5).
 
 Kept minimal and standalone for Phase 2 (orbits & windows). The full ``Asset`` model — resources,
 posture, bus/payload state — is layered on in later phases; these are the spatial primitives.
@@ -22,7 +22,7 @@ class AssetResources(BaseModel):
 
 
 class Asset(BaseModel):
-    """A commandable entity (subset of ``04-data-model.md`` §3 used through Phase 3)."""
+    """A commandable entity (subset of GDS-04 §1.2, §1.4, §1.5 used through Phase 3)."""
 
     id: str
     owner: Literal["blue", "red", "neutral"] = "neutral"
@@ -38,7 +38,7 @@ class Asset(BaseModel):
     bus_state: BusState | None = None
     payload_state: PayloadState | None = None
     group: str | None = None         # constellation / formation identifier (≤3 sats per group)
-    civilian: bool = False              # FUTURE-WORK §10.D.16 — denying a civilian link raises political cost
+    civilian: bool = False              # former future-work list §10.D.16 — denying a civilian link raises political cost
     isl_capable: bool = False          # can relay commands to peers via crosslink
     isl_peers: list[str] = Field(default_factory=list)
     stored_program: bool = True        # accepts time/condition-triggered onboard commands
@@ -47,7 +47,7 @@ class Asset(BaseModel):
     # no default, so no shipped asset's trajectory changes; absent means no drag coupling.
     ballistic_coeff_m2_kg: float | None = None
 
-    # FUTURE-WORK §10.C.12 — terrain-aware horizon: optional per-azimuth mask table.
+    # Former future-work list §10.C.12 — terrain-aware horizon: optional per-azimuth mask table.
     # Each entry: {az_min, az_max, mask_deg}. Azimuths in [0, 360); mask wins by first match.
     mask_table: list[dict] = Field(default_factory=list)
 

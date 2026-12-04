@@ -1,6 +1,6 @@
 """Defensive regression tests locked in by the Jun 2026 full-codebase audit.
 
-Every test here pins one finding from ``docs/AUDIT-2026-06.md`` so a future
+Every test here pins one finding from ``docs/reviews/AUDIT-2026-06.md`` so a future
 AI-introduced change (or a careless human one) can't silently undo it. New
 defensive tests for future audits **belong in their own dated file**, not by
 extending this one — that keeps each audit's invariants traceable.

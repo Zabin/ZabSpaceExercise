@@ -92,7 +92,7 @@ def kill_probability(base_pk: float, miss_km: float, interceptor_dv_ms: float,
 # Each class encodes (a) what altitude regime it can physically reach, (b) a base Pk
 # against a cooperative tracked non-maneuvering target, and (c) a salvo_correlation
 # floor that captures the dominant failure mode (a bad track defeats every round
-# identically; rounds are not fully independent). See docs/AUDIT-2026-06-COMMANDS.md.
+# identically; rounds are not fully independent). See docs/reviews/AUDIT-2026-06-COMMANDS.md.
 INTERCEPTORS: dict[str, dict] = {
     # BMD adaptation (Aegis SM-3-class): very low LEO only; mature IR HTK seeker.
     "bmd_adapted": {

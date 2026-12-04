@@ -1,4 +1,4 @@
-"""Orders — issue -> validate -> queue to the next window -> execute (``03-simulation-engine.md`` §4).
+"""Orders — issue -> validate -> queue to the next window -> execute (GDS-03 §2.1).
 
 Players never act instantly: an order is validated (ownership, ROE/authorities, resources, and the
 weapons-quality track gate for engagements), then queued for execution at the next valid access
@@ -229,7 +229,7 @@ class OrderSystem:
         self.access_config = access_config
         self.horizon = int(horizon_s * 1_000_000)
         self.wq_threshold = wq_threshold
-        # FUTURE-WORK §7: SSN auto-cue. When set (by SessionManager), an organic observe that
+        # Former future-work list §7: SSN auto-cue. When set (by SessionManager), an organic observe that
         # yields a track below the characterization threshold automatically files an SSN
         # characterize request via the per-cell network. None disables auto-cueing.
         self.auto_cue_ssn = None       # set externally to an SSNSystem instance
@@ -273,7 +273,7 @@ class OrderSystem:
         """Validate + compute window/delivery path **without** scheduling, registering, or booking.
 
         Read-only mirror of ``issue`` for the UI's "why can't I?" pre-disabled buttons and window
-        preview (`docs/build-spec/07-operator-console.md` §16.9). Touches no engine state — no RNG, no event log, no
+        preview (button-state contract, GDS-08 §6). Touches no engine state — no RNG, no event log, no
         order registry, no sensor bookings — so it is replay-safe like ``scene``/``telemetry``.
         """
         order.issued_at = self.sim.clock.now
@@ -1044,7 +1044,7 @@ class OrderSystem:
             }
 
         if order.action == "downlink":
-            # FW §11.A.4 — extended params: station (via), bitrate_cap_kbps, priority lane,
+            # Former future-work list §11.A.4 — extended params: station (via), bitrate_cap_kbps, priority lane,
             # partial_dump (last_n_minutes / product_ids).  All optional; defaults preserve
             # legacy single-token "delivers" behaviour.
             return "execute_downlink", {
@@ -1214,7 +1214,7 @@ class OrderSystem:
             return
         world.mission[flag] = True
         world.mission[f"{flag}_at"] = world.now
-        # FW §11.A.4 — partial_dump drains storage proportional to the requested fraction
+        # Former future-work list §11.A.4 — partial_dump drains storage proportional to the requested fraction
         # of buffered product (defaults to a full dump).
         partial = payload.get("partial_dump") or {}
         frac = 1.0
@@ -1288,7 +1288,7 @@ class OrderSystem:
                 )
                 from spacesim.engine.bus import recompute_status
                 recompute_status(actor.bus_state)
-        # FUTURE-WORK §7: organic detection auto-cues an SSN characterize request when the track
+        # Former future-work list §7: organic detection auto-cues an SSN characterize request when the track
         # has some confidence but hasn't been characterized yet. Deterministic: submit_request
         # schedules ssn_collect/ssn_deliver events that replay exactly.
         if (self.auto_cue_ssn is not None and obj is not None and obj.orbit is not None

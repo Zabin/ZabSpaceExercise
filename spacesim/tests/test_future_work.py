@@ -1,4 +1,4 @@
-"""Tests for FUTURE-WORK items implemented in this batch.
+"""Tests for items of the former future-work list implemented in this batch.
 
 Covers: AAR CSV/JSON export (§10.E.20), ground-station outage inject (§10.D.15),
 atmospheric refraction option (§10.C.13).
@@ -545,7 +545,7 @@ def test_commercial_costs_double_against_budget():
 
 
 # ---------------------------------------------------------------------------
-# User-added FW #1/#2 — orbital paths in scene
+# User-added former future-work list #1/#2 — orbital paths in scene
 # ---------------------------------------------------------------------------
 
 @pytest.mark.verifies("FR-8110")

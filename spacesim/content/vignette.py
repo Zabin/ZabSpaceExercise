@@ -1,4 +1,4 @@
-"""Vignette schema + loader (``00-vignette-framework.md``, ``04-data-model.md`` §6).
+"""Vignette schema + loader (``00-vignette-framework.md``; GDS-04 §1.1, GDS-07 §5).
 
 Vignettes are **data files** (YAML), not code. This module defines the loadable schema, builds a
 ready-to-run ``WorldState`` from a vignette (instantiating assets/sensors and resolving the White
@@ -132,7 +132,7 @@ class Vignette(BaseModel):
     # Optional guided-walkthrough script: {"blue": [step,...], "red": [step,...]} where each step is
     # {n, title, when, action, actor, target, params, expect}. Drives the manual + its screenshots.
     tutorial: dict = Field(default_factory=dict)
-    # FW §11.D.17 — White-Cell coaching notes: facilitator pop-ups keyed to time/event seq.
+    # Former future-work list §11.D.17 — White-Cell coaching notes: facilitator pop-ups keyed to time/event seq.
     # Each note: {at_sim_t: int microseconds | null, cell: "blue"|"red"|"white",
     #             title: str, body: str}.  Surfaced in the Coaching panel; ignored by the engine.
     coaching: list[dict] = Field(default_factory=list)
@@ -579,7 +579,7 @@ def build_world(vignette: Vignette, overrides: dict | None = None):
     # (BL-0065) removed the hard ValueError this used to raise. The clock-lag watchdog
     # (`SessionManager._record_catch_up_lag`) is the intended backstop for oversized vignettes.
 
-    # SSN per-cell networks (opt-in via vignette params; off by default) — `docs/SSN-DESIGN.md`.
+    # SSN per-cell networks (opt-in via vignette params; off by default) — GDS-03 §2.3.
     ssn_networks: dict = {}
     from spacesim.engine.ssn import instantiate_network as _ssn_instantiate
     for cell, key in (("blue", "ssn_blue_dispersion"), ("red", "ssn_red_dispersion")):

@@ -1,7 +1,7 @@
 """Bus & payload command verbs: real deterministic effects, validation, telemetry, replay-safety.
 
 Exercises the first batch wired through the order system as the ``command`` action
-(``13-operator-command-catalog.md``): eps.shed_load / eps.restore_load (power), adcs.set_mode
+(the as-built command catalog is ``engine/buscommands.py``): eps.shed_load / eps.restore_load (power), adcs.set_mode
 (attitude), satcom.mitigate_interference (anti-jam). Each must produce an observable WorldState
 change, re-validate at execution, and leave ``Simulation.replay()`` byte-identical.
 """
@@ -674,7 +674,7 @@ def test_satcom_null_steer_replay_safe():
 
 # -- Research-corpus gap fill: prop.station_keep + isr.shutter_sensor ---------
 #
-# Both verbs are named in docs/AUDIT-2026-06-COMMANDS.md §N8 as realistic verbs
+# Both verbs are named in docs/reviews/AUDIT-2026-06-COMMANDS.md §N8 as realistic verbs
 # identified by the realism research (§15) but never wired into the catalog:
 #  * prop.station_keep — routine GEO/drift-correction burn (ITU-R S.484-3
 #    station-keeping geometry, docs/research/04-orbital-mechanics-primer.md

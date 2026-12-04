@@ -1,8 +1,8 @@
-"""Safe-mode recovery procedure chain (``12-safe-mode-loop.md`` §5, §6.3).
+"""Safe-mode recovery procedure chain (GDS-05 ``FR-B5``; GDS-01 §7).
 
 Recovery is a multi-pass procedure, not a button: detect/confirm at the first contact, then a
 sequence of command-uplink passes to clear faults, re-point, re-enable the payload, and verify.
-The number of passes is the §6.3 model — ``base × recovery_difficulty`` — and **if the inducing
+The number of passes is the model in this module (the retired v1 safe-mode design's §6.3) — ``base × recovery_difficulty`` — and **if the inducing
 cause persists** (e.g. the cyber vulnerability is unpatched), the satellite is **re-safed**: the
 defender must remove the root cause (patch the vuln) before recovery sticks. Steps run as
 scheduled events at real command-uplink windows, so the whole chain is deterministic and replays.
@@ -66,7 +66,7 @@ class RecoverySystem:
         sm.defender_confirmed = True
         sm.defender_diagnosis = "suspected_attack" if sm.cause in ("cyber", "ew") else (sm.cause or "fault")
         refresh_ground_view(sat.bus_state, world.now)  # stored telemetry dump confirms it
-        # FUTURE-WORK §5: step deep-links — first contact completes establish_contact + dump_telemetry.
+        # Former future-work list §5: step deep-links — first contact completes establish_contact + dump_telemetry.
         if "establish_contact" not in sm.steps_done:
             sm.steps_done.append("establish_contact")
         if "dump_telemetry" not in sm.steps_done:

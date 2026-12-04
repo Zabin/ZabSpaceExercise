@@ -250,7 +250,7 @@ class SessionManager:
             access_config=self.osys.access_config,
         )
         # Mock SSN — per-cell networks, request-tasked. Constructed always (empty dict if vignette opted out).
-        # FUTURE-WORK §7 — optional per-cell collection budget. Vignette params:
+        # Former future-work list §7 — optional per-cell collection budget. Vignette params:
         #   ssn_blue_budget / ssn_red_budget (int); None = unlimited (legacy default).
         ssn_budgets = None
         bbudget = self.ctx.param_values.get("ssn_blue_budget")
@@ -262,7 +262,7 @@ class SessionManager:
             ssn_budgets = {}
             if bbudget is not None: ssn_budgets["blue"] = int(bbudget)
             if rbudget is not None: ssn_budgets["red"] = int(rbudget)
-        # FUTURE-WORK §7 — third-party / commercial SSN feed. Vignette param
+        # Former future-work list §7 — third-party / commercial SSN feed. Vignette param
         # ssn_commercial_dispersion (off|sparse|regional|global|proliferated) opts in.
         ssn_nets = dict(self.ctx.ssn_networks)
         ccdisp = self.ctx.param_values.get("ssn_commercial_dispersion", "off")
@@ -278,7 +278,7 @@ class SessionManager:
                 ssn_nets["commercial"] = cnet
         self.ssn = SSNSystem(self.sim, ssn_nets,
                               access_config=self.osys.access_config, budgets=ssn_budgets)
-        # FUTURE-WORK §7: organic→SSN auto-cueing. Opt-in via parameter ssn_auto_cue (vignette
+        # Former future-work list §7: organic→SSN auto-cueing. Opt-in via parameter ssn_auto_cue (vignette
         # default OR session override accepted, since not every vignette declares the dial).
         ssn_auto = bool(self.ctx.param_values.get("ssn_auto_cue", False))
         if not ssn_auto and overrides is not None:
@@ -676,7 +676,7 @@ class SessionManager:
         """Dry-run an order for the UI: would it be accepted, with which window/path, or why not?
 
         Read-only (no scheduling, no registry, no bookings) so the console can pre-disable buttons
-        and preview the scheduled window without mutating the session (`docs/build-spec/07-operator-console.md` §16.9).
+        and preview the scheduled window without mutating the session (button-state contract, GDS-08 §6).
         """
         order.cell = cell
         refused = self.role_scope_check(seat, order)       # IP-1160 (FR-3520): mirrors issue_order
@@ -1023,7 +1023,7 @@ class SessionManager:
             nxt[aid] = wa["windows"][0]["start"] if wa and wa["windows"] else None
         return {"now": self.sim.clock.now, "next": nxt}
 
-    # -- safe-mode recovery (12-safe-mode-loop.md / §5.5 recovery strip) ------
+    # -- safe-mode recovery (GDS-05 FR-B5; GDS-08 §7.4 recovery strip) ------
     _RECOVERY_STEPS = ("establish_contact", "dump_telemetry", "clear_fault", "restore_loads",
                        "set_attitude", "enable_payload", "verify_nominal")
 
@@ -1068,7 +1068,7 @@ class SessionManager:
                 return {**res, "via": station}
         return {"ok": False, "reason": "no_pass"}
 
-    # -- SSN (mock Space Surveillance Network — docs/SSN-DESIGN.md) -----------
+    # -- SSN (mock Space Surveillance Network — GDS-03 §2.3) -----------
     def submit_ssn_request(self, cell: str, intent: str, target: str, regime: str,
                            priority: str = "priority"):
         """Submit a per-cell SSN request — returns the SSNAck (assigned sensor + collect/product times)."""
@@ -1476,7 +1476,7 @@ class SessionManager:
         requested = int(at_sim_t) if at_sim_t is not None else now
         when = max(now, requested)   # past timestamps clamp to "now" (no backwards time travel)
         if when > now:
-            # FW §11.D.19 — future-dated inject: schedule deterministically (replay-safe).
+            # Former future-work list §11.D.19 — future-dated inject: schedule deterministically (replay-safe).
             # IP-1066 (FR-4450, Design Decision 1) — a stable handle so White can edit/cancel it.
             self._white_inject_seq += 1
             handle = f"white-{self._white_inject_seq}"
@@ -1678,7 +1678,7 @@ class SessionManager:
                         if v.get("vector") == eff.get("vector"):
                             v["patched"] = True
             elif kind == "gs_outage":
-                # FUTURE-WORK §10.D.15: ground-station outage (cable cut, power loss, antenna damage).
+                # Former future-work list §10.D.15: ground-station outage (cable cut, power loss, antenna damage).
                 # The site is marked `health=degraded` so AccessProvider skips it for the inject window.
                 # `restore` clears the outage; downstream effect: order validation rejects "no_window".
                 asset = world.assets.get(eff["target"])
@@ -1688,7 +1688,7 @@ class SessionManager:
                                            "text": f"{eff['target']}: outage {'cleared' if asset.health == 'nominal' else 'declared (' + eff.get('cause', 'unspecified') + ')'}",
                                            "t": world.now})
             elif kind == "space_weather":
-                # FUTURE-WORK §10.C.11: storm severity scales eclipse drain in advance_bus and is
+                # Former future-work list §10.C.11: storm severity scales eclipse drain in advance_bus and is
                 # surfaced to telemetry signatures (FSW errors climb in 'severe').
                 # severity ∈ {none, minor, severe}; "clear" is an alias for none; any other value
                 # is coerced to "minor" rather than rejected, so a malformed inject cannot abort a
@@ -1723,7 +1723,7 @@ class SessionManager:
                                                        + ")", "t": world.now})
                 world.space_weather = sw
             elif kind == "conjunction_warning":
-                # FUTURE-WORK §2: pre-load a conjunction advisory so prop.collision_avoid
+                # Former future-work list §2: pre-load a conjunction advisory so prop.collision_avoid
                 # has something to react to. Effect carries {a, b, range_km, t_close}.
                 world.conjunctions.append({"a": eff.get("a"), "b": eff.get("b"),
                                             "range_km": float(eff.get("range_km", 1.0)),
@@ -1732,7 +1732,7 @@ class SessionManager:
                                        "text": f"Conjunction warning: {eff.get('a')}↔{eff.get('b')} @ {eff.get('range_km', '?')} km",
                                        "t": world.now})
             elif kind == "spawn_debris":
-                # FW §11.D.19 — inject-library debris event.  Records a new DebrisField
+                # Former future-work list §11.D.19 — inject-library debris event.  Records a new DebrisField
                 # so downstream conjunction screening surfaces the elevated risk.  Region
                 # is opaque to the engine; the UI / next conjunction tick consumes it.
                 from spacesim.engine.effects import DebrisField, _persistence_estimate

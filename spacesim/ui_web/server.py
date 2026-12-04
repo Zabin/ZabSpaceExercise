@@ -163,7 +163,7 @@ class UndoRequest(BaseModel):
 
 class InjectRequest(BaseModel):
     inject: Any  # inject id (str) or {effects:[...]}
-    at_sim_t: int | None = None   # FW §11.D.19: optional future-dated scheduling (µs UTC)
+    at_sim_t: int | None = None   # former future-work list §11.D.19: optional future-dated scheduling (µs UTC)
 
 
 class InjectEditRequest(BaseModel):
@@ -558,7 +558,7 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
 
     @app.get("/api/vignettes/{vid}/source", response_class=PlainTextResponse)
     def vignette_source(vid: str) -> str:
-        """Return the raw YAML of a vignette (FUTURE-WORK §10.D.17 vignette inspector)."""
+        """Return the raw YAML of a vignette (former future-work list §10.D.17 vignette inspector)."""
         for v in api.list_vignettes():
             if v["id"] == vid:
                 return Path(v["path"]).read_text(encoding="utf-8")
@@ -688,7 +688,7 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
 
     @app.get("/api/sessions/{sid}/inject_library")
     def inject_library_list(sid: str) -> list:
-        """FW §11.D.19 — return the reusable inject templates with their effects payload."""
+        """Former future-work list §11.D.19 — return the reusable inject templates with their effects payload."""
         _require(sid)
         return api.inject_library()
 
@@ -827,7 +827,7 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
 
     @app.post("/api/sessions/{sid}/preview/consequence", dependencies=[Depends(_finite_json_guard_open)])
     def preview_consequence(sid: str, req: OrderRequest) -> dict:
-        """FW §11.D.18 — political-cost / escalation preview before order commit."""
+        """Former future-work list §11.D.18 — political-cost / escalation preview before order commit."""
         _require(sid); _reject_observer(req.cell)
         return api.preview_consequence(sid, req.cell, req.action, req.target or "", req.params or {})
 
@@ -850,13 +850,13 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
 
     @app.get("/api/sessions/{sid}/coaching/{cell}")
     def coaching(sid: str, cell: str) -> list[dict]:
-        """FW §11.D.17 — White-Cell coaching notes visible to this cell at world.now."""
+        """Former future-work list §11.D.17 — White-Cell coaching notes visible to this cell at world.now."""
         _require(sid)
         return api.coaching_notes(sid, cell)
 
     @app.get("/api/sessions/{sid}/conjunctions/{cell}")
     def conjunctions(sid: str, cell: str) -> list[dict]:
-        """FW §11.C.14 — upcoming close-approach warnings.  Filtered to assets the cell owns."""
+        """Former future-work list §11.C.14 — upcoming close-approach warnings.  Filtered to assets the cell owns."""
         _require(sid)
         # Audit Jun 2026 §D10 — hold the session lock through the iteration so a
         # concurrent mutation can't raise ``dict changed size during iteration``.
@@ -1131,14 +1131,14 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
 
     @app.get("/api/sessions/{sid}/aar/export.csv", response_class=PlainTextResponse)
     def aar_export_csv(sid: str) -> str:
-        """Download the AAR as CSV for downstream PME analysis (FUTURE-WORK §10.E.20)."""
+        """Download the AAR as CSV for downstream PME analysis (former future-work list §10.E.20)."""
         from spacesim.session.aar import export_csv
         _require(sid)
         return export_csv(api.aar_report(sid))
 
     @app.get("/api/sessions/{sid}/aar/export.json")
     def aar_export_json(sid: str) -> dict:
-        """Download the AAR as JSON (FUTURE-WORK §10.E.20). Mirrors /aar but pinned filename."""
+        """Download the AAR as JSON (former future-work list §10.E.20). Mirrors /aar but pinned filename."""
         _require(sid)
         return api.aar_report(sid).model_dump()
 

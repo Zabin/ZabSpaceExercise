@@ -1,4 +1,4 @@
-"""Lean coverage for FUTURE-WORK §11 batch 11 features.
+"""Lean coverage for former future-work list §11 batch 11 features.
 
 One test file covers items 2-11 + 17-18 since each item ships a small pure module + a
 session API surface; broader UI behaviour is exercised by the existing web smoke tests.

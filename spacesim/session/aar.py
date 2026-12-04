@@ -264,7 +264,7 @@ class PlaybackSession:
 
 
 def export_csv(rep: AARReport) -> str:
-    """Render an AARReport as a CSV string for downstream analysis (FUTURE-WORK §10.E.20).
+    """Render an AARReport as a CSV string for downstream analysis (former future-work list §10.E.20).
 
     Three sections, separated by blank lines:
       META         vignette, final_time, n_events
