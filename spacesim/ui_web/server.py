@@ -13,7 +13,7 @@ import json
 import math
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Literal, Optional
+from typing import Any, Literal
 
 import re
 
@@ -46,14 +46,14 @@ def _validate_id(value: str, *, field: str) -> str:
 _SEAT_RE = re.compile(r"^[A-Za-z0-9_. -]{0,64}$")
 
 
-def _validate_seat(value: Optional[str], *, field: str) -> Optional[str]:
+def _validate_seat(value: str | None, *, field: str) -> str | None:
     """IP-1160 — operator-seat names: letters, digits, ``-``, ``_``, ``.`` and space; at most 64."""
     if value is not None and not _SEAT_RE.match(value):
         raise ValueError(f"{field} must match {_SEAT_RE.pattern}")
     return value
 
 
-def _first_nonfinite(value: Any, path: str = "body") -> Optional[str]:
+def _first_nonfinite(value: Any, path: str = "body") -> str | None:
     """IP-1082 (NFR-1600, FR-4330) — the path of the first ``NaN``/``Infinity``/``-Infinity`` number
     anywhere in a decoded JSON value (nested lists/objects included), else None. Starlette's JSON
     parser accepts those literals, so a pydantic ``float``/``int`` field would otherwise admit them."""
@@ -80,7 +80,7 @@ _NUMBER_ONLY = {
 }
 
 
-def _body_problem(decoded: Any, path: str) -> Optional[str]:
+def _body_problem(decoded: Any, path: str) -> str | None:
     """The first refusal reason for a decoded JSON body, or None: a non-finite number anywhere, or a
     boolean where one of the route's numeric fields is expected."""
     hit = _first_nonfinite(decoded)
@@ -95,7 +95,7 @@ def _body_problem(decoded: Any, path: str) -> Optional[str]:
     return None
 
 
-async def _body_refusal(request: Request) -> Optional[str]:
+async def _body_refusal(request: Request) -> str | None:
     """The reason to refuse this request's JSON body, or None. A body that is not JSON is left to
     the route's own validation."""
     raw = await request.body()
@@ -120,7 +120,7 @@ class LoadRequest(BaseModel):
     vignette_id: str
     overrides: dict = {}
     seed: int = 0
-    classification: Optional[str] = None  # IP-1120 — White-Cell override; None = vignette default
+    classification: str | None = None  # IP-1120 — White-Cell override; None = vignette default
 
 
 class DraftRequest(BaseModel):
@@ -130,7 +130,7 @@ class DraftRequest(BaseModel):
 class SaveVignetteRequest(BaseModel):
     vignette_id: str
     title: str
-    classification: Optional[str] = None
+    classification: str | None = None
     # IP-1200 (FR-5510) — save-as-scenario, additive; default preserves IP-1173's existing
     # draft-save behavior for every existing caller.
     as_scenario: bool = False
@@ -160,13 +160,13 @@ class UndoRequest(BaseModel):
 
 class InjectRequest(BaseModel):
     inject: Any  # inject id (str) or {effects:[...]}
-    at_sim_t: Optional[int] = None   # FW §11.D.19: optional future-dated scheduling (µs UTC)
+    at_sim_t: int | None = None   # FW §11.D.19: optional future-dated scheduling (µs UTC)
 
 
 class InjectEditRequest(BaseModel):
     """IP-1066 (FR-4450) — new effects and/or a new fire time (µs UTC) for a pending inject."""
-    effects: Optional[list] = None
-    at_sim_t: Optional[int] = None
+    effects: list | None = None
+    at_sim_t: int | None = None
 
 
 class TleRequest(BaseModel):
@@ -195,15 +195,15 @@ class OrderRequest(BaseModel):
     cell: str
     actor: str
     action: str
-    target: Optional[str] = None
+    target: str | None = None
     params: dict = {}
     # IP-1160 (FR-3520) — the OPERATOR seat (key of the Role Assignment registry), not the console
     # seat ``cell``. Optional: omitting it skips the role-scope gate (client-asserted, LAN trust).
-    seat: Optional[str] = None
+    seat: str | None = None
 
     @field_validator("seat")
     @classmethod
-    def _seat_charset(cls, v: Optional[str]) -> Optional[str]:
+    def _seat_charset(cls, v: str | None) -> str | None:
         return _validate_seat(v, field="OrderRequest.seat")
 
     @field_validator("actor")
@@ -216,7 +216,7 @@ class OrderRequest(BaseModel):
 
     @field_validator("target")
     @classmethod
-    def _target_charset(cls, v: Optional[str]) -> Optional[str]:
+    def _target_charset(cls, v: str | None) -> str | None:
         if v is None or v == "":
             return v
         return _validate_id(v, field="OrderRequest.target")
@@ -408,7 +408,7 @@ def _vignette_load_errors(vid: str):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
+def create_app(api: InProcessSession | None = None) -> FastAPI:
     api = api or InProcessSession()
     app = FastAPI(title="Space Control & Orbital Warfare Exercise Simulator")
 
@@ -416,7 +416,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         if sid not in api._sessions:
             raise HTTPException(status_code=404, detail=f"unknown session {sid}")
 
-    def _reject_observer(cell: Optional[str]) -> None:
+    def _reject_observer(cell: str | None) -> None:
         """IP-1130 — structural rejection at the server boundary, independent of what the UI
         offers: any request whose caller identifies itself as the Observer seat is refused before
         it reaches SessionManager, whether or not that request came through the UI at all (FS-113
@@ -426,7 +426,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         if cell == "observer":
             raise HTTPException(status_code=403, detail="the Observer seat is read-only")
 
-    def _require_white(cell: Optional[str]) -> None:
+    def _require_white(cell: str | None) -> None:
         """IP-1068 (FR-4310/FR-4320) — White Cell controls are refused unless the request names
         the ``white`` seat (Blue, Red, Observer, or no seat at all). Same client-asserted-seat trust
         level as ``_reject_observer`` — a structural rejection, not authentication."""
@@ -434,8 +434,8 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
             raise HTTPException(status_code=403,
                                 detail="White Cell control: refused unless the request names the white seat")
 
-    async def _finite_json_guard(request: Request, sid: Optional[str] = None,
-                                 cell: Optional[str] = None) -> None:
+    async def _finite_json_guard(request: Request, sid: str | None = None,
+                                 cell: str | None = None) -> None:
         """IP-1082 — dependency on every White control route (pinned by a route-table test): the
         session (404) and the seat rule (403, FR-4310) answer first, then a non-finite number
         anywhere in the JSON body is a 400 with a reason (never a 500 or a poisoned clock)."""
@@ -444,7 +444,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         _require_white(cell)
         await _refuse_nonfinite(request)
 
-    async def _finite_json_guard_open(request: Request, sid: Optional[str] = None) -> None:
+    async def _finite_json_guard_open(request: Request, sid: str | None = None) -> None:
         """IP-1082 (F1) — the same non-finite check for every other mutating route (orders, compute
         previews, SSN, recovery, gate/ROE, session creation): not White-only, so the route keeps its
         own seat rule; 404 for an unknown session first, then a 400 naming the non-finite field."""
@@ -452,7 +452,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
             _require(sid)
         await _refuse_nonfinite(request)
 
-    async def _inject_finite_guard(request: Request, sid: str, cell: Optional[str] = None) -> None:
+    async def _inject_finite_guard(request: Request, sid: str, cell: str | None = None) -> None:
         """IP-1082 (F1) — pending-inject cancel/edit: White-only with this family's own 403 wording
         (``only White Cell may ...``), kept; then the shared check."""
         _require(sid)
@@ -461,7 +461,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
             raise HTTPException(status_code=403, detail=f"only White Cell may {verb} an inject")
         await _refuse_nonfinite(request)
 
-    async def _playback_finite_guard(request: Request, sid: str, cell: Optional[str] = None) -> None:
+    async def _playback_finite_guard(request: Request, sid: str, cell: str | None = None) -> None:
         """IP-1082 (FR-7330) — the same check for the AAR playback value routes, plus the speed range
         ``|speed| <= PlaybackSession.MAX_SPEED``. Those routes are not White-only, so the seat rule is
         IP-1077's own: a seat it refuses still gets its 403 first."""
@@ -487,7 +487,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
                 raise HTTPException(status_code=403, detail=seat)
             raise HTTPException(status_code=400, detail=why)
 
-    def _refuse_player_seat_on_create(cell: Optional[str]) -> None:
+    def _refuse_player_seat_on_create(cell: str | None) -> None:
         """IP-1072 (FR-4320 as extended) — creating a session or a Vignette Creator draft is refused
         when the request *names* a player seat (blue/red/observer). Unlike ``_require_white`` an
         absent seat is allowed: creation precedes seat selection in the hot-seat flow and in the
@@ -499,7 +499,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
                                        f"the {cell} seat")
 
     @app.post("/api/sessions/{sid}/observer/view", dependencies=[Depends(_finite_json_guard)])
-    def set_observer_view(sid: str, req: ObserverViewRequest, cell: Optional[str] = None) -> Ack:
+    def set_observer_view(sid: str, req: ObserverViewRequest, cell: str | None = None) -> Ack:
         """IP-1074 (FR-4320) — White-Cell-only by the *query* seat (403 otherwise). The body ``cell``
         is accepted for compatibility but is not authority: White is passed to the session layer,
         whose own check stays as defence in depth."""
@@ -519,7 +519,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return {"designation": api.observer_designation(sid)}
 
     @app.post("/api/sessions/{sid}/roles/assign", dependencies=[Depends(_finite_json_guard)])
-    def assign_role(sid: str, req: RoleAssignmentRequest, cell: Optional[str] = None) -> Ack:
+    def assign_role(sid: str, req: RoleAssignmentRequest, cell: str | None = None) -> Ack:
         """IP-1151/IP-1074 (FR-4320) — White-Cell-only by the *query* seat (403 for Blue, Red,
         Observer or no seat). The body ``cell`` is accepted for compatibility but is not authority;
         the session layer's own White check stays as defence in depth."""
@@ -532,7 +532,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.staffing_report(sid)
 
     @app.get("/api/sessions/{sid}/roles/scope")
-    def role_scope(sid: str, seat: Optional[str] = None, cell: Optional[str] = None) -> dict:
+    def role_scope(sid: str, seat: str | None = None, cell: str | None = None) -> dict:
         """IP-1160 (FR-3510) — without ``seat``: ONLY the static verb->scope table (no assets, no
         assignments; nothing session-specific, so safe for any caller). With ``seat`` the caller
         must name its console seat (``cell``: white/blue/red; the Observer has none -> 403) and gets
@@ -577,7 +577,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.session_brief(sid, cell)
 
     @app.post("/api/sessions", dependencies=[Depends(_finite_json_guard_open)])
-    def load(req: LoadRequest, cell: Optional[str] = None) -> dict:
+    def load(req: LoadRequest, cell: str | None = None) -> dict:
         _refuse_player_seat_on_create(cell)
         with _vignette_load_errors(req.vignette_id):
             sid = api.load_vignette(req.vignette_id, overrides=req.overrides or None, seed=req.seed,
@@ -585,7 +585,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return {"session": sid, "classification": api.classification(sid)}
 
     @app.post("/api/sessions/draft", dependencies=[Depends(_finite_json_guard_open)])
-    def create_draft(req: DraftRequest, cell: Optional[str] = None) -> dict:
+    def create_draft(req: DraftRequest, cell: str | None = None) -> dict:
         """IP-1173 (FR-5110) — open a Vignette Creator draft session: an unstarted SessionManager
         backed by a near-empty Vignette, registered/evicted the same way a normal session is."""
         _refuse_player_seat_on_create(cell)
@@ -593,7 +593,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return {"session": sid}
 
     @app.post("/api/sessions/{sid}/save_vignette", dependencies=[Depends(_finite_json_guard)])
-    def save_vignette(sid: str, req: SaveVignetteRequest, cell: Optional[str] = None) -> dict:
+    def save_vignette(sid: str, req: SaveVignetteRequest, cell: str | None = None) -> dict:
         """IP-1173 (FR-5110) — the only route that writes an authored vignette file. Works for
         any session (draft or normal); no partial file is ever written by any other path."""
         _require(sid); _require_white(cell)
@@ -611,7 +611,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.list_sessions()
 
     @app.post("/api/sessions/{sid}/clock", dependencies=[Depends(_finite_json_guard)])
-    def set_clock(sid: str, req: ClockRequest, cell: Optional[str] = None) -> dict:
+    def set_clock(sid: str, req: ClockRequest, cell: str | None = None) -> dict:
         """Arm/disarm the server-authoritative real-time clock (multiplayer)."""
         _require(sid); _require_white(cell)
         r = api.set_clock(sid, req.running, req.rate)
@@ -625,17 +625,17 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.clock_state(sid)
 
     @app.post("/api/sessions/{sid}/param", dependencies=[Depends(_finite_json_guard)])
-    def set_parameter(sid: str, req: ParamRequest, cell: Optional[str] = None) -> Ack:
+    def set_parameter(sid: str, req: ParamRequest, cell: str | None = None) -> Ack:
         _require(sid); _require_white(cell)
         return api.set_parameter(sid, req.param_id, req.value)
 
     @app.post("/api/sessions/{sid}/start", dependencies=[Depends(_finite_json_guard)])
-    def start(sid: str, cell: Optional[str] = None) -> Ack:
+    def start(sid: str, cell: str | None = None) -> Ack:
         _require(sid); _require_white(cell)
         return api.start(sid)
 
     @app.post("/api/sessions/{sid}/step", dependencies=[Depends(_finite_json_guard)])
-    def step(sid: str, req: StepRequest, cell: Optional[str] = None) -> Ack:
+    def step(sid: str, req: StepRequest, cell: str | None = None) -> Ack:
         """IP-1076 (FR-4330, NFR-1600) — ``dt_sim_s`` must be finite and >= 0 and the result must not
         pass ``start_epoch`` + 366 days; anything else is a 400 with a reason, nothing changed."""
         _require(sid); _require_white(cell)
@@ -645,7 +645,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return ack
 
     @app.post("/api/sessions/{sid}/advance", dependencies=[Depends(_finite_json_guard)])
-    def advance(sid: str, req: TimeRequest, cell: Optional[str] = None) -> Ack:
+    def advance(sid: str, req: TimeRequest, cell: str | None = None) -> Ack:
         """IP-1076 (FR-4330, NFR-1600) — ``t`` must lie in ``[now, start_epoch + 366 days]``; anything
         else is a 400 naming the span, nothing changed."""
         _require(sid); _require_white(cell)
@@ -655,7 +655,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return ack
 
     @app.post("/api/sessions/{sid}/rewind", dependencies=[Depends(_finite_json_guard)])
-    def rewind(sid: str, req: TimeRequest, cell: Optional[str] = None) -> Ack:
+    def rewind(sid: str, req: TimeRequest, cell: str | None = None) -> Ack:
         """IP-1074 (FR-4310, NFR-1600) — ``t`` must lie in ``[start_epoch, now]`` (``GET /clock``
         carries ``start_epoch``); anything else is a 400 naming the span, nothing changed."""
         _require(sid); _require_white(cell)
@@ -665,7 +665,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return ack
 
     @app.post("/api/sessions/{sid}/undo", dependencies=[Depends(_finite_json_guard)])
-    def undo(sid: str, req: UndoRequest, cell: Optional[str] = None) -> Ack:
+    def undo(sid: str, req: UndoRequest, cell: str | None = None) -> Ack:
         _require(sid); _require_white(cell)
         ack = api.undo_last(sid, req.n)
         if not ack.ok:
@@ -673,7 +673,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return ack
 
     @app.post("/api/sessions/{sid}/inject", dependencies=[Depends(_finite_json_guard)])
-    def inject(sid: str, req: InjectRequest, cell: Optional[str] = None) -> Ack:
+    def inject(sid: str, req: InjectRequest, cell: str | None = None) -> Ack:
         """Fire or schedule an inject. IP-1063 (BL-0188/BL-0129): a malformed inject, or one whose
         FR-4430 target precondition fails (e.g. an `anomaly` on an asset with no bus), is a 400
         naming the reason, with nothing applied — the console's `api.post` only surfaces non-2xx."""
@@ -690,12 +690,12 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.inject_library()
 
     @app.post("/api/sessions/{sid}/force/tle", dependencies=[Depends(_finite_json_guard)])
-    def add_tle(sid: str, req: TleRequest, cell: Optional[str] = None) -> Ack:
+    def add_tle(sid: str, req: TleRequest, cell: str | None = None) -> Ack:
         _require(sid); _require_white(cell)
         return api.add_tle(sid, req.id, req.line1, req.line2, owner=req.owner, kind=req.kind)
 
     @app.post("/api/sessions/{sid}/force/bulk_import", dependencies=[Depends(_finite_json_guard)])
-    def bulk_import(sid: str, req: BulkImportRequest, cell: Optional[str] = None) -> list[dict]:
+    def bulk_import(sid: str, req: BulkImportRequest, cell: str | None = None) -> list[dict]:
         """IP-1190 (FR-5220) — multi-object TLE/CCSDS OMM (KVN) import, additive alongside
         `force/tle` above. A file recognized as neither format (Design Decision 1) surfaces as
         a 400, not a per-object report."""
@@ -707,7 +707,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
 
     # -- Vignette Creator UI surfaces (IP-1174) --------------------------------
     @app.post("/api/sessions/{sid}/force/ground", dependencies=[Depends(_finite_json_guard)])
-    def add_ground_asset(sid: str, req: GroundAssetRequest, cell: Optional[str] = None) -> Ack:
+    def add_ground_asset(sid: str, req: GroundAssetRequest, cell: str | None = None) -> Ack:
         """FR-5140 — lat/long asset entry, the ground-based sibling of ``force/tle`` above."""
         _require(sid); _require_white(cell)
         return api.add_ground_asset(sid, req.id, req.lat_deg, req.lon_deg,
@@ -726,21 +726,21 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.creator_state(sid)
 
     @app.put("/api/sessions/{sid}/creator/state", dependencies=[Depends(_finite_json_guard)])
-    def creator_set_state(sid: str, req: CreatorStateRequest, cell: Optional[str] = None) -> Ack:
+    def creator_set_state(sid: str, req: CreatorStateRequest, cell: str | None = None) -> Ack:
         """FR-5120 — the JSON view's write: replace the whole asset list atomically."""
         _require(sid); _require_white(cell)
         return api.creator_set_state(sid, req.assets)
 
     @app.patch("/api/sessions/{sid}/creator/asset/{asset_id}", dependencies=[Depends(_finite_json_guard)])
     def creator_edit_asset(sid: str, asset_id: str, req: CreatorAssetPatchRequest,
-                           cell: Optional[str] = None) -> Ack:
+                           cell: str | None = None) -> Ack:
         """FR-5150 — the asset menu's edit/reassign operation (owner reassignment is just a
         patch of the ``owner`` field, so no separate reassign route is needed)."""
         _require(sid); _require_white(cell)
         return api.creator_edit_asset(sid, asset_id, req.patch)
 
     @app.delete("/api/sessions/{sid}/creator/asset/{asset_id}", dependencies=[Depends(_finite_json_guard)])
-    def creator_delete_asset(sid: str, asset_id: str, cell: Optional[str] = None) -> Ack:
+    def creator_delete_asset(sid: str, asset_id: str, cell: str | None = None) -> Ack:
         """FR-5150 — the asset menu's delete operation."""
         _require(sid); _require_white(cell)
         return api.creator_delete_asset(sid, asset_id)
@@ -752,7 +752,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.creator_scene(sid)
 
     @app.post("/api/sessions/{sid}/creator/seats", dependencies=[Depends(_finite_json_guard)])
-    def declare_seats(sid: str, req: SeatDeclarationRequest, cell: Optional[str] = None) -> dict:
+    def declare_seats(sid: str, req: SeatDeclarationRequest, cell: str | None = None) -> dict:
         """FR-5160 — seat-count declaration; White-Cell-only. BL-0123 remediation: unlike
         ``roles/assign`` (which is not cell-partitioned at all — ``cell`` there is purely caller
         identity), ``declare_seats`` genuinely needs a distinct *target* cell (white/blue/red),
@@ -770,7 +770,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.seats_declared(sid)
 
     @app.post("/api/sessions/{sid}/red_step", dependencies=[Depends(_finite_json_guard)])
-    def red_step(sid: str, cell: Optional[str] = None) -> list[OrderAck]:
+    def red_step(sid: str, cell: str | None = None) -> list[OrderAck]:
         _require(sid); _require_white(cell)
         return api.red_doctrine_step(sid)
 
@@ -955,7 +955,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.pending_injects(sid)
 
     @app.post("/api/sessions/{sid}/injects/{handle}/cancel", dependencies=[Depends(_inject_finite_guard)])
-    def inject_cancel(sid: str, handle: str, cell: Optional[str] = None) -> Ack:
+    def inject_cancel(sid: str, handle: str, cell: str | None = None) -> Ack:
         _require(sid)
         if cell != "white":
             raise HTTPException(status_code=403, detail="only White Cell may cancel an inject")
@@ -965,7 +965,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return ack
 
     @app.post("/api/sessions/{sid}/injects/{handle}/edit", dependencies=[Depends(_inject_finite_guard)])
-    def inject_edit(sid: str, handle: str, req: InjectEditRequest, cell: Optional[str] = None) -> Ack:
+    def inject_edit(sid: str, handle: str, req: InjectEditRequest, cell: str | None = None) -> Ack:
         _require(sid)
         if cell != "white":
             raise HTTPException(status_code=403, detail="only White Cell may edit an inject")
@@ -985,8 +985,8 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.get_scene(sid, cell)  # render-from-custody belief geometry
 
     @app.get("/api/sessions/{sid}/ric_view/{cell}")
-    def get_ric_view(sid: str, cell: str, origin: str, chase: Optional[str] = None,
-                     target: Optional[str] = None) -> dict:
+    def get_ric_view(sid: str, cell: str, origin: str, chase: str | None = None,
+                     target: str | None = None) -> dict:
         """IP-1300 (FR-8210/FR-8220) — live RIC-frame relative-motion view about ``origin``,
         plus an unbanded CATS phase-angle readout when both ``chase`` and ``target`` are given.
         Fog applied server-side (own assets + own Tracks only); ``white`` reads ground truth via
@@ -1021,9 +1021,9 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
     # IP-1260 (FR-2320) — declared BEFORE the /{param} series route so "export.csv" is never
     # captured as a parameter id.
     @app.get("/api/sessions/{sid}/telemetry/{cell}/{asset}/export.csv", response_class=PlainTextResponse)
-    def telemetry_export_csv(sid: str, cell: str, asset: str, t1: Optional[str] = None,
-                             t2: Optional[str] = None,
-                             interval_s: Optional[float] = Query(None, gt=0)) -> str:
+    def telemetry_export_csv(sid: str, cell: str, asset: str, t1: str | None = None,
+                             t2: str | None = None,
+                             interval_s: float | None = Query(None, gt=0)) -> str:
         """IP-1260 (FR-2320) — the cell's own telemetry for one asset over a sim-time span, as CSV
         (one row per sampled instant x parameter). Fog-scoped identically to
         `/telemetry/{cell}/{asset}` (own assets only, White sees any; 404 otherwise). Omitted
@@ -1050,7 +1050,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
 
     @app.get("/api/sessions/{sid}/telemetry/{cell}/{asset}/{param}")
     def telemetry_series(sid: str, cell: str, asset: str, param: str,
-                         t0: Optional[int] = None, t1: Optional[int] = None,
+                         t0: int | None = None, t1: int | None = None,
                          # Audit Jun 2026 §D6 — bound n to prevent CPU/memory DoS.
                          n: int = Query(120, ge=2, le=2000),
                          nominal: bool = False) -> dict:
@@ -1091,7 +1091,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.get_godview(sid).model_dump()
 
     @app.get("/api/sessions/{sid}/controller_view")
-    def controller_view(sid: str, cell: Optional[str] = None) -> dict:
+    def controller_view(sid: str, cell: str | None = None) -> dict:
         """IP-1067 (FR-4620) — White-only side-by-side view: truth + both cells' own views, one
         simulated instant (403 for any other seat; client-side-trust model, CLAUDE.md)."""
         _require(sid)
@@ -1115,12 +1115,12 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.aar_report(sid)
 
     @app.get("/api/sessions/{sid}/aar/objectives")
-    def aar_objectives_at(sid: str, seq: Optional[int] = None) -> dict:
+    def aar_objectives_at(sid: str, seq: int | None = None) -> dict:
         _require(sid)
         return api.aar_objectives_at(sid, seq)
 
     @app.get("/api/sessions/{sid}/aar/at")
-    def aar_snapshot_at(sid: str, seq: Optional[int] = None) -> dict:
+    def aar_snapshot_at(sid: str, seq: int | None = None) -> dict:
         _require(sid)
         return api.aar_snapshot_at(sid, seq)
 
@@ -1144,7 +1144,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return ack
 
     @app.post("/api/sessions/{sid}/aar/playback/start", dependencies=[Depends(_playback_finite_guard)])
-    def playback_start(sid: str, req: PlaybackStartRequest, cell: Optional[str] = None) -> Ack:
+    def playback_start(sid: str, req: PlaybackStartRequest, cell: str | None = None) -> Ack:
         """IP-1280 (FR-7330) — start (or replace) this session's variable-speed AAR playback,
         from ground truth or a named cell's fog-of-war-respecting viewpoint; rejected at the
         request boundary if the cell did not participate in the recorded exercise.
@@ -1154,7 +1154,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return _playback_ack(api.playback_start(sid, req.viewpoint, req.speed, seat=cell))
 
     @app.post("/api/sessions/{sid}/aar/playback/advance", dependencies=[Depends(_playback_finite_guard)])
-    def playback_advance(sid: str, req: PlaybackAdvanceRequest, cell: Optional[str] = None) -> dict:
+    def playback_advance(sid: str, req: PlaybackAdvanceRequest, cell: str | None = None) -> dict:
         """IP-1077 — White, or a player while the viewpoint is its own cell; else 403."""
         _require(sid)
         try:
@@ -1168,7 +1168,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return r
 
     @app.get("/api/sessions/{sid}/aar/playback/state")
-    def playback_state(sid: str, cell: Optional[str] = None) -> dict:
+    def playback_state(sid: str, cell: str | None = None) -> dict:
         """IP-1077 — White or Observer, or a player while the viewpoint is its own cell; else 403."""
         _require(sid)
         try:
@@ -1180,14 +1180,14 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return r
 
     @app.post("/api/sessions/{sid}/aar/playback/viewpoint", dependencies=[Depends(_playback_finite_guard)])
-    def playback_set_viewpoint(sid: str, req: PlaybackViewpointRequest, cell: Optional[str] = None) -> Ack:
+    def playback_set_viewpoint(sid: str, req: PlaybackViewpointRequest, cell: str | None = None) -> Ack:
         """Design Decision 1 — a viewpoint switch continues from the same simulated moment.
         IP-1077 — White any viewpoint, a player only its own cell; else 403."""
         _require(sid)
         return _playback_ack(api.playback_set_viewpoint(sid, req.viewpoint, seat=cell))
 
     @app.post("/api/sessions/{sid}/aar/playback/speed", dependencies=[Depends(_playback_finite_guard)])
-    def playback_set_speed(sid: str, req: PlaybackSpeedRequest, cell: Optional[str] = None) -> Ack:
+    def playback_set_speed(sid: str, req: PlaybackSpeedRequest, cell: str | None = None) -> Ack:
         """IP-1077 — White, or a player while the viewpoint is its own cell; else 403."""
         _require(sid)
         return _playback_ack(api.playback_set_speed(sid, req.speed, seat=cell))
@@ -1207,7 +1207,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
 
     @app.get("/api/sessions/{sid}/ephemeris/truth", response_class=PlainTextResponse)
     def ephemeris_truth(sid: str, object_id: str, reference_id: str, t1: str, t2: str,
-                         interval_s: Optional[float] = None, format: str = "csv") -> str:
+                         interval_s: float | None = None, format: str = "csv") -> str:
         """IP-1210 (FR-7410) — ground-truth ephemeris export over a time span, ECI + RIC. A
         no-cell, White-Cell-only endpoint (`FR-6220`), like `/godview`/`/eventlog`/`/aar*`.
         IP-1262: a non-finite or non-positive `interval_s`, or sampling over
@@ -1228,7 +1228,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
 
     @app.get("/api/sessions/{sid}/ephemeris/{cell}", response_class=PlainTextResponse)
     def ephemeris_cell_observed(sid: str, cell: str, object_id: str, reference_id: str,
-                                t1: str, t2: str, interval_s: Optional[float] = None,
+                                t1: str, t2: str, interval_s: float | None = None,
                                 format: str = "csv") -> str:
         """IP-1210 (FR-7420) — `cell`'s own believed ephemeris over a time span, ECI + RIC. Same
         fog-of-war trust level as every other cell-scoped read (`/view/{cell}`, `/scene/{cell}`).
@@ -1253,7 +1253,7 @@ def create_app(api: Optional[InProcessSession] = None) -> FastAPI:
         return api.save(sid)
 
     @app.post("/api/sessions/load_save", dependencies=[Depends(_finite_json_guard)])
-    def load_save(state: dict, cell: Optional[str] = None) -> dict:
+    def load_save(state: dict, cell: str | None = None) -> dict:
         _require_white(cell)
         try:
             sid, warnings = api.load_save_with_warnings(state)
