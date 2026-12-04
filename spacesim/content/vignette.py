@@ -14,7 +14,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal, Optional
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, Field
@@ -87,8 +87,8 @@ class Parameter(BaseModel):
     label: str = ""
     type: str = "enum"
     options: list[Any] = Field(default_factory=list)
-    min: Optional[float] = None
-    max: Optional[float] = None
+    min: float | None = None
+    max: float | None = None
     default: Any = None
     affects: str = ""
 
@@ -151,7 +151,7 @@ class Vignette(BaseModel):
     # cyber_authorized}, "red": {...}}. Absent for every vignette shipped before this package;
     # build_world() falls back to the legacy flat red_kinetic_authorized/cyber_authorized
     # parameters, replicated identically to both cells, when this field is absent.
-    roe: Optional[dict] = None
+    roe: dict | None = None
     # IP-1270 (FR-3430) — optional effect-authorization gating rules, each
     # {action_type?: str, reversibility_category?: str, required_role: str}. A rule with both
     # axes absent matches every order (not a useful declaration, but not rejected either). Absent
@@ -165,15 +165,15 @@ class Vignette(BaseModel):
     # IP-1200 (FR-5510) — save-as-scenario's carried-forward mid-exercise state. All three
     # absent/empty for every vignette shipped before this package (additive, NFR-2010).
     initial_tracks: list[dict] = Field(default_factory=list)   # each entry a Track.model_dump()
-    simulator_version: Optional[str] = None
-    initial_space_weather: Optional[dict] = None   # the same plain dict shape as world.space_weather
+    simulator_version: str | None = None
+    initial_space_weather: dict | None = None   # the same plain dict shape as world.space_weather
     # IP-1230 (FR-1230/FR-4440, ADR-0039) — both optional and absent for every vignette shipped
     # before this package (zero behavior change). `space_weather_series`: entries
     # {at_sim_s >= 0, f107?, kp?}, converted by build_world into world.space_weather["index_series"]
     # (absolute sim time). `environmental_anomalies`: {base_rate_per_day >= 0, assets: [ids],
     # subsystem: bus|telemetry (default bus), cause (default "space_weather")}.
     space_weather_series: list[dict] = Field(default_factory=list)
-    environmental_anomalies: Optional[dict] = None
+    environmental_anomalies: dict | None = None
 
 
 @dataclass
@@ -195,7 +195,7 @@ class VignetteContext:
     detectability_config: list[dict] = field(default_factory=list)
 
 
-def list_vignettes(external_dirs: Optional[Sequence[Path]] = None) -> list[dict]:
+def list_vignettes(external_dirs: Sequence[Path] | None = None) -> list[dict]:
     """Enumerate the built-in library plus any configured external directories (IP-1180,
     FR-5410). Each entry carries ``origin``: ``"built-in"`` for ``VIGNETTE_DIR``, or the external
     directory's own basename. A same-id collision resolves to whichever root was scanned first
@@ -251,7 +251,7 @@ def list_vignettes(external_dirs: Optional[Sequence[Path]] = None) -> list[dict]
     return out
 
 
-def _declared_vignette_id(path: Path) -> Optional[str]:
+def _declared_vignette_id(path: Path) -> str | None:
     """IP-1311 (FR-5310, NFR-1600): the ``vignette.id`` a file declares, or ``None`` when the file
     is unreadable, not valid YAML, not a mapping, or has no mapping ``vignette`` block with an id.
     Shared by both id-resolution scans so one bad neighbour never blocks a lookup."""
@@ -267,7 +267,7 @@ def _declared_vignette_id(path: Path) -> Optional[str]:
     return block.get("id")
 
 
-def load_vignette(path_or_id: str, external_dirs: Optional[Sequence[Path]] = None) -> Vignette:
+def load_vignette(path_or_id: str, external_dirs: Sequence[Path] | None = None) -> Vignette:
     """Load a vignette by its declared id.
 
     Audit Jun 2026 §D4 hardening: only basenames are accepted; any input
@@ -329,7 +329,7 @@ def load_vignette(path_or_id: str, external_dirs: Optional[Sequence[Path]] = Non
     return vignette
 
 
-def resolve_params(vignette: Vignette, overrides: Optional[dict] = None) -> dict:
+def resolve_params(vignette: Vignette, overrides: dict | None = None) -> dict:
     values = {p.id: p.default for p in vignette.parameters}
     if overrides:
         values.update({k: v for k, v in overrides.items() if k in values})
@@ -393,7 +393,7 @@ def _environmental_anomaly_problems(block, asset_ids, bused) -> list[dict]:
     return out
 
 
-def asset_authoring_problems(asset: Asset, start_epoch: Optional[int], prop=None) -> list[str]:
+def asset_authoring_problems(asset: Asset, start_epoch: int | None, prop=None) -> list[str]:
     """IP-1086 (FR-5310, FR-5311, FR-5220) — the one shared asset-authoring validator.
 
     Pure (no clock, no RNG, mutates nothing). Returns one human-readable reason per violation
@@ -557,7 +557,7 @@ def validate_vignette(vignette: Vignette) -> list[dict]:
     return problems
 
 
-def build_world(vignette: Vignette, overrides: Optional[dict] = None):
+def build_world(vignette: Vignette, overrides: dict | None = None):
     """Instantiate a WorldState + VignetteContext from the vignette and parameter choices."""
     from spacesim.engine.world import WorldState  # local import: engine layer
 
@@ -657,7 +657,7 @@ def _deadline(ctx: VignetteContext, metric: dict) -> int:
     return ctx.landing_deadline
 
 
-def _range_km(world, a_id: str, b_id: str) -> Optional[float]:
+def _range_km(world, a_id: str, b_id: str) -> float | None:
     import numpy as np
     from spacesim.engine.propagator import ModeratePropagator
     a, b = world.assets.get(a_id), world.assets.get(b_id)

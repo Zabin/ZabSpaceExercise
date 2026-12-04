@@ -9,8 +9,6 @@ mutable state is shared between runs.
 
 from __future__ import annotations
 
-from typing import Optional
-
 from spacesim.content.vignette import load_vignette
 from spacesim.session.assessment import assessment_report
 from spacesim.session.manager import SessionManager
@@ -21,7 +19,7 @@ def run_batch(
     vignette_id: str,
     seeds: list[int],
     condition_label: str,
-    n_steps_or_until: Optional[float] = None,
+    n_steps_or_until: float | None = None,
 ) -> list[RunRecord]:
     """Run ``vignette_id`` once per seed in ``seeds``, each from a fresh ``SessionManager``.
 
