@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Optional
 
 _DOC_PATH = Path(__file__).resolve().parent.parent.parent / "docs" / "vignettes" / "GROUND-INFRASTRUCTURE.md"
 
@@ -21,7 +20,7 @@ _ROW_RE = re.compile(
     r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(-?\d+(?:\.\d+)?)\s*\|\s*(-?\d+(?:\.\d+)?)\s*\|"
 )
 
-_cache: Optional[list[dict]] = None
+_cache: list[dict] | None = None
 
 
 def load_ground_sites() -> list[dict]:

@@ -14,7 +14,6 @@ from __future__ import annotations
 import io
 import math
 from datetime import UTC, datetime
-from typing import Optional
 
 import numpy as np
 
@@ -56,7 +55,7 @@ def _clamp_or_reject(mgr, t1, t2) -> tuple[int, int]:
     return max(t1, lo), min(t2, hi)
 
 
-def sample_times(t1: int, t2: int, interval_s: Optional[float] = None) -> list[int]:
+def sample_times(t1: int, t2: int, interval_s: float | None = None) -> list[int]:
     """Build the list of sampled instants in ``[t1, t2]``. Design Decision 2 (IP-1210, BL-0098):
     an explicit ``interval_s`` is used as given; omitted, defaults to a coarse interval derived
     from the span itself (``span / 100``), clamped to a minimum of one bus-tick period.
@@ -118,7 +117,7 @@ def to_ric(r_target: np.ndarray, v_target: np.ndarray,
     return ric_r, ric_v
 
 
-def _live_state(world, cell: Optional[str], obj_id: str):
+def _live_state(world, cell: str | None, obj_id: str):
     """Resolve ``obj_id``'s live state at ``world.now`` as ``cell`` is allowed to see it.
 
     ``cell is None`` is the no-cell / ground-truth path (White Cell via ``get_godview()``): any
@@ -141,7 +140,7 @@ def _live_state(world, cell: Optional[str], obj_id: str):
     return r, v, tr
 
 
-def _visible_ids(world, cell: Optional[str]) -> list[str]:
+def _visible_ids(world, cell: str | None) -> list[str]:
     """Every object ``cell`` may render: all on-orbit assets for the no-cell path; otherwise the
     cell's own on-orbit assets plus the objects it holds a ``state_estimate``-bearing Track on."""
     if cell is None:
@@ -153,8 +152,8 @@ def _visible_ids(world, cell: Optional[str]) -> list[str]:
     return ids
 
 
-def live_ric_view(world, cell: Optional[str], origin: str, chase: Optional[str] = None,
-                  target: Optional[str] = None) -> dict:
+def live_ric_view(world, cell: str | None, origin: str, chase: str | None = None,
+                  target: str | None = None) -> dict:
     """IP-1300 (FR-8210/FR-8220) — the live RIC-frame relative-motion view at ``world.now``.
 
     Every object visible to ``cell`` (see ``_visible_ids``) is projected relative to the
@@ -214,7 +213,7 @@ def live_ric_view(world, cell: Optional[str], origin: str, chase: Optional[str] 
             "objects": objects, "cats": cats}
 
 
-def quick_tle(world, cell: Optional[str], object_id: str) -> dict:
+def quick_tle(world, cell: str | None, object_id: str) -> dict:
     """IP-1211 (FR-7440) — a current-epoch TLE for ``object_id`` as ``cell`` is allowed to see it.
 
     ``cell is None`` is the White-Cell / no-cell ground-truth path (``FR-6220``): any on-orbit
@@ -264,7 +263,7 @@ def quick_tle(world, cell: Optional[str], object_id: str) -> dict:
 
 
 def truth_ephemeris(mgr, object_id: str, reference_id: str, t1: int | str, t2: int | str,
-                     interval_s: Optional[float] = None) -> list[dict]:
+                     interval_s: float | None = None) -> list[dict]:
     """FR-7410 — ground-truth state vectors over a time span, ECI + RIC relative to
     ``reference_id``'s own ground-truth state. No-cell (White-Cell-only) per `FR-6220`."""
     t1, t2 = _clamp_or_reject(mgr, t1, t2)
@@ -285,7 +284,7 @@ def truth_ephemeris(mgr, object_id: str, reference_id: str, t1: int | str, t2: i
 
 
 def cell_observed_ephemeris(mgr, cell: str, object_id: str, reference_id: str, t1: int | str, t2: int | str,
-                             interval_s: Optional[float] = None) -> list[dict]:
+                             interval_s: float | None = None) -> list[dict]:
     """FR-7420 — ``cell``'s own believed state vectors over a time span. A time T at which the
     cell holds no Track on ``object_id`` produces no row for that T (an empty result, never a
     fabricated one — FR-7420's own Postcondition). The reference object resolves to ground truth

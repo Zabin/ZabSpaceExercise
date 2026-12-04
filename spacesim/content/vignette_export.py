@@ -12,7 +12,6 @@ from pathlib import Path
 
 import yaml
 
-from typing import Optional
 
 from spacesim.config import load_content_config
 from spacesim.content.vignette import Vignette, VignetteContext, _resolve_within_root, _validate_id
@@ -23,7 +22,7 @@ from spacesim.version import simulator_version
 
 def export_vignette(
     world: WorldState, ctx: VignetteContext, vignette_id: str, title: str,
-    classification: str = "UNCLASSIFIED-TRAINING", start_epoch: Optional[int] = None,
+    classification: str = "UNCLASSIFIED-TRAINING", start_epoch: int | None = None,
 ) -> Vignette:
     """Build a ``Vignette`` model from a draft session's current state. Does not write to disk
     — see ``save_vignette`` for that.
@@ -61,7 +60,7 @@ def export_vignette(
 
 def save_vignette(
     world: WorldState, ctx: VignetteContext, vignette_id: str, title: str,
-    classification: str = "UNCLASSIFIED-TRAINING", start_epoch: Optional[int] = None,
+    classification: str = "UNCLASSIFIED-TRAINING", start_epoch: int | None = None,
 ) -> str:
     """Build a ``Vignette`` from the current draft state and write it to the configured
     ``user_save_dir`` (IP-1180, FR-5420) as ``{vignette_id}.yaml`` — the only code path that

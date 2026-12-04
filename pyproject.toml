@@ -47,10 +47,17 @@ target-version = "py311"   # matches requires-python
 # report-only step (it is clean, so the count does not change). RUF100 (unused `# noqa` directive):
 # clean and enforced since C3d; it is not a default rule either. RUF059 (unused unpacked variable):
 # clean and enforced since C3e. FURB167, UP007, C408, UP017, UP035, PIE808, UP033, PIE807 and
-# PLR0402: clean and enforced since C3f (none is a default rule). Keep this list and the CI step in
-# step.
+# PLR0402: clean and enforced since C3f (none is a default rule). UP045 (`Optional[X]` to `X | None`):
+# clean and enforced outside `spacesim/engine/` since C3g; the engine is ignored for it below until
+# C3h. Keep this list and the CI step in step.
 extend-select = ["F401", "F841", "F811", "F541", "UP037", "RUF100", "RUF059",
-                 "FURB167", "UP007", "C408", "UP017", "UP035", "PIE808", "UP033", "PIE807", "PLR0402"]
+                 "FURB167", "UP007", "C408", "UP017", "UP035", "PIE808", "UP033", "PIE807", "PLR0402",
+                 "UP045"]
+
+[tool.ruff.lint.per-file-ignores]
+# TEMPORARY (refactor packet C3g): the engine still has 119 UP045 findings, fixed with a determinism
+# review in packet C3h, which removes this entry. Not a permanent exemption.
+"spacesim/engine/**" = ["UP045"]
 
 [tool.setuptools.packages.find]
 include = ["spacesim*"]

@@ -10,7 +10,6 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "spacesim.config.yaml"
@@ -50,7 +49,7 @@ class ContentConfig:
     which case the catalog is exactly the built-in library and ``save_vignette`` refuses to
     write anywhere (see ``content/vignette_export.py``)."""
     external_vignette_dirs: tuple[str, ...] = ()
-    user_save_dir: Optional[str] = None
+    user_save_dir: str | None = None
 
 
 def load_content_config(path: Path | str | None = None) -> ContentConfig:

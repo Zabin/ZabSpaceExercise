@@ -9,7 +9,6 @@ from __future__ import annotations
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Optional
 
 from spacesim.content.vignette import Vignette, list_vignettes, load_vignette
 from spacesim.engine.orders import Order
@@ -29,8 +28,8 @@ class PlaybackSeatRefused(PermissionError):
     ``PLAYBACK_REFUSED``) to HTTP 403."""
 
 
-def playback_seat_decision(seat: Optional[str], action: str, requested: Optional[str],
-                           current: Optional[str]) -> Optional[str]:
+def playback_seat_decision(seat: str | None, action: str, requested: str | None,
+                           current: str | None) -> str | None:
     """IP-1077 (FR-7340) — pure seat rule for the AAR playback. Returns a refusal reason, or
     None when permitted. ``requested`` is the viewpoint asked for (start/viewpoint); ``current``
     is the playback's present viewpoint (None when no playback exists)."""
@@ -175,8 +174,8 @@ class InProcessSession:
             return _save(mgr.world, mgr.ctx, vignette_id, title, classification=classification)
 
     def load_vignette(
-        self, vignette_id: str, overrides: Optional[dict] = None, seed: int = 0,
-        classification: Optional[str] = None,
+        self, vignette_id: str, overrides: dict | None = None, seed: int = 0,
+        classification: str | None = None,
     ) -> str:
         # IP-1310 (FS-131 OQ5) — validate and build the manager *before* any registry side effect,
         # so a refused load evicts nothing and consumes no session id.
@@ -231,7 +230,7 @@ class InProcessSession:
         with self._locked_read(session) as mgr:
             return mgr.staffing_report()
 
-    def role_scope(self, session: str, seat: Optional[str], cell: str = "white") -> dict:
+    def role_scope(self, session: str, seat: str | None, cell: str = "white") -> dict:
         """IP-1160 (FR-3510) — one operator seat's scope plus the global verb-scope table, as seen
         from console seat ``cell`` (fog-scoped; see ``SessionManager.role_scope_for``)."""
         with self._locked_read(session) as mgr:
@@ -343,7 +342,7 @@ class InProcessSession:
         with self._locked(session) as mgr:
             return RedDoctrine(mgr).step()
 
-    def fire_inject(self, session: str, inject, at_sim_t: Optional[int] = None) -> Ack:
+    def fire_inject(self, session: str, inject, at_sim_t: int | None = None) -> Ack:
         with self._locked(session) as mgr:
             try:
                 mgr.fire_inject(inject, at_sim_t=at_sim_t)
@@ -375,11 +374,11 @@ class InProcessSession:
                     self._inject_library_cache = []
         return list(self._inject_library_cache)
 
-    def issue_order(self, session: str, cell: str, order: Order, seat: Optional[str] = None) -> OrderAck:
+    def issue_order(self, session: str, cell: str, order: Order, seat: str | None = None) -> OrderAck:
         with self._locked(session) as mgr:
             return mgr.issue_order(cell, order, seat=seat)
 
-    def validate_order(self, session: str, cell: str, order: Order, seat: Optional[str] = None) -> OrderAck:
+    def validate_order(self, session: str, cell: str, order: Order, seat: str | None = None) -> OrderAck:
         # dry-run is read-only but still touches order-system state; lock anyway for safety.
         with self._locked(session) as mgr:
             mgr._catch_up_locked()
@@ -455,7 +454,7 @@ class InProcessSession:
                 return Ack(ok=False, reason=str(exc))
         return Ack()
 
-    def edit_inject(self, session: str, handle: str, effects=None, at_sim_t: Optional[int] = None) -> Ack:
+    def edit_inject(self, session: str, handle: str, effects=None, at_sim_t: int | None = None) -> Ack:
         with self._locked(session) as mgr:
             try:
                 mgr.catch_up()
@@ -473,8 +472,8 @@ class InProcessSession:
         with self._locked_read(session) as mgr:
             return mgr.get_scene(cell)
 
-    def get_ric_view(self, session: str, cell: str, origin: str, chase: Optional[str] = None,
-                     target: Optional[str] = None) -> dict:
+    def get_ric_view(self, session: str, cell: str, origin: str, chase: str | None = None,
+                     target: str | None = None) -> dict:
         """IP-1300 (FR-8210/FR-8220) — live RIC-frame view; selection is per-request only."""
         with self._locked_read(session) as mgr:
             return mgr.get_ric_view(cell, origin, chase=chase, target=target)
@@ -1035,7 +1034,7 @@ class InProcessSession:
 
     # -- IP-1280 (FR-7330) — variable-speed AAR playback -----------------------
     def playback_start(self, session: str, viewpoint: str = "truth", speed: float = 1.0,
-                       seat: Optional[str] = None) -> Ack:
+                       seat: str | None = None) -> Ack:
         with self._locked(session) as mgr:
             why = playback_seat_decision(seat, "start", viewpoint, None)
             if why:
@@ -1046,11 +1045,11 @@ class InProcessSession:
                 return Ack(ok=False, reason=str(exc))
             return Ack(ok=True)
 
-    def _playback_current(self, session: str) -> Optional[str]:
+    def _playback_current(self, session: str) -> str | None:
         pb = self._playbacks.get(session)
         return None if pb is None else pb.viewpoint
 
-    def playback_advance(self, session: str, dt_s: float, seat: Optional[str] = None) -> Optional[dict]:
+    def playback_advance(self, session: str, dt_s: float, seat: str | None = None) -> dict | None:
         with self._locked(session):
             why = playback_seat_decision(seat, "advance", None, self._playback_current(session))
             if why:
@@ -1058,7 +1057,7 @@ class InProcessSession:
             pb = self._playbacks.get(session)
             return None if pb is None else pb.advance(dt_s)
 
-    def playback_state(self, session: str, seat: Optional[str] = None) -> Optional[dict]:
+    def playback_state(self, session: str, seat: str | None = None) -> dict | None:
         with self._locked(session):
             why = playback_seat_decision(seat, "state", None, self._playback_current(session))
             if why:
@@ -1066,7 +1065,7 @@ class InProcessSession:
             pb = self._playbacks.get(session)
             return None if pb is None else pb.state()
 
-    def playback_set_viewpoint(self, session: str, viewpoint: str, seat: Optional[str] = None) -> Ack:
+    def playback_set_viewpoint(self, session: str, viewpoint: str, seat: str | None = None) -> Ack:
         with self._locked(session):
             why = playback_seat_decision(seat, "viewpoint", viewpoint, self._playback_current(session))
             if why:
@@ -1080,7 +1079,7 @@ class InProcessSession:
                 return Ack(ok=False, reason=str(exc))
             return Ack(ok=True)
 
-    def playback_set_speed(self, session: str, speed: float, seat: Optional[str] = None) -> Ack:
+    def playback_set_speed(self, session: str, speed: float, seat: str | None = None) -> Ack:
         with self._locked(session):
             why = playback_seat_decision(seat, "speed", None, self._playback_current(session))
             if why:
@@ -1105,14 +1104,14 @@ class InProcessSession:
 
     # -- ephemeris export (IP-1210, FR-7410/FR-7420) ----------------------------
     def truth_ephemeris(self, session: str, object_id: str, reference_id: str, t1: int | str, t2: int | str,
-                        interval_s: Optional[float] = None) -> list[dict]:
+                        interval_s: float | None = None) -> list[dict]:
         from spacesim.session import ephemeris
         with self._locked_read(session) as mgr:
             return ephemeris.truth_ephemeris(mgr, object_id, reference_id, t1, t2,
                                              interval_s=interval_s)
 
     def cell_observed_ephemeris(self, session: str, cell: str, object_id: str, reference_id: str,
-                                t1: int | str, t2: int | str, interval_s: Optional[float] = None) -> list[dict]:
+                                t1: int | str, t2: int | str, interval_s: float | None = None) -> list[dict]:
         from spacesim.session import ephemeris
         with self._locked_read(session) as mgr:
             return ephemeris.cell_observed_ephemeris(mgr, cell, object_id, reference_id, t1, t2,

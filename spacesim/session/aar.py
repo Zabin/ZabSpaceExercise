@@ -11,7 +11,6 @@ from __future__ import annotations
 import math
 from bisect import bisect_right
 from collections.abc import Iterable, Iterator
-from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -42,7 +41,7 @@ class AARReport(BaseModel):
     final_objectives: dict = Field(default_factory=dict)
 
 
-def state_at(mgr, seq: Optional[int] = None) -> WorldState:
+def state_at(mgr, seq: int | None = None) -> WorldState:
     """Read-only: reconstruct the world after applying event-log entries with ``seq < seq``."""
     return replay(
         mgr.sim._initial_state,
@@ -101,12 +100,12 @@ def worlds_at_times(mgr, times: Iterable[int]) -> Iterator[tuple[int, WorldState
         yield t, world
 
 
-def objectives_at(mgr, seq: Optional[int] = None) -> dict:
+def objectives_at(mgr, seq: int | None = None) -> dict:
     world = state_at(mgr, seq)
     return evaluate_objectives(world, mgr.ctx)
 
 
-def snapshot_at(mgr, seq: Optional[int] = None) -> dict:
+def snapshot_at(mgr, seq: int | None = None) -> dict:
     """A light read-only snapshot for the AAR scrubber: clock, objectives, and per-asset state."""
     world = state_at(mgr, seq)
     n = len(mgr.sim.eventlog.entries)
@@ -191,7 +190,7 @@ class PlaybackSession:
     MAX_SPEED = 10_000.0
 
     def __init__(self, mgr, viewpoint: str = "truth", speed: float = 1.0,
-                 start_t: Optional[int] = None) -> None:
+                 start_t: int | None = None) -> None:
         self.mgr = mgr
         self._validate_viewpoint(viewpoint)
         self.viewpoint = viewpoint

@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 import threading
 import time as _time
-from typing import Literal, Optional
+from typing import Literal
 
 from spacesim.content.vignette import Vignette, build_world, evaluate_objectives
 from spacesim.engine import telemetry
@@ -65,7 +65,7 @@ _INJECT_REQUIRED_KEYS = {
 _MANEUVER_MODES = frozenset({"eci", "lvlh", "finite_burn", "target_coe", "hohmann", "plane_change"})
 
 
-def _inject_effect_problem(world: WorldState, eff, check_targets: bool, prop=None) -> Optional[str]:
+def _inject_effect_problem(world: WorldState, eff, check_targets: bool, prop=None) -> str | None:
     """One effect's problem (or ``None``). Pure: reads ``world``, mutates nothing, draws no RNG."""
     if not isinstance(eff, dict):
         return "effect is not an object"
@@ -146,7 +146,7 @@ def _is_int(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 
 
-def _row_problem(key: str, r: dict) -> Optional[str]:
+def _row_problem(key: str, r: dict) -> str | None:
     """IP-1103 (Design Decision 1) — why one ``pending``/``orders``/``ssn_requests`` row is unusable,
     or None. ``orders`` and ``ssn_requests`` rows are built into the same model ``from_state`` builds
     (so the check cannot drift from the loader), then type-checked, since the models are plain
@@ -203,8 +203,8 @@ class SessionManager:
     MAX_CLOCK_RATE = 10_000
 
     def __init__(
-        self, vignette: Vignette, overrides: Optional[dict] = None, seed: int = 0,
-        classification: Optional[str] = None,
+        self, vignette: Vignette, overrides: dict | None = None, seed: int = 0,
+        classification: str | None = None,
     ) -> None:
         self.vignette = vignette
         # IP-1120 — resolved once, here, so the UI-facing read path and every export path
@@ -291,8 +291,8 @@ class SessionManager:
         # determinism + import-guard stay intact. RLock so nested locked calls can't deadlock.
         self._lock = threading.RLock()
         self._clock_running = False
-        self._wall_anchor: Optional[float] = None   # epoch seconds (time.time())
-        self._sim_anchor: Optional[int] = None      # sim microseconds at the wall anchor
+        self._wall_anchor: float | None = None   # epoch seconds (time.time())
+        self._sim_anchor: int | None = None      # sim microseconds at the wall anchor
         self._rate = 1.0                             # sim seconds per wall second
         # Audit Jun 2026 §F2 — clock-lag watchdog. The 24/48-satellite "cap" is
         # not an engine limit; it was sized for typical White-Cell hardware.
@@ -300,7 +300,7 @@ class SessionManager:
         # enough that the wall clock outruns the sim repeatedly, the hardware
         # is insufficient for this scenario and White Cell needs to know.
         self._catch_up_lag_history: list[float] = []  # last few catch_up wall-cost samples (s)
-        self._clock_lag_warning: Optional[dict] = None  # surfaced by clock_state()
+        self._clock_lag_warning: dict | None = None  # surfaced by clock_state()
 
     # -- seat-to-role assignment (IP-1151, FR-4210) -----------------------------
     def assign_role(self, seat: str, asset_or_constellation: str, role: str) -> None:
@@ -323,7 +323,7 @@ class SessionManager:
     def _roles_needed_covers(self, asset) -> bool:
         return any(self._entry_covers(r.asset_or_constellation, asset) for r in self.vignette.roles_needed)
 
-    def role_scope_check(self, seat: Optional[str], order: Order) -> Optional[str]:
+    def role_scope_check(self, seat: str | None, order: Order) -> str | None:
         """Pure. A reason code if this operator ``seat`` may not send ``order``, else ``None``.
         Gate applies only to a ``command`` (bus/payload/defense verb) on a known asset that some
         ``roles_needed`` entry covers, and only when a seat is named."""
@@ -349,7 +349,7 @@ class SessionManager:
             return "role_scope_out_of_scope"
         return None
 
-    def role_scope_for(self, seat: Optional[str], cell: str = "white") -> dict:
+    def role_scope_for(self, seat: str | None, cell: str = "white") -> dict:
         """Read-only scope of one operator seat as seen from console seat ``cell``: the seat's
         binding, the role-gated assets, and which of those it is bound to. Fog: a Blue/Red caller
         sees only assets its own cell owns, and a binding that covers none of them is reported as
@@ -425,7 +425,7 @@ class SessionManager:
             while t <= self.horizon:
                 self.sim.schedule(t, "env_anomaly_check")
                 t += step
-        fired_at_from_t: Optional[set[str]] = None
+        fired_at_from_t: set[str] | None = None
         if not initial:
             fired_at_from_t = {
                 e.payload.get("inject_id") for e in self.sim.eventlog.entries
@@ -664,7 +664,7 @@ class SessionManager:
         self.ssn._counter = 0
 
     # -- intents ---------------------------------------------------------------
-    def issue_order(self, cell: str, order: Order, seat: Optional[str] = None) -> OrderAck:
+    def issue_order(self, cell: str, order: Order, seat: str | None = None) -> OrderAck:
         order.cell = cell
         refused = self.role_scope_check(seat, order)       # IP-1160 (FR-3520): before OrderSystem
         if refused:
@@ -672,7 +672,7 @@ class SessionManager:
         result = self.osys.issue(order)
         return self._order_ack(result)
 
-    def validate_order(self, cell: str, order: Order, seat: Optional[str] = None) -> OrderAck:
+    def validate_order(self, cell: str, order: Order, seat: str | None = None) -> OrderAck:
         """Dry-run an order for the UI: would it be accepted, with which window/path, or why not?
 
         Read-only (no scheduling, no registry, no bookings) so the console can pre-disable buttons
@@ -851,7 +851,7 @@ class SessionManager:
         """FR-5120 — the JSON view's read: every asset, as the form UI would also see it."""
         return {"assets": [a.model_dump() for a in self.world.assets.values()]}
 
-    def maneuver_ledger(self, cell: str, asset_id: str) -> Optional[list[dict]]:
+    def maneuver_ledger(self, cell: str, asset_id: str) -> list[dict] | None:
         """IP-1250 (FR-1320) — a derived, read-only per-asset manoeuvre ledger: no new persisted
         state, purely a filtered read of the existing `EventLog`. Excludes an execute-time
         re-validation failure (`applied=False`) — no delta-v was actually spent, so it belongs in
@@ -1015,7 +1015,7 @@ class SessionManager:
         One fog-filtered call the UI can make per tick instead of N per-asset window queries; reuses
         the same AccessProvider path as ``windows_ahead`` so the value matches the pass timeline.
         """
-        nxt: dict[str, Optional[int]] = {}
+        nxt: dict[str, int | None] = {}
         for aid, a in self.sim.world.assets.items():
             if a.orbit is None or not self._owns(cell, aid):
                 continue
@@ -1027,7 +1027,7 @@ class SessionManager:
     _RECOVERY_STEPS = ["establish_contact", "dump_telemetry", "clear_fault", "restore_loads",
                        "set_attitude", "enable_payload", "verify_nominal"]
 
-    def recovery_status(self, cell: str, asset_id: str) -> Optional[dict]:
+    def recovery_status(self, cell: str, asset_id: str) -> dict | None:
         """Safe-mode + recovery state for the UI recovery strip (fog: own assets only)."""
         if not self._owns(cell, asset_id):
             return None
@@ -1161,7 +1161,7 @@ class SessionManager:
         row = self._pending_row(handle)
         self._log_inject_admin(row, "cancel", row["effects"], row["at"])
 
-    def edit_inject(self, handle: str, effects: Optional[list] = None, at_sim_t: Optional[int] = None) -> None:
+    def edit_inject(self, handle: str, effects: list | None = None, at_sim_t: int | None = None) -> None:
         """FR-4450 — replace a pending inject's effects and/or (time injects only) fire time. The
         edited effects pass the IP-1063 whole-inject check; the edit is refused whole otherwise."""
         row = self._pending_row(handle)
@@ -1453,7 +1453,7 @@ class SessionManager:
                 out.append({"asset": "—", "text": f"political consequence: {cons.get('cause', '')} ({cons.get('severity', '')})"})
         return out
 
-    def fire_inject(self, inject, at_sim_t: Optional[int] = None) -> None:
+    def fire_inject(self, inject, at_sim_t: int | None = None) -> None:
         """Fire an inject immediately, or schedule it for ``at_sim_t`` (microseconds, abs sim time).
 
         ``inject`` may be a list of effects, a dict with ``{"effects": [...]}``, or an id string
@@ -1505,8 +1505,8 @@ class SessionManager:
     def get_scene(self, cell: str):
         return build_scene(self.sim.world, cell)
 
-    def get_ric_view(self, cell: str, origin: str, chase: Optional[str] = None,
-                     target: Optional[str] = None) -> dict:
+    def get_ric_view(self, cell: str, origin: str, chase: str | None = None,
+                     target: str | None = None) -> dict:
         """IP-1300 (FR-8210/FR-8220) — live RIC-frame view, placed beside ``get_scene``.
 
         Implementation Task 1 (verify-before-reuse): ``build_scene()`` filters strictly on
@@ -1578,9 +1578,9 @@ class SessionManager:
             points.reverse()
         return {"asset": asset_id, "param": param, "nominal": nominal, "points": points}
 
-    def telemetry_export(self, cell: str, asset_id: str, t1: Optional[int | str] = None,
-                         t2: Optional[int | str] = None,
-                         interval_s: Optional[float] = None) -> Optional[list[dict]]:
+    def telemetry_export(self, cell: str, asset_id: str, t1: int | str | None = None,
+                         t2: int | str | None = None,
+                         interval_s: float | None = None) -> list[dict] | None:
         """IP-1260 (FR-2320) — the requesting cell's telemetry for one asset over a sim-time span,
         as flat rows (one per sampled instant x parameter) for CSV export.
 
