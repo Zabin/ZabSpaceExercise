@@ -1,4 +1,4 @@
-"""Tests for the white-cell inject library (FW §11.D.19).
+"""Tests for the white-cell inject library (former future-work list §11.D.19).
 
 Covers:
   - InProcessSession.inject_library() loads and parses content/inject_library.yaml

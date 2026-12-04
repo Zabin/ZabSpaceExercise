@@ -1,6 +1,6 @@
 """Phase 0 guardrail: the engine must stay UI-agnostic, wall-clock-free, and global-RNG-free.
 
-These are the load-bearing invariants from ``CLAUDE.md``/``01-architecture-overview.md``. If any
+These are the load-bearing invariants from ``CLAUDE.md`` and GDS-03 §1-§4 (``docs/architecture/03-architecture.md``). If any
 of them break, deterministic replay and the future network seam break with them — so this test
 fails the build rather than letting the regression land.
 

@@ -1,6 +1,6 @@
 """Mock SSN: coverage matrix, hybrid turnaround, fog, determinism, custody-loop integration.
 
-Implements the acceptance bullets in `docs/SSN-DESIGN.md` §15. The engine's `AccessProvider`,
+Implements the acceptance bullets of the retired v1 SSN design note (§15; see GDS-03 §2.3, GDS-04 §1.13). The engine's `AccessProvider`,
 `Track`, and scheduler are reused — the SSN is a thin layer on top of them, so these tests are
 narrow on the request lifecycle and on observable end-state effects.
 """
