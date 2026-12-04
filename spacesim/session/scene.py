@@ -9,7 +9,6 @@ the (v1.1) 3D globe are both pure consumers of this; ground truth never reaches 
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 from pydantic import BaseModel, Field
 
@@ -25,7 +24,7 @@ class RenderAsset(BaseModel):
     lat_deg: float
     lon_deg: float
     alt_m: float
-    regime: Optional[str] = None
+    regime: str | None = None
     on_orbit: bool = True
     # User-added FW #1/#2 — ground track (sub-satellite path) over the next ~one orbit period.
     # Each entry: [lat_deg, lon_deg, alt_m]. Empty for ground assets.
@@ -33,13 +32,13 @@ class RenderAsset(BaseModel):
     # Classical Orbital Elements at the current scene time — surfaced so the UI can show
     # "Orbital elements" for a selected satellite without a second round-trip. None for
     # ground assets and TLE sources where Keplerian elements aren't held directly.
-    a_km: Optional[float] = None
-    e: Optional[float] = None
-    i_deg: Optional[float] = None
-    raan_deg: Optional[float] = None
-    argp_deg: Optional[float] = None
-    ta_deg: Optional[float] = None
-    period_min: Optional[float] = None
+    a_km: float | None = None
+    e: float | None = None
+    i_deg: float | None = None
+    raan_deg: float | None = None
+    argp_deg: float | None = None
+    ta_deg: float | None = None
+    period_min: float | None = None
 
 
 class RenderTrack(BaseModel):

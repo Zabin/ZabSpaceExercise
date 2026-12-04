@@ -16,7 +16,7 @@ validity check beyond face validity — ``DISCLOSURE`` states that once, and eve
 
 from __future__ import annotations
 
-from typing import Literal, Optional
+from typing import Literal
 
 import numpy as np
 
@@ -95,7 +95,7 @@ def score_window_discipline(mgr, cell: str) -> WindowTier:
     return "disciplined"
 
 
-def _position_km(orbit, t: int) -> Optional[np.ndarray]:
+def _position_km(orbit, t: int) -> np.ndarray | None:
     if orbit is None:
         return None
     r, _ = _PROP.rv(orbit, t)
