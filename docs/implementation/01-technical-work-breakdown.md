@@ -1296,6 +1296,20 @@ the integration review of the 40 unreviewed packages (`10`).
 
 **Not planned here.** The WCM-11 paraphrase of the disclosure in `docs/training/12-white-cell-manual.md` (training author; predates this package); the other C5 rows, each its own package.
 
+## Refactor packet C5: `BL-0454` (2026-12-04)
+
+**Input:** backlog `BL-0454` (Low), found by C3b (PR #117); project owner's "Yes to all" to authorizing the Low defect packages, 2026-12-04 (MSTR-006 §3).
+
+| Unit | Work | Seam | Package |
+|---|---|---|---|
+| 1 | `test_pass_capacity_limits_commands_per_window` asserts the cancelled order's key is absent from `_order_pass` (with a presence precondition); mutation check against `OrderSystem.cancel` | `tests/` only | IP-1097 |
+
+**Why one package.** One test, one hunk.
+
+**Why no production code.** The behaviour is already correct; the gap is that nothing checked it.
+
+**Not planned here.** Other test-gap rows (`BL-0463`'s allow-list entry is a separate cleanup); the other C5 rows, each its own package.
+
 ## Related
 
 [`00-master-build-plan.md`](00-master-build-plan.md) · [`packages/INDEX.md`](packages/INDEX.md) ·

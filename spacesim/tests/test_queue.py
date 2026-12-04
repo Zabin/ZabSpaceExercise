@@ -100,8 +100,9 @@ def test_pass_capacity_limits_commands_per_window():
         assert mgr.osys.orders[overflow.id].earliest_window != wins[0]
 
     # After cancelling one accepted order, the slot opens and the overflow window resets.
+    assert accepted[0].id in mgr.osys._order_pass     # booked while queued
     mgr.cancel_order("blue", accepted[0].id)
-    _ = (mgr.osys.orders[accepted[0].id].cell, wins[0][0])  # won't be in _order_pass anymore
+    assert accepted[0].id not in mgr.osys._order_pass  # cancel releases the per-order pass key
     # Pass booking decremented: capacity below MAX again.
     assert mgr.osys._pass_bookings.get(("ISR-EO-1", wins[0][0]), 0) == MAX_COMMANDS_PER_PASS - 1
 
