@@ -389,7 +389,7 @@
   names a player seat), and the four route dependencies `_finite_json_guard`,
   `_finite_json_guard_open`, `_inject_finite_guard`, `_playback_finite_guard` (404, then 403, then
   400); `create_app` calls it once per app and binds the same names; imports only `validation` from
-  `ui_web`) + `routes/` (empty package, for the route modules of later moves: each will expose `register(app, api, g)`, which defines its handlers with `@app.get/@app.post/...` inside it, called once by `create_app`; no `APIRouter` or `include_router`, because under the locked FastAPI an included router appears in `app.routes` as one `_IncludedRouter`, refactor plan §9.3 amendment) + `server.py` (FastAPI over the SessionAPI;
+  `ui_web`) + `routes/` (the route modules; each exposes `register(app, api, g)`, which defines its handlers with `@app.get/@app.post/...` inside it, called once by `create_app`; no `APIRouter` or `include_router`, because under the locked FastAPI an included router appears in `app.routes` as one `_IncludedRouter`, refactor plan §9.3 amendment): `routes/aar.py` (refactor A6 move 4: the fourteen AAR and ground-truth routes moved verbatim from `create_app`, the no-cell reads `/godview`, `/eventlog`, `/objectives` (`FR-6220`), `/aar`, `/aar/objectives`, `/aar/at`, `/aar/export.csv`, `/aar/export.json`, the five `/aar/playback/*` routes with `_playback_ack` (a playback seat refusal is a 403, `FR-7340`) and `/assessment`; registered where `/godview` was; imports only `guards` and `models` from `ui_web`) + `server.py` (FastAPI over the SessionAPI;
   `/scene`, `/telemetry`;
   **IP-1300 (FR-8210/FR-8220):** `GET /ric_view/{cell}?origin=&chase=&target=` — live RIC-frame
   view (+ CATS angle), 404 on an out-of-custody selection, rendered by `static/ricview.js`
@@ -400,10 +400,10 @@
   **IP-1250 (FR-1320):** `/maneuver_ledger/{cell}/{asset}` (+ `/export.csv`) — the per-asset
   manoeuvre ledger view/CSV export, fog-scoped identically to `/telemetry/{cell}/{asset}`;
   **IP-1280 (FR-7330):** `/aar/playback/{start,advance,state,viewpoint,speed}` — the variable-
-  speed AAR playback routes over `session/aar.py::PlaybackSession`;
+  speed AAR playback routes over `session/aar.py::PlaybackSession` (now in `routes/aar.py`);
   **IP-1270 (FR-3430/FR-3440):** `/gate/decide` + `/roe/change` — role-gated (checked inside
   `SessionManager`/`OrderSystem`) pending-order decision and live ROE-flag-change routes;
-  **IP-1072:** `_require_white` now also guards `save_vignette`/`creator/*`/`red_step`, and `_refuse_player_seat_on_create(cell)` refuses a creation request naming a player seat (absent seat allowed); **IP-1077 (FR-7340):** the five `aar/playback/*` routes take the query seat (`playback_seat_decision` in `session/inprocess.py`; White any viewpoint, a player only its own cell, Observer state-read only, no/unknown seat refused, all 403 before any state change);
+  **IP-1072:** `_require_white` now also guards `save_vignette`/`creator/*`/`red_step`, and `_refuse_player_seat_on_create(cell)` refuses a creation request naming a player seat (absent seat allowed); **IP-1077 (FR-7340):** the five `aar/playback/*` routes (in `routes/aar.py`) take the query seat (`playback_seat_decision` in `session/inprocess.py`; White any viewpoint, a player only its own cell, Observer state-read only, no/unknown seat refused, all 403 before any state change);
   **IP-1130:** `_reject_observer(cell)` guards every mutating route — re-derived from the live
   route table at implementation time, not merely IP-1130's own enumerated list, per that package's
   own Risks note — plus `/observer/view` + `/observer/designation`) + `static/`

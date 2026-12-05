@@ -48,11 +48,11 @@ most likely to be edited; the manual sections are every place that behavior is d
 | Activity timeline (Gantt) | `ui_web/static/app.js`, `session/scene.py`, `session/cells.py` (`activity_rows`, IP-1088) | WCM-6 | BLU-2 | RED-2 | FS-106 |
 | Coaching notes | `content/vignette.py` (`Vignette.coaching`) | WCM-6 | — | — | FS-106 |
 | Vignette tutorial step scripts (executable steps, both cells; deadlines stated in briefs) | `content/vignette.py` (`Vignette.tutorial`, `intro_brief`), `ui_web/static/app.js` (Tutorial panel), `tests/test_vignette_tutorials.py` (`_Learner`, `_script`) | — | — | — | FS-115 |
-| Objectives / deadlines | `content/vignette.py`, `server.py` `/objectives` | WCM-6 | BLU-10 | RED-9 | FS-106 |
+| Objectives / deadlines | `content/vignette.py`, `ui_web/routes/aar.py` `/objectives` | WCM-6 | BLU-10 | RED-9 | FS-106 |
 | TLE force-add | `engine/propagator.py`, `server.py` `/force/tle` | WCM-7 | — | — | FS-119 |
 | Red doctrine presets + `red_step` | `session/redai.py` | WCM-8 | — | RED-8 | FS-111 |
 | AAR replay / scrub / branch-compare | `session/aar.py` | WCM-9 | — | — | FS-107 |
-| AAR playback routes and seat rules (single shared cursor per session; no console control) | `session/inprocess.py` (`playback_seat_decision`), `server.py` (`/aar/playback/*`) | WCM-9 | — | — | FS-128 |
+| AAR playback routes and seat rules (single shared cursor per session; no console control) | `session/inprocess.py` (`playback_seat_decision`), `ui_web/routes/aar.py` (`/aar/playback/*`) | WCM-9 | — | — | FS-128 |
 | Save / resume (incl. refused load: `validate_save`, 366-day span cap) | `engine/simulation.py`, `session/manager.py` (`validate_save`), `server.py` `/save`, `/load_save` | WCM-10 | — | — | FS-110 |
 | White-only seat enforcement (403 without `?cell=white`; creation refusal; seat-aware palette time and inject entries; Load refusal keeps the session readout; Observer sends no dry-run; refusal messages on Load / Save as scenario / Creator) | `guards.py` (`_require_white`, `_refuse_player_seat_on_create`, `_reject_observer`), `app.js` (`PALETTE`, `reportControlError`, `showLoadFailure`, `saveAsScenario`, `previewOrder`, `drawRibbon`), `creator.js` | WCM-4, WCM-10 | — | — | FS-109, FS-113 |
 | Clock-lag watchdog | `session/manager.py` (`_record_catch_up_lag`) | WCM-10 | — | — | FS-109 |
