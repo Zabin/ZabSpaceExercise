@@ -141,7 +141,7 @@ The check refuses a vignette when:
 
 > **Sources:** `spacesim/content/vignette.py` (`load_vignette`, `validate_vignette`,
 > `VignetteValidationError`, `list_vignettes`) · `spacesim/session/inprocess.py` (`load_vignette`:
-> session built before any eviction or id use) · `spacesim/ui_web/server.py`
+> session built before any eviction or id use) · `spacesim/ui_web/validation.py`
 > (`_vignette_load_errors`: 400 `invalid_vignette` / 404) · `spacesim/ui_web/static/app.js`
 > (`loadSession`) · FR-5310–FR-5314 · NFR-1600
 
