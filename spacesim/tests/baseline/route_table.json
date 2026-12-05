@@ -1,0 +1,4191 @@
+{
+ "api_routes": [
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "ground_sites",
+   "operation_id": "ground_sites_api_ground_sites_get",
+   "params": [],
+   "path": "/api/ground_sites",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[dict]",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "list_sessions",
+   "operation_id": "list_sessions_api_sessions_get",
+   "params": [],
+   "path": "/api/sessions",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[dict]",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "sid",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "load",
+   "operation_id": "load_api_sessions_post",
+   "params": [
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "LoadRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "sid",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "create_draft",
+   "operation_id": "create_draft_api_sessions_draft_post",
+   "params": [
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "DraftRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/draft",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "sid",
+       "required": false
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "load_save",
+   "operation_id": "load_save_api_sessions_load_save_post",
+   "params": [
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "state",
+     "annotation": "dict",
+     "default": null,
+     "in": "body",
+     "name": "state",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/load_save",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "aar_report",
+   "operation_id": "aar_report_api_sessions__sid__aar_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar",
+   "response_class": "default(JSONResponse)",
+   "response_model": null,
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "aar_snapshot_at",
+   "operation_id": "aar_snapshot_at_api_sessions__sid__aar_at_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "seq",
+     "annotation": "int | None",
+     "default": "None",
+     "in": "query",
+     "name": "seq",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/at",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "aar_export_csv",
+   "operation_id": "aar_export_csv_api_sessions__sid__aar_export_csv_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/export.csv",
+   "response_class": "PlainTextResponse",
+   "response_model": "str",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "aar_export_json",
+   "operation_id": "aar_export_json_api_sessions__sid__aar_export_json_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/export.json",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "aar_objectives_at",
+   "operation_id": "aar_objectives_at_api_sessions__sid__aar_objectives_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "seq",
+     "annotation": "int | None",
+     "default": "None",
+     "in": "query",
+     "name": "seq",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/objectives",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_playback_finite_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_playback_finite_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "playback_advance",
+   "operation_id": "playback_advance_api_sessions__sid__aar_playback_advance_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "PlaybackAdvanceRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/playback/advance",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_playback_finite_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_playback_finite_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "playback_set_speed",
+   "operation_id": "playback_set_speed_api_sessions__sid__aar_playback_speed_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "PlaybackSpeedRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/playback/speed",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_playback_finite_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_playback_finite_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "playback_start",
+   "operation_id": "playback_start_api_sessions__sid__aar_playback_start_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "PlaybackStartRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/playback/start",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "playback_state",
+   "operation_id": "playback_state_api_sessions__sid__aar_playback_state_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/playback/state",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_playback_finite_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_playback_finite_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "playback_set_viewpoint",
+   "operation_id": "playback_set_viewpoint_api_sessions__sid__aar_playback_viewpoint_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "PlaybackViewpointRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/aar/playback/viewpoint",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "cell_activity",
+   "operation_id": "cell_activity_api_sessions__sid__activity__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "past_window_s",
+     "annotation": "int",
+     "default": "1800",
+     "in": "query",
+     "name": "past_window_s",
+     "required": false
+    },
+    {
+     "alias": "future_window_s",
+     "annotation": "int",
+     "default": "7200",
+     "in": "query",
+     "name": "future_window_s",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/activity/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "advance",
+   "operation_id": "advance_api_sessions__sid__advance_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "TimeRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/advance",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "alarms",
+   "operation_id": "alarms_api_sessions__sid__alarms__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/alarms/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "assessment_report",
+   "operation_id": "assessment_report_api_sessions__sid__assessment_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/assessment",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "session_brief",
+   "operation_id": "session_brief_api_sessions__sid__brief__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/brief/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "cancel_order",
+   "operation_id": "cancel_order_api_sessions__sid__cancel_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "CancelRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/cancel",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "get_clock",
+   "operation_id": "get_clock_api_sessions__sid__clock_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/clock",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "set_clock",
+   "operation_id": "set_clock_api_sessions__sid__clock_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "ClockRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/clock",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "coaching",
+   "operation_id": "coaching_api_sessions__sid__coaching__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/coaching/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[dict]",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "conjunctions",
+   "operation_id": "conjunctions_api_sessions__sid__conjunctions__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/conjunctions/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[dict]",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "controller_view",
+   "operation_id": "controller_view_api_sessions__sid__controller_view_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/controller_view",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "DELETE"
+   ],
+   "name": "creator_delete_asset",
+   "operation_id": "creator_delete_asset_api_sessions__sid__creator_asset__asset_id__delete",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "asset_id",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset_id",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/creator/asset/{asset_id}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "PATCH"
+   ],
+   "name": "creator_edit_asset",
+   "operation_id": "creator_edit_asset_api_sessions__sid__creator_asset__asset_id__patch",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "asset_id",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset_id",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "CreatorAssetPatchRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/creator/asset/{asset_id}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "creator_scene",
+   "operation_id": "creator_scene_api_sessions__sid__creator_scene_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/creator/scene",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "seats_declared",
+   "operation_id": "seats_declared_api_sessions__sid__creator_seats_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/creator/seats",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "declare_seats",
+   "operation_id": "declare_seats_api_sessions__sid__creator_seats_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "SeatDeclarationRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/creator/seats",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "creator_state",
+   "operation_id": "creator_state_api_sessions__sid__creator_state_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/creator/state",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "PUT"
+   ],
+   "name": "creator_set_state",
+   "operation_id": "creator_set_state_api_sessions__sid__creator_state_put",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "CreatorStateRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/creator/state",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "cyber_compute",
+   "operation_id": "cyber_compute_api_sessions__sid__cyber_compute_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "CyberComputeRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/cyber/compute",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "engage_compute",
+   "operation_id": "engage_compute_api_sessions__sid__engage_compute_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "EngageComputeRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/engage/compute",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "ephemeris_truth",
+   "operation_id": "ephemeris_truth_api_sessions__sid__ephemeris_truth_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "object_id",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "object_id",
+     "required": true
+    },
+    {
+     "alias": "reference_id",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "reference_id",
+     "required": true
+    },
+    {
+     "alias": "t1",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "t1",
+     "required": true
+    },
+    {
+     "alias": "t2",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "t2",
+     "required": true
+    },
+    {
+     "alias": "interval_s",
+     "annotation": "float | None",
+     "default": "None",
+     "in": "query",
+     "name": "interval_s",
+     "required": false
+    },
+    {
+     "alias": "format",
+     "annotation": "str",
+     "default": "'csv'",
+     "in": "query",
+     "name": "format",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/ephemeris/truth",
+   "response_class": "PlainTextResponse",
+   "response_model": "str",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "ephemeris_cell_observed",
+   "operation_id": "ephemeris_cell_observed_api_sessions__sid__ephemeris__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "object_id",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "object_id",
+     "required": true
+    },
+    {
+     "alias": "reference_id",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "reference_id",
+     "required": true
+    },
+    {
+     "alias": "t1",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "t1",
+     "required": true
+    },
+    {
+     "alias": "t2",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "t2",
+     "required": true
+    },
+    {
+     "alias": "interval_s",
+     "annotation": "float | None",
+     "default": "None",
+     "in": "query",
+     "name": "interval_s",
+     "required": false
+    },
+    {
+     "alias": "format",
+     "annotation": "str",
+     "default": "'csv'",
+     "in": "query",
+     "name": "format",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/ephemeris/{cell}",
+   "response_class": "PlainTextResponse",
+   "response_model": "str",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "get_eventlog",
+   "operation_id": "get_eventlog_api_sessions__sid__eventlog_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "since_seq",
+     "annotation": "int",
+     "default": "0",
+     "in": "query",
+     "name": "since_seq",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/eventlog",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "bulk_import",
+   "operation_id": "bulk_import_api_sessions__sid__force_bulk_import_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "BulkImportRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/force/bulk_import",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[dict]",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "add_ground_asset",
+   "operation_id": "add_ground_asset_api_sessions__sid__force_ground_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "GroundAssetRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/force/ground",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "add_tle",
+   "operation_id": "add_tle_api_sessions__sid__force_tle_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "TleRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/force/tle",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "decide_gated_order",
+   "operation_id": "decide_gated_order_api_sessions__sid__gate_decide_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "GateDecisionRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/gate/decide",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "get_godview",
+   "operation_id": "get_godview_api_sessions__sid__godview_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/godview",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "inject",
+   "operation_id": "inject_api_sessions__sid__inject_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "InjectRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/inject",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "inject_library_list",
+   "operation_id": "inject_library_list_api_sessions__sid__inject_library_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/inject_library",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "injects_list",
+   "operation_id": "injects_list_api_sessions__sid__injects_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/injects",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "injects_pending",
+   "operation_id": "injects_pending_api_sessions__sid__injects_pending_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/injects/pending",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_inject_finite_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_inject_finite_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "inject_cancel",
+   "operation_id": "inject_cancel_api_sessions__sid__injects__handle__cancel_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "handle",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "handle",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/injects/{handle}/cancel",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_inject_finite_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_inject_finite_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "inject_edit",
+   "operation_id": "inject_edit_api_sessions__sid__injects__handle__edit_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "handle",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "handle",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "InjectEditRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/injects/{handle}/edit",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "jam_compute",
+   "operation_id": "jam_compute_api_sessions__sid__jam_compute_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "JamComputeRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/jam/compute",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "maneuver_compute",
+   "operation_id": "maneuver_compute_api_sessions__sid__maneuver_compute_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "ManeuverComputeRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/maneuver/compute",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "maneuver_ledger",
+   "operation_id": "maneuver_ledger_api_sessions__sid__maneuver_ledger__cell___asset__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "asset",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/maneuver_ledger/{cell}/{asset}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[dict]",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "maneuver_ledger_export_csv",
+   "operation_id": "maneuver_ledger_export_csv_api_sessions__sid__maneuver_ledger__cell___asset__export_csv_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "asset",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/maneuver_ledger/{cell}/{asset}/export.csv",
+   "response_class": "PlainTextResponse",
+   "response_model": "str",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "next_contacts",
+   "operation_id": "next_contacts_api_sessions__sid__next_contacts__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/next_contacts/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "objectives",
+   "operation_id": "objectives_api_sessions__sid__objectives_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/objectives",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "observer_designation",
+   "operation_id": "observer_designation_api_sessions__sid__observer_designation_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/observer/designation",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "observer_view",
+   "operation_id": "observer_view_api_sessions__sid__observer_view_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/observer/view",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "set_observer_view",
+   "operation_id": "set_observer_view_api_sessions__sid__observer_view_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "ObserverViewRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/observer/view",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "issue_order",
+   "operation_id": "issue_order_api_sessions__sid__order_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "OrderRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/order",
+   "response_class": "default(JSONResponse)",
+   "response_model": "OrderAck",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "validate_order",
+   "operation_id": "validate_order_api_sessions__sid__order_validate_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "OrderRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/order/validate",
+   "response_class": "default(JSONResponse)",
+   "response_model": "OrderAck",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "list_orders",
+   "operation_id": "list_orders_api_sessions__sid__orders__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/orders/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "set_parameter",
+   "operation_id": "set_parameter_api_sessions__sid__param_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "ParamRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/param",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "preview_consequence",
+   "operation_id": "preview_consequence_api_sessions__sid__preview_consequence_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "OrderRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/preview/consequence",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "recovery_status",
+   "operation_id": "recovery_status_api_sessions__sid__recovery__cell___asset__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "asset",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/recovery/{cell}/{asset}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "begin_recovery",
+   "operation_id": "begin_recovery_api_sessions__sid__recovery__cell___asset__post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "asset",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "RecoveryRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/recovery/{cell}/{asset}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "red_step",
+   "operation_id": "red_step_api_sessions__sid__red_step_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/red_step",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[OrderAck]",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "rewind",
+   "operation_id": "rewind_api_sessions__sid__rewind_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "TimeRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/rewind",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "get_ric_view",
+   "operation_id": "get_ric_view_api_sessions__sid__ric_view__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "origin",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "origin",
+     "required": true
+    },
+    {
+     "alias": "chase",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "chase",
+     "required": false
+    },
+    {
+     "alias": "target",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "target",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/ric_view/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "issue_roe_change",
+   "operation_id": "issue_roe_change_api_sessions__sid__roe_change_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "RoeChangeRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/roe/change",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "assign_role",
+   "operation_id": "assign_role_api_sessions__sid__roles_assign_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "RoleAssignmentRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/roles/assign",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "role_scope",
+   "operation_id": "role_scope_api_sessions__sid__roles_scope_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "seat",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "seat",
+     "required": false
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/roles/scope",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "staffing_report",
+   "operation_id": "staffing_report_api_sessions__sid__roles_staffing_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/roles/staffing",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[dict]",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "save",
+   "operation_id": "save_api_sessions__sid__save_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/save",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "save_vignette",
+   "operation_id": "save_vignette_api_sessions__sid__save_vignette_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "SaveVignetteRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/save_vignette",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "get_scene",
+   "operation_id": "get_scene_api_sessions__sid__scene__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/scene/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "SceneView",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "sigint_compute",
+   "operation_id": "sigint_compute_api_sessions__sid__sigint_compute_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "req",
+     "annotation": "SigintComputeRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/sigint/compute",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "ssn_cancel",
+   "operation_id": "ssn_cancel_api_sessions__sid__ssn__cell__cancel_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "body",
+     "annotation": "SSNCancelBody",
+     "default": null,
+     "in": "body",
+     "name": "body",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/ssn/{cell}/cancel",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "ssn_coverage",
+   "operation_id": "ssn_coverage_api_sessions__sid__ssn__cell__coverage_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "regime",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "regime",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/ssn/{cell}/coverage",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard_open",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard_open"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "ssn_submit",
+   "operation_id": "ssn_submit_api_sessions__sid__ssn__cell__request_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "body",
+     "annotation": "SSNRequestBody",
+     "default": null,
+     "in": "body",
+     "name": "body",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/ssn/{cell}/request",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "ssn_list",
+   "operation_id": "ssn_list_api_sessions__sid__ssn__cell__requests_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/ssn/{cell}/requests",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "start",
+   "operation_id": "start_api_sessions__sid__start_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/start",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "step",
+   "operation_id": "step_api_sessions__sid__step_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "StepRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/step",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "telemetry",
+   "operation_id": "telemetry_api_sessions__sid__telemetry__cell___asset__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "asset",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/telemetry/{cell}/{asset}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "telemetry_export_csv",
+   "operation_id": "telemetry_export_csv_api_sessions__sid__telemetry__cell___asset__export_csv_get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "asset",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset",
+     "required": true
+    },
+    {
+     "alias": "t1",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "t1",
+     "required": false
+    },
+    {
+     "alias": "t2",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "t2",
+     "required": false
+    },
+    {
+     "alias": "interval_s",
+     "annotation": "float | None",
+     "default": "None",
+     "in": "query",
+     "name": "interval_s",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/telemetry/{cell}/{asset}/export.csv",
+   "response_class": "PlainTextResponse",
+   "response_model": "str",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "telemetry_series",
+   "operation_id": "telemetry_series_api_sessions__sid__telemetry__cell___asset___param__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "asset",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset",
+     "required": true
+    },
+    {
+     "alias": "param",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "param",
+     "required": true
+    },
+    {
+     "alias": "t0",
+     "annotation": "int | None",
+     "default": "None",
+     "in": "query",
+     "name": "t0",
+     "required": false
+    },
+    {
+     "alias": "t1",
+     "annotation": "int | None",
+     "default": "None",
+     "in": "query",
+     "name": "t1",
+     "required": false
+    },
+    {
+     "alias": "n",
+     "annotation": "int",
+     "default": "120",
+     "in": "query",
+     "name": "n",
+     "required": false
+    },
+    {
+     "alias": "nominal",
+     "annotation": "bool",
+     "default": "False",
+     "in": "query",
+     "name": "nominal",
+     "required": false
+    }
+   ],
+   "path": "/api/sessions/{sid}/telemetry/{cell}/{asset}/{param}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "get_tle",
+   "operation_id": "get_tle_api_sessions__sid__tle__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "object_id",
+     "annotation": "str",
+     "default": null,
+     "in": "query",
+     "name": "object_id",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/tle/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [
+    {
+     "guard": "_finite_json_guard",
+     "params": [
+      {
+       "alias": "sid",
+       "annotation": "str | None",
+       "default": null,
+       "in": "path",
+       "name": "sid",
+       "required": true
+      },
+      {
+       "alias": "cell",
+       "annotation": "str | None",
+       "default": "None",
+       "in": "query",
+       "name": "cell",
+       "required": false
+      }
+     ]
+    }
+   ],
+   "guards": [
+    "_finite_json_guard"
+   ],
+   "include_in_schema": true,
+   "methods": [
+    "POST"
+   ],
+   "name": "undo",
+   "operation_id": "undo_api_sessions__sid__undo_post",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str | None",
+     "default": "None",
+     "in": "query",
+     "name": "cell",
+     "required": false
+    },
+    {
+     "alias": "req",
+     "annotation": "UndoRequest",
+     "default": null,
+     "in": "body",
+     "name": "req",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/undo",
+   "response_class": "default(JSONResponse)",
+   "response_model": "Ack",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "get_view",
+   "operation_id": "get_view_api_sessions__sid__view__cell__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/view/{cell}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "CellView",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "windows_ahead",
+   "operation_id": "windows_ahead_api_sessions__sid__windows__cell___asset__get",
+   "params": [
+    {
+     "alias": "sid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "sid",
+     "required": true
+    },
+    {
+     "alias": "cell",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "cell",
+     "required": true
+    },
+    {
+     "alias": "asset",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "asset",
+     "required": true
+    }
+   ],
+   "path": "/api/sessions/{sid}/windows/{cell}/{asset}",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "list_vignettes",
+   "operation_id": "list_vignettes_api_vignettes_get",
+   "params": [],
+   "path": "/api/vignettes",
+   "response_class": "default(JSONResponse)",
+   "response_model": "list[dict]",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "vignette_source",
+   "operation_id": "vignette_source_api_vignettes__vid__source_get",
+   "params": [
+    {
+     "alias": "vid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "vid",
+     "required": true
+    }
+   ],
+   "path": "/api/vignettes/{vid}/source",
+   "response_class": "PlainTextResponse",
+   "response_model": "str",
+   "status_code": null
+  },
+  {
+   "guard_params": [],
+   "guards": [],
+   "include_in_schema": true,
+   "methods": [
+    "GET"
+   ],
+   "name": "vignette_tutorial",
+   "operation_id": "vignette_tutorial_api_vignettes__vid__tutorial_get",
+   "params": [
+    {
+     "alias": "vid",
+     "annotation": "str",
+     "default": null,
+     "in": "path",
+     "name": "vid",
+     "required": true
+    }
+   ],
+   "path": "/api/vignettes/{vid}/tutorial",
+   "response_class": "default(JSONResponse)",
+   "response_model": "dict",
+   "status_code": null
+  }
+ ],
+ "counts": {
+  "api_routes": 92,
+  "by_method": {
+   "DELETE": 1,
+   "GET": 50,
+   "PATCH": 1,
+   "POST": 39,
+   "PUT": 1
+  },
+  "entries": 97,
+  "mutating_routes": 42
+ },
+ "other_entries": [
+  {
+   "app": "StaticFiles",
+   "directory": "static",
+   "html": true,
+   "kind": "mount",
+   "name": "static",
+   "path": ""
+  },
+  {
+   "include_in_schema": false,
+   "kind": "Route",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "name": "swagger_ui_html",
+   "path": "/docs"
+  },
+  {
+   "include_in_schema": false,
+   "kind": "Route",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "name": "swagger_ui_redirect",
+   "path": "/docs/oauth2-redirect"
+  },
+  {
+   "include_in_schema": false,
+   "kind": "Route",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "name": "openapi",
+   "path": "/openapi.json"
+  },
+  {
+   "include_in_schema": false,
+   "kind": "Route",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "name": "redoc_html",
+   "path": "/redoc"
+  }
+ ]
+}
