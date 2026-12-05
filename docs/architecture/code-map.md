@@ -389,7 +389,7 @@
   names a player seat), and the four route dependencies `_finite_json_guard`,
   `_finite_json_guard_open`, `_inject_finite_guard`, `_playback_finite_guard` (404, then 403, then
   400); `create_app` calls it once per app and binds the same names; imports only `validation` from
-  `ui_web`) + `routes/` (empty package, for the routers of later moves) + `server.py` (FastAPI over the SessionAPI;
+  `ui_web`) + `routes/` (empty package, for the route modules of later moves: each will expose `register(app, api, g)`, which defines its handlers with `@app.get/@app.post/...` inside it, called once by `create_app`; no `APIRouter` or `include_router`, because under the locked FastAPI an included router appears in `app.routes` as one `_IncludedRouter`, refactor plan §9.3 amendment) + `server.py` (FastAPI over the SessionAPI;
   `/scene`, `/telemetry`;
   **IP-1300 (FR-8210/FR-8220):** `GET /ric_view/{cell}?origin=&chase=&target=` — live RIC-frame
   view (+ CATS angle), 404 on an out-of-custody selection, rendered by `static/ricview.js`
