@@ -59,7 +59,7 @@
 | C3l | Lint audit, read-only (no code changed): each of the last 46 ruff findings (13 rules) read in context and given a verdict in §12. 0 defects, 28 deliberate (BLE001 14, TRY004 7, B023 4, PLR0124, S102, S110), 18 style (RUF007 5, FURB192 4, PLW1510 4, RUF015 2, SIM115, RUF012, B017). No broad `except` in the engine among them. One defect found next to a finding: `_require_finite` raises `OverflowError` on a huge `int`, so White `/advance`, `/rewind` and `/undo` return 500 (`BL-0457`). Style packet C3m filed (`BL-0458`). Recommended end state: `ignore = ["TRY004"]`, 17 inline reasoned `noqa`, then one blocking `ruff check .` in CI (checked in a throwaway worktree: all checks pass, determinism and baseline green) | Done (PR #127) |
 | C3m | Lint fixes, the last 46 findings, as §12 dispositions them: 18 style rewrites by hand (RUF007 5 to `itertools.pairwise`, 3 of them in `engine/perturbations.py`, `engine/simulation.py` and `session/aar.py`; FURB192 4 to `min()`; PLW1510 4 `check=False`; RUF015 2 to `next(...)`; SIM115 `read_text`; RUF012 list to tuple; B017 narrowed to `FileNotFoundError`), each equivalent in ties, NaN, falsy values and evaluation order (itemised in the pull request); `test_inject_rewind_rearm.py:270` narrowed to `ValueError`; the redundant `ValueError` dropped from `inprocess.py:607`; 17 inline `# noqa: <code> — <reason>` (BLE001, B023, S102, S110, PLR0124), no per-file ignores; `ignore = ["TRY004"]` (ValueError is the refusal contract, mapped to 400). The only engine changes are the two `pairwise` rewrites. `BL-0457` not touched. CI: the report-only step and the enforced-codes grep step replaced by one blocking plain `ruff check .` (the report-only step no longer adds value: it would print nothing); `extend-select` comment cleaned, enabled rule set unchanged except TRY004 now ignored. `ruff check .`: 46 to 0. **C3 is complete.** Collected tests unchanged (2322); determinism, import guard, baseline (JSON unchanged) and the suite green | Done (PR #128) |
 | C4 | Comment corrections, comments and docstrings only (behaviour-preserving): 49 files (41 `.py`, 8 `.js`/`.css`/`.html`/`.svg`/`.yaml`). Pre-split basenames repointed to their GDS successors by §8.1 (`03-simulation-engine.md` to GDS-03 §2.1 or GDS-07 §3/§6, `04-data-model.md` to GDS-04 §1.x or GDS-07 §2, `05-cell-interfaces.md` and `10-sda-3d-viewer.md` to GDS-08, `07-api-and-networking.md` to GDS-09, `12-safe-mode-loop.md` to GDS-05 `FR-B5`, §16.9 to GDS-08 §6, `SSN-DESIGN.md` to GDS-03 §2.3 and GDS-04 §1.13); the `13-operator-command-catalog.md` citations now say the catalog is `engine/buscommands.py`; the retired domain-document citations in `session/assessment.py` and `tools/research_batch.py` repointed per §11 (FS-201, IP-2010, ADR-0032, GDS-06 NFR-3); `build-spec/04` M6 and M8 and the safe-mode §6 formulas, which have no verified successor, now name the retired source generically; every `FUTURE-WORK §n` and `FW §n` comment now reads `former future-work list §n`; the retired root decision log and the `docs/AUDIT-2026-06-*.md` paths corrected (the latter to `docs/reviews/`). Untouched by design: the `DISCLOSURE` string in `session/assessment.py` (`BL-0453`), two runtime tooltip strings in `app.js`. Proof: all 41 changed `.py` files have an identical `ast.dump` before and after with docstrings stripped; 58 docstrings changed and are listed in the pull request. `ruff check .`, the five gates and `pytest -m "not browser"` (2275 passed, 5 skipped) green; collected tests 2322 unchanged; baseline JSON unchanged | Done (PR #129) |
-| A5c | Split plan for `ui_web/server.py` (§9.3): inventory of the 92 API routes (42 mutating), the eight seat and session closures and how each seat rule is applied; twelve target modules (`validation.py`, `models.py`, `guards.py`, nine routers under `routes/`) built by per-app factories so every handler moves byte-identical; nine handler rules; eleven ordered moves with tier and check; four pins to add first (route table, order, OpenAPI, seat matrix); do-not-move list, risks and eight findings (F1 fog filter in the `conjunctions` route, F2 engine import, F5 GDS-09 one route short, F7 B6 order rule amended). `app.js` (A5d) not planned yet. No code changed | Done (this pull request) |
+| A5c | Split plan for `ui_web/server.py` (§9.3): inventory of the 92 API routes (42 mutating), the eight seat and session closures and how each seat rule is applied; twelve target modules (`validation.py`, `models.py`, `guards.py`, nine route modules under `routes/`) each exposing a per-app function so every handler moves byte-identical (the function is `register(app, api, g)`, not a router factory: see the A6 plan amendment row); nine handler rules; eleven ordered moves with tier and check; four pins to add first (route table, order, OpenAPI, seat matrix); do-not-move list, risks and eight findings (F1 fog filter in the `conjunctions` route, F2 engine import, F5 GDS-09 one route short, F7 B6 order rule amended). `app.js` (A5d) not planned yet. No code changed | Done (this pull request) |
 | A5d | Split plan for `static/app.js` (§9.4): inventory of its 198 globals and 25 load-time statements, how the nine classic scripts share one global scope, the seat and polling contract; classic scripts kept (ES modules rejected: hidden globals, deferred order), eleven declaration-only modules before `app.js`, which keeps every listener in order; ten rules; twelve ordered moves with tier and check, an inventory-diff script and five pins first (globals, listener order, seats and requests, pop-outs, click paths); do-not-move list, risks and eleven findings (F1 jam footprint never drawn, F2 Creator 2D preview, F3 White and Observer viewers, F4 ground truth in a player tab, F10 cache headers, F11 B7 amended). No code changed | Done (this pull request) |
 | C5 (`BL-0457`) | `IP-1095`, test first: `SessionManager._require_finite` treats every `int` as finite, so a time target or undo count too large for a float reaches the existing span or count refusal (400) instead of `OverflowError` (500) on White `/advance`, `/rewind`, `/undo`. One expression in `session/manager.py`; 31 tests in `test_huge_integer_time_controls.py`; baseline byte-identical. `VERIFIED` (VR-1095) | Done (PR #134) |
 | C5 (`BL-0453`) | `IP-1096`, test first: the competency report's `DISCLOSURE` string in `session/assessment.py` cites FS-201 "Validity checks" and GDS-05 `FR-A1` instead of the retired validation and assessment domain documents (§11.6 finding 5); every other word unchanged. One string constant; 4 tests in `test_assessment_disclosure.py`; baseline byte-identical. `VERIFIED` (VR-1096) | Done (PR #135) |
@@ -69,6 +69,7 @@
 | A6 `server.py` move 1 | §9.3.4 move 1: `spacesim/ui_web/validation.py` holds lines 38–118 and 395–411 of `server.py` verbatim (`_ID_RE`, `_validate_id`, `_SEAT_RE`, `_validate_seat`, `_first_nonfinite`, `_NUMBER_ONLY`, `_body_problem`, `_body_refusal`, `_refuse_nonfinite`, `_vignette_load_errors` with its local import), in the same order, comments included, under a new module docstring and its own imports; `server.py` imports the five names it uses under the same names and drops `math`, `re` and `contextmanager` (1,276 to 1,179 lines). Scratchpad check: `ast.dump`, source text and `inspect.getsource` of each moved name identical, the rest of `server.py` `ast`-identical. `validation.py` imports nothing from `ui_web`; both modules import first in a fresh interpreter. Pins and both baseline files unchanged (P5 needed no update: it ignores `ui_web`-internal imports); no test changed. Code map updated; the four citations of `_vignette_load_errors` by symbol (training `06`, `09` and `15` Sources, the RTM `FR-5310` code cell) repointed to `validation.py`, since `test_training_sources.py` resolves footer symbols per file (file-level `server.py` citations left, §9.3.6 risk 7) | Done (this pull request) |
 | A6 `server.py` move 2 | §9.3.4 move 2: `spacesim/ui_web/models.py` holds the 34 request models of `server.py` (`LoadRequest` … `SeatDeclarationRequest`, lines 43–314 at `e3cf5bd`, the `# -- request bodies` comment included) verbatim, in the same order, under a new module docstring and the imports the annotations and validators need (`Any`, `Literal`, `BaseModel`, `field_validator`, `_validate_id`, `_validate_seat`; `from __future__ import annotations` kept, so pydantic resolves them from `models.py`); `server.py` imports the 34 names under the same names and drops `typing`, `pydantic` and `_validate_id` (1,179 to 938 lines). Scratchpad check: `ast.dump`, source text and `inspect.getsource` of each class identical; JSON schema, field order, annotations, defaults and validators identical at runtime; `server.py` binds the same class objects; no class left in `server.py`, nothing else in `models.py`; the rest of `server.py` `ast`-identical. `models.py` imports only `validation` from `ui_web`; all three modules import first in a fresh interpreter. Pins and both baseline files unchanged (OpenAPI component names unchanged; `__module__` is not in the document; P5 needed no update); no test changed. Code map updated; the RTM `FR-3510`/`FR-3520` code cells repointed for `OrderRequest.seat`. Left: ADS-3500 Decision Log row 1 names `OrderRequest` in `server.py` (a decision record) | Done (this pull request) |
 | A6 `server.py` move 3 | §9.3.4 move 3: `spacesim/ui_web/guards.py` holds the eight closures of `create_app` (`_require`, `_reject_observer`, `_require_white`, `_finite_json_guard`, `_finite_json_guard_open`, `_inject_finite_guard`, `_playback_finite_guard`, `_refuse_player_seat_on_create`; lines 79–163 at `1f449b8`) verbatim, same names, signatures, order and indentation, inside `make_guards(api) -> Guards` (a frozen dataclass whose fields drop the underscore, §9.3.3 rule 2); `routes/__init__.py` added empty. `create_app` replaces the block with `g = make_guards(api)` and four lines binding the same eight names, so every route body and `Depends(...)` is unchanged; `server.py` drops `json`, `Request`, `PlaybackSession`, `playback_seat_decision`, `_body_refusal`, `_refuse_nonfinite` (938 to 854 lines). Scratchpad check: each guard's `ast.dump` and source text identical (only the enclosing function changed: `create_app.<locals>` to `make_guards.<locals>`, same free variables, `api` cell is the injected session); the rest of `create_app` and of `server.py` `ast`-identical; two apps share no guard object. `guards.py` imports only `validation` from `ui_web`; every module imports first in a fresh interpreter. Pins and both baseline files unchanged (P4 seat matrix and P5 unchanged); no test changed. 17 mutations of `guards.py` in a scratch worktree (White check dropped, Observer refusal dropped, 404/403 and 403/400 swapped, closures over another `api`, a renamed guard, a changed signature, and more): 16 failed the pins or the move's tests; one survived (`_playback_finite_guard` reading `_playback_current` from another session: no test sends a bad playback body from a player seat while a playback runs at that seat's viewpoint), a test gap for the owner; production byte-identical. Code map updated; guard-name citations (training `08`, `09a`, `10`, `12d`, `15`, RTM `FR-4320` package cell) repointed to `guards.py` | Done (this pull request) |
+| A6 plan amendment | §9.3 amended (records only, no code, no test): the plan assumed `APIRouter` plus `include_router` copies each route into `app.routes`; under the locked `fastapi==0.162.0` / `starlette==1.10.0` it adds one internal `_IncludedRouter` entry instead (the move-4 attempt: 97 entries became 84; move 0's route-table pins, P1 and P4 and `test_white_control_nonfinite.py`'s walk, then fail with `AttributeError: '_IncludedRouter' object has no attribute 'path'` and counts 38 vs 42, 70 vs 84, while P3 OpenAPI stayed byte-identical and behaviour was unchanged). Owner decision (option c; the standing rule forbids changing test logic, which excludes making the pins router-aware): each `routes/<name>.py` exposes `register(app, api, g)`, with the handlers moved verbatim under their `@app.get/@app.post/...` decorators, defined inside `register`, and `create_app` calls it where the module's first route was. Changed: §9.3.2, §9.3.3 rules 1, 3, 5, 6, 7, 8, §9.3.4 (intro, source check, new route-entry check, registration notes), §9.3.6 risks 2 and 5, this row's A5c entry, code map. Experiment output in the PR and the journal | Done (this pull request) |
 | 4c, 4e, 4f, 5, 6, 7 | See the packets below | Paused |
 
 ## 3. Rules for every session, whatever its tier
@@ -845,6 +846,24 @@ package with its own tests.
 
 ### 9.3 `ui_web/server.py` (1,276 lines)
 
+> **Amendment, 2026-12-05 (owner decision, option c): `register(app, api, g)`, not `APIRouter`.**
+> This section first planned one `build_router(api, g) -> APIRouter` per route module, joined with
+> `app.include_router(...)`, on the belief that `include_router` copies each route into `app.routes`.
+> It does not, under the locked `fastapi==0.162.0` / `starlette==1.10.0`. A scratch app
+> (`include_router` of a router holding `/b` and `/c`, between `/a` and `/d`) lists
+> `[Route /openapi.json, Route /docs, Route /docs/oauth2-redirect, Route /redoc, APIRoute /a,
+> _IncludedRouter, APIRoute /d]`: the router's routes are not in `app.routes`; one `_IncludedRouter`
+> (no `.path`) stands for all of them, though `app.openapi()` still lists `/a /b /c /d`. The move-4
+> attempt on the real app went from 97 entries to 84 (78 API routes, the `_IncludedRouter`, the
+> mount), and move 0's pins, which walk `app.routes`, could no longer see the moved routes (P1, P4
+> and `test_white_control_nonfinite.py`: `AttributeError`, counts 38 vs 42 and 70 vs 84), although P3
+> OpenAPI was byte-identical and behaviour unchanged. The owner's standing rule forbids changing test
+> logic, so the pins cannot be made router-aware; the plan changes instead. The same scratch app
+> with a module-level `register(app, api, g)` that defines `@app.get("/b")` and `@app.post("/c")`
+> inside it lists `APIRoute /a, /b, /c, /d` flat: the same entries a handler defined in
+> `create_app` gives, with the same OpenAPI. Rules 1, 3, 5, 6, 7, 8, the move checks and risks 2 and 5
+> below are amended accordingly; nothing else in the plan changes.
+
 #### 9.3.1 Responsibility inventory
 
 `server.py` is one module-level prelude and one factory. **92 API routes** (50 `GET`, 42 mutating:
@@ -929,14 +948,15 @@ route, reading `mgr.world` through the private `api._locked_read` (§9.3.6 F1).
 
 #### 9.3.2 Target modules
 
-All new files are under `spacesim/ui_web/`; the routers are a package, `routes/` (with an
-`__init__.py`, so `include = ["spacesim*"]` packages it).
+All new files are under `spacesim/ui_web/`; the route modules are a package, `routes/` (with an
+`__init__.py`, so `include = ["spacesim*"]` packages it). Each route module has one public
+function, `register(app: FastAPI, api: InProcessSession, g: Guards) -> None` (rule 1).
 
 | Module | Moves in | One-line responsibility |
 |---|---|---|
 | `validation.py` | Lines 38–118 and 395–411 whole | Request-input policy: id and seat charsets, the non-finite body check, the vignette-load error mapping. |
 | `models.py` | Lines 121–392 whole (34 classes) | Request bodies and their validators. |
-| `guards.py` | The eight closures of lines 418–502, as `make_guards(api) -> Guards` | The seat and session rules (404, 403, 400) every router applies. |
+| `guards.py` | The eight closures of lines 418–502, as `make_guards(api) -> Guards` | The seat and session rules (404, 403, 400) every route module applies. |
 | `routes/lifecycle.py` | §9.3.1 table | Vignette catalogue, session creation, parameters, start, save and load. |
 | `routes/time.py` | " | White time control and the Red doctrine step. |
 | `routes/facilitation.py` | " | White facilitation: injects and the pending queue, ROE, gates, roles, Observer designation, controller view. |
@@ -949,8 +969,8 @@ All new files are under `spacesim/ui_web/`; the routers are a package, `routes/`
 
 **Stays in `server.py`** (about 45 lines): the module docstring, `STATIC_DIR`, and `create_app`
 with its signature, `api = api or InProcessSession()`, the `FastAPI(title=…)` line, one
-`g = make_guards(api)`, nine `app.include_router(<module>.build_router(api, g))` calls, the static
-mount after them, `app.state.api = api`, and `app = create_app()`. `uvicorn
+`g = make_guards(api)`, nine `<module>.register(app, api, g)` calls (no `APIRouter`, no
+`include_router`), the static mount after them, `app.state.api = api`, and `app = create_app()`. `uvicorn
 spacesim.ui_web.server:app`, `python3 -m spacesim.ui_web` and every existing import keep working
 unchanged. Models and helpers are **not** re-exported: no file imports them from `server.py`, and an
 unused re-export would trip `F401`.
@@ -962,13 +982,15 @@ with time control, as GDS-09 places it.
 
 #### 9.3.3 Handler and dependency rules
 
-1. **Router factories, not shared state.** Each router module has one function,
-   `build_router(api: InProcessSession, g: Guards) -> APIRouter`. Its first line binds the guard
-   names the bodies use (`_require, _require_white = g.require, g.require_white`, …), then the
-   handlers are defined inside it exactly as they are inside `create_app` today. Both are one
-   indentation level deep, so **every moved handler is byte-identical** except `@app.` becoming
-   `@router.` in its decorator. No module-level `api`, no `request.app.state.api` dependency, no
-   global registry: tests build several apps with different sessions.
+1. **Per-app `register` functions, not shared state.** Each route module has one function,
+   `register(app: FastAPI, api: InProcessSession, g: Guards) -> None`. Its first line binds the
+   guard names the bodies use (`_require, _require_white = g.require, g.require_white`, …), then the
+   handlers are defined inside it exactly as they are inside `create_app` today, under the same
+   `@app.get(...)`, `@app.post(...)` … decorators. Both are one indentation level deep, so **every
+   moved handler is byte-identical, decorator included**; the only difference is the enclosing
+   function (`create_app` becomes `register`). No `APIRouter`, no `include_router` (amendment
+   note), no module-level `api`, no `request.app.state.api` dependency, no global registry: tests
+   build several apps with different sessions.
 2. **Guards keep their identity.** `make_guards(api)` defines the eight closures with the same
    `def` names and signatures (`request, sid=None, cell=None`; the guards' parameters are part of
    each route's OpenAPI parameters) and returns them in a frozen dataclass `Guards` whose fields drop
@@ -976,35 +998,44 @@ with time control, as GDS-09 places it.
    One `make_guards` call per app, so every route of an app shares the same guard objects.
    `_playback_ack` is not a guard; it moves into `routes/aar.py`'s factory.
 3. **Guards stay where they are attached.** Each route keeps `dependencies=[Depends(<guard>)]` on
-   its own decorator, in the same position. **No** router-level `dependencies=`, `prefix=`, `tags=`,
-   `responses=` or `default_response_class=`: each changes the dependant list, the answer order,
-   the paths or the OpenAPI document. Paths are written in full, as now.
+   its own decorator, in the same position. There is no router, so no router-level
+   `dependencies=`, `prefix=`, `tags=`, `responses=` or `default_response_class=` exists to add (each
+   would change the dependant list, the answer order, the paths or the OpenAPI document); none may
+   be introduced on `app` either. Paths are written in full, as now.
 4. **Seat checks and fog stay at the seam.** Every handler body moves verbatim, so each still calls
    the same `api` method with the same `cell` or `seat`; filtering stays in `InProcessSession`,
    `SessionManager` and `CellController`. No check moves into the browser, none moves out of a body
    into a guard or back, and the repeated `_require(sid); _require_white(cell)` lines stay (they are
    defence in depth, not dead code). The one route that filters in the server (`conjunctions`) moves
    verbatim too; relocating that filter is a separate package (F1).
-5. **Order where matching depends on it.** Only two pairs of routes can match the same URL:
-   `telemetry/{cell}/{asset}/export.csv` before `…/{param}`, and `ephemeris/truth` before
-   `ephemeris/{cell}`. Each pair stays in one module, in that order, and the static mount stays the
-   last entry of `app.routes`. Global route order otherwise changes with each move (routers are
-   included at the end of `create_app`, just above the mount, in move order); it decides nothing,
-   and the pin compares a sorted table.
+5. **Order where matching depends on it; composition by call position.** Only two pairs of routes
+   can match the same URL: `telemetry/{cell}/{asset}/export.csv` before `…/{param}`, and
+   `ephemeris/truth` before `ephemeris/{cell}`. Each pair lives in one module (`routes/telemetry.py`,
+   `routes/exports.py`) and its handlers keep their source order inside `register`, so the order of
+   the pair is the order in that function. `create_app` composes by call: each move deletes the
+   module's handlers from `create_app` and puts one `register(app, api, g)` call **at the position
+   of the first handler it removed**. Handlers of one module that were interleaved with others
+   (the §9.3.1 line ranges) are all registered together, in their original relative order, at that
+   one point; routes still in `create_app` keep their order around it. Because no pair spans two
+   modules, the order of the `register` calls among modules decides nothing, and global route order
+   otherwise changes with each move; the pin compares a sorted table (P1) and P2 checks the pairs.
+   The static mount stays the last entry of `app.routes`. A route module's `register` call may
+   never be placed after the static mount, and may not be conditional.
 6. **Annotations resolve from the router module's globals.** With `from __future__ import
    annotations`, FastAPI resolves `req: OrderRequest`, `-> Ack`, `-> list[OrderAck]`, `-> CellView`
-   and `-> SceneView` through the endpoint's `__globals__`, which is the router module. Every name
-   used in a handler annotation must be a **module-level runtime import** in that router, never under
-   `TYPE_CHECKING` and never inside `build_router`. (`Query`, `Depends`, `PlainTextResponse` are
+   and `-> SceneView` through the endpoint's `__globals__`, which is the route module. Every name
+   used in a handler annotation must be a **module-level runtime import** in that route module, never under
+   `TYPE_CHECKING` and never inside `register`. (`Query`, `Depends`, `PlainTextResponse` are
    evaluated at definition time and must be imported too.)
 7. **Imports.** Leaves first: `validation.py` imports nothing from `ui_web`; `models.py` imports
-   `validation`; `guards.py` imports `validation` and the session types; each router imports
-   `models`, `validation`, `guards` (type only) and the session or engine names its bodies use. **No
-   new module imports `spacesim.ui_web.server`.** Function-local imports stay in their functions
+   `validation`; `guards.py` imports `validation` and the session types; each route module imports
+   `models`, `validation`, `guards` (type only), `FastAPI` (type only, for `register`'s signature)
+   and the session or engine names its bodies use. **No new module imports
+   `spacesim.ui_web.server`.** Function-local imports stay in their functions
    (`load_vignette`, `load_ground_sites`, `VignetteValidationError`, `export_csv`, `csv`, `io`).
    The `Order` import moves to `routes/orders.py` as it is (F2).
-8. **Nothing runs at import** except what runs now: `server.py`'s `app = create_app()`. Router,
-   guard and model modules define things only.
+8. **Nothing runs at import** except what runs now: `server.py`'s `app = create_app()`. Route,
+   guard and model modules define things only (`register` is called by `create_app`, not at import).
 9. **Bodies move verbatim,** comments and docstrings included: docstrings are the OpenAPI
    `description`, and error strings are asserted by tests. Package-history comments move with their
    code (the §9.1.6 ruling). Each move adds its module to `docs/architecture/code-map.md` in the same
@@ -1016,8 +1047,11 @@ One move per pull request. **Every move** runs the whole suite, including the 42
 console tests (CI runs them; a session without Chromium says so in the PR), and: the route-table
 and OpenAPI pins (§9.3.5) are byte-identical (`git diff --exit-code spacesim/tests/baseline/`); the
 behaviour baseline is byte-identical; `test_determinism.py` and `test_import_guard.py` pass; no test
-file is in the diff; for every moved function, `inspect.getsource` before and after differs only in
-`@app.` → `@router.` (module-level helpers and models: identical); `python3 -I -c "import
+file is in the diff; for every moved handler, `inspect.getsource` before and after is identical, decorator
+included, and the only difference is the enclosing function (`create_app` → `register`; module-level
+helpers and models: identical); the live `app.routes` still has **97 entries**, every one an
+`APIRoute`, a `Route` or the `Mount` (no `_IncludedRouter`), and the route-table pins and
+`test_white_control_nonfinite.py` count the same 92 / 42 routes as before the move; `python3 -I -c "import
 spacesim.ui_web.server"` succeeds as the first import of a fresh interpreter, and so does each new
 module (the cycle check); `ruff check .` is clean; and the console is driven once with the
 `run-spacesim` skill (`uvicorn spacesim.ui_web.server:app`: load a vignette, start, a Blue order, a
@@ -1037,6 +1071,13 @@ Tier A can do it against these checks; a fresh Opus session verifies (§10).
 | 8 | `routes/orders.py` | Observer refusal by body and by path; the `Order` construction; the role-scope `seat` hand-off | `test_observer.py`, `test_role_scope_enforcement.py`, `test_order_param_hardening.py`, `test_jam_delivery_paths.py`, `test_observe_order_remediation.py` (the three that use the module-level `app`), `test_gated_order_resume.py`, `test_web.py` | Opus-safe |
 | 9 | `routes/facilitation.py` | White-only facilitation, the inject-queue 403 wording, `controller_view`'s in-body 403, `roles/scope`'s 422/403 | `test_white_only_controls.py`, `test_pending_inject_queue.py` (27), `test_controller_view.py` (10), `test_role_scope_enforcement.py`, `test_observer.py`, `test_session_setup.py` (13) | Opus-safe |
 | 10 | `routes/time.py` and `routes/lifecycle.py`; `create_app` is then composition only | Clock refusals (400 with the reason); creation's seat asymmetry; `load_save`'s 400 for an unusable save | `test_white_control_correctness.py`, `test_time_advance_bound.py`, `test_undo_clock_floor.py`, `test_clock_lag_watchdog.py`, `test_save_load_robustness.py` (57), `test_save_format_gate.py`, `test_vignette_load_validation.py`, `test_session_setup.py` | Opus-safe |
+
+**Registration position (moves 4 to 10).** Each move removes one module's handlers from
+`create_app` and adds one `<module>.register(app, api, g)` call at the place of the first handler
+removed (§9.3.3 rule 5), with the module import at the top of `server.py` (`g` is already bound). Move 5 moves two modules (`telemetry`, `exports`):
+two calls, each at its own first handler; the two overlap pairs sit one in each, so neither call
+can reorder a pair. Move 10 (`time`, `lifecycle`) leaves `create_app` as composition only, and
+the last call stays above the static mount.
 
 Every move is mechanical against the pins: no body changes, and the pins see every route's
 path, method, name, guards, parameters, models and seat answers. Move 3 is the only one that
@@ -1074,16 +1115,23 @@ P3 (FastAPI renders them); that packet re-blesses them and says why.
 
 **Risks.** (1) A closure that captures a module-level `api` or reads `app.state.api` at import
 would share sessions between apps; P4's identity check and the 15 `create_app(api)` sites catch it.
-(2) A name imported under `TYPE_CHECKING` or inside `build_router` breaks annotation resolution:
-FastAPI then fails at include time or treats a body as a query parameter; P1 and P3 catch it.
+(2) A name imported under `TYPE_CHECKING` or inside `register` breaks annotation resolution:
+FastAPI then fails at definition time or treats a body as a query parameter; P1 and P3 catch it.
 (3) Router-level options silently reorder dependencies or change the schema (rule 3). (4) An import
-cycle if a router imports `server`. (5) `include_router` copies each route; nothing may keep a
-reference to the router's own route objects. (6) Defect packages that touch `server.py` (`BL-0436`,
+cycle if a route module imports `server`. (5) **`include_router` does not copy routes (verified,
+2026-12-05).** Under `fastapi==0.162.0` / `starlette==1.10.0` it adds one `_IncludedRouter` entry
+(no `.path`) to `app.routes`, so move 0's pins and any test that walks the table cannot see the
+included routes (97 entries became 84 in the move-4 attempt). The plan therefore uses no
+`APIRouter`: `register(app, api, g)` defines each handler with `@app.<method>(...)` directly, which
+adds one `APIRoute` per route to `app.routes` exactly as `create_app` does today. Nothing may
+introduce `APIRouter` or `include_router`; a dependency refresh (NFR-1510) that changes how
+`app.add_api_route` or the decorators register routes is caught by P1, P2 and the entry-count check
+of §9.3.4. (6) Defect packages that touch `server.py` (`BL-0436`,
 `BL-0439`, `BL-0441` and `BL-0442`, which add a host check, middleware or limits to `create_app`)
 should not land between moves 3 and 10; the one-PR rule serialises them, and the owner picks
 before or after the split. (7) Documents that cite `ui_web/server.py` stay true at file level only;
 no move edits them except `code-map.md`; a later documentation pass (`08-training-manual-authoring`
-for training Sources, `04` for the RTM) may repoint them to the router files.
+for training Sources, `04` for the RTM) may repoint them to the route files.
 
 **Findings** (not resolved here; each is its own package or a documentation fix if the owner wants
 it):
