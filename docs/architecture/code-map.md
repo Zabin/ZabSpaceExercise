@@ -339,8 +339,9 @@
   `{"entries": [...]}` log as well as a bare list.
   `IP-1103` (FR-7230): `MAX_SAVE_SPAN_US` and `_check_final_time_span` refuse a save whose `final_time`
   is more than 366 days past its start.
-- **`IP-1082` (NFR-1600, FR-4330, FR-7330) on `server.py` / `manager.py` / `aar.py`:** `ui_web/server.py`
-  `_refuse_nonfinite`/`_first_nonfinite` are the one place the non-finite policy lives; every
+- **`IP-1082` (NFR-1600, FR-4330, FR-7330) on `server.py` / `manager.py` / `aar.py`:** `ui_web/validation.py`
+  `_refuse_nonfinite`/`_first_nonfinite` (moved from `server.py`, refactor A6 move 1) are the one
+  place the non-finite policy lives; every
   mutating route in the live route table carries a shared guard (`_finite_json_guard` on White controls:
   404, then 403, then the check; `_inject_finite_guard` on pending-inject edit/cancel; `_finite_json_guard_open`
   on the rest; `_playback_finite_guard` on `aar/playback/*`, where a seat `playback_seat_decision` refuses
@@ -373,7 +374,12 @@
   reason where Playwright/Chromium is absent), `test_doc_integrity.py` (IP-1350 — broken links,
   `INDEX.md` omissions, status-ledger agreement), and the shrink-only `test_origin_allowlist.txt` (empty)
   and `doc_integrity_allow_{links,indexes,ledgers}.txt`.
-- `spacesim/ui_web/` — `server.py` (FastAPI over the SessionAPI; `/scene`, `/telemetry`;
+- `spacesim/ui_web/` — `validation.py` (request-input policy, moved verbatim from `server.py` by
+  refactor A6 move 1: the id and operator-seat charsets `_validate_id`/`_validate_seat`, the
+  non-finite and boolean-as-number body check `_refuse_nonfinite`/`_body_refusal` with the
+  path-suffix table `_NUMBER_ONLY` (IP-1082), and `_vignette_load_errors`, the 400/404/400 load
+  mapping (IP-1310); imports nothing from `ui_web`) + `server.py` (FastAPI over the SessionAPI;
+  `/scene`, `/telemetry`;
   **IP-1300 (FR-8210/FR-8220):** `GET /ric_view/{cell}?origin=&chase=&target=` — live RIC-frame
   view (+ CATS angle), 404 on an out-of-custody selection, rendered by `static/ricview.js`
   (View ▾ → RIC frame view; selection is non-persistent per BL-0156);

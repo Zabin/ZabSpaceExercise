@@ -52,7 +52,7 @@
 > `_engage_rounds`, the execute-time rounds re-check in `_h_effect`) ·
 > `spacesim/ui_web/static/app.js` (`REASON_TIPS`, `loadSession`) ·
 > `spacesim/content/vignette.py` (`validate_vignette`, `VignetteValidationError`,
-> `list_vignettes`) · `spacesim/ui_web/server.py` (`_vignette_load_errors`) · FR-1460 · FR-3110 ·
+> `list_vignettes`) · `spacesim/ui_web/validation.py` (`_vignette_load_errors`) · FR-1460 · FR-3110 ·
 > FR-3210 · FR-5310
 
 ---
