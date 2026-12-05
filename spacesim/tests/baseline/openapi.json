@@ -1,0 +1,6742 @@
+{
+ "components": {
+  "schemas": {
+   "Ack": {
+    "properties": {
+     "ok": {
+      "default": true,
+      "title": "Ok",
+      "type": "boolean"
+     },
+     "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "title": "Ack",
+    "type": "object"
+   },
+   "BulkImportRequest": {
+    "description": "IP-1190 (FR-5220) — multi-object TLE / CCSDS OMM (KVN) bulk import, alongside (not\nreplacing) ``TleRequest``'s single-object path. ``assignments`` maps each object's parsed\n``raw_id`` to {\"asset_id\": ..., \"owner\": ..., \"kind\": ...}.",
+    "properties": {
+     "assignments": {
+      "additionalProperties": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "default": {},
+      "title": "Assignments",
+      "type": "object"
+     },
+     "content": {
+      "title": "Content",
+      "type": "string"
+     },
+     "format": {
+      "enum": [
+       "tle",
+       "omm"
+      ],
+      "title": "Format",
+      "type": "string"
+     }
+    },
+    "required": [
+     "format",
+     "content"
+    ],
+    "title": "BulkImportRequest",
+    "type": "object"
+   },
+   "CancelRequest": {
+    "properties": {
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "order_id": {
+      "title": "Order Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cell",
+     "order_id"
+    ],
+    "title": "CancelRequest",
+    "type": "object"
+   },
+   "CellView": {
+    "description": "The fog-filtered picture a single cell is allowed to see.",
+    "properties": {
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "effect_windows": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Effect Windows",
+      "type": "array"
+     },
+     "known_tracks": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Known Tracks",
+      "type": "array"
+     },
+     "messages": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Messages",
+      "type": "array"
+     },
+     "now": {
+      "title": "Now",
+      "type": "integer"
+     },
+     "objectives": {
+      "additionalProperties": true,
+      "title": "Objectives",
+      "type": "object"
+     },
+     "own_assets": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Own Assets",
+      "type": "array"
+     },
+     "own_sensors": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Own Sensors",
+      "type": "array"
+     },
+     "visible_effects": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Visible Effects",
+      "type": "array"
+     }
+    },
+    "required": [
+     "cell",
+     "now"
+    ],
+    "title": "CellView",
+    "type": "object"
+   },
+   "ClockRequest": {
+    "description": "Server-authoritative real-time clock control (multiplayer).",
+    "properties": {
+     "rate": {
+      "default": 1.0,
+      "title": "Rate",
+      "type": "number"
+     },
+     "running": {
+      "title": "Running",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "running"
+    ],
+    "title": "ClockRequest",
+    "type": "object"
+   },
+   "CollectionFootprint": {
+    "properties": {
+     "beam_mode": {
+      "default": "stripmap",
+      "title": "Beam Mode",
+      "type": "string"
+     },
+     "corners": {
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      "title": "Corners",
+      "type": "array"
+     },
+     "t": {
+      "default": 0,
+      "title": "T",
+      "type": "integer"
+     },
+     "target": {
+      "title": "Target",
+      "type": "string"
+     }
+    },
+    "required": [
+     "target",
+     "corners"
+    ],
+    "title": "CollectionFootprint",
+    "type": "object"
+   },
+   "CreatorAssetPatchRequest": {
+    "description": "IP-1174 (FR-5150) — the asset menu's edit operation; any subset of Asset's own fields.",
+    "properties": {
+     "patch": {
+      "additionalProperties": true,
+      "title": "Patch",
+      "type": "object"
+     }
+    },
+    "required": [
+     "patch"
+    ],
+    "title": "CreatorAssetPatchRequest",
+    "type": "object"
+   },
+   "CreatorStateRequest": {
+    "description": "IP-1174 (FR-5120) — the JSON view's write: a full replacement asset list.",
+    "properties": {
+     "assets": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Assets",
+      "type": "array"
+     }
+    },
+    "required": [
+     "assets"
+    ],
+    "title": "CreatorStateRequest",
+    "type": "object"
+   },
+   "CyberComputeRequest": {
+    "properties": {
+     "actor": {
+      "title": "Actor",
+      "type": "string"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "params": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Params",
+      "type": "object"
+     },
+     "target": {
+      "title": "Target",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cell",
+     "actor",
+     "target"
+    ],
+    "title": "CyberComputeRequest",
+    "type": "object"
+   },
+   "DraftRequest": {
+    "properties": {
+     "title": {
+      "default": "Untitled Draft",
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "title": "DraftRequest",
+    "type": "object"
+   },
+   "EngageComputeRequest": {
+    "properties": {
+     "actor": {
+      "title": "Actor",
+      "type": "string"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "params": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Params",
+      "type": "object"
+     },
+     "target": {
+      "title": "Target",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cell",
+     "actor",
+     "target"
+    ],
+    "title": "EngageComputeRequest",
+    "type": "object"
+   },
+   "GateDecisionRequest": {
+    "description": "IP-1270 (FR-3430) — cell is the caller's own seat (must match the gate's required_role).",
+    "properties": {
+     "approve": {
+      "title": "Approve",
+      "type": "boolean"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "order_id": {
+      "title": "Order Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cell",
+     "order_id",
+     "approve"
+    ],
+    "title": "GateDecisionRequest",
+    "type": "object"
+   },
+   "GroundAssetRequest": {
+    "description": "IP-1174 (FR-5140) — lat/long asset entry, the ground-based sibling of ``TleRequest``.\nBL-0125 remediation: ``owner`` shares ``Asset``'s own vocabulary (blue/red/neutral) instead of\nan unconstrained ``str``, so a malformed owner rejects at the request-schema level (422)\nrather than reaching ``Asset(...)`` unvalidated.",
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "default": "ground_station",
+      "title": "Kind",
+      "type": "string"
+     },
+     "lat_deg": {
+      "title": "Lat Deg",
+      "type": "number"
+     },
+     "lon_deg": {
+      "title": "Lon Deg",
+      "type": "number"
+     },
+     "owner": {
+      "default": "blue",
+      "enum": [
+       "blue",
+       "red",
+       "neutral"
+      ],
+      "title": "Owner",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "lat_deg",
+     "lon_deg"
+    ],
+    "title": "GroundAssetRequest",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "InjectEditRequest": {
+    "description": "IP-1066 (FR-4450) — new effects and/or a new fire time (µs UTC) for a pending inject.",
+    "properties": {
+     "at_sim_t": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "At Sim T"
+     },
+     "effects": {
+      "anyOf": [
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Effects"
+     }
+    },
+    "title": "InjectEditRequest",
+    "type": "object"
+   },
+   "InjectRequest": {
+    "properties": {
+     "at_sim_t": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "At Sim T"
+     },
+     "inject": {
+      "title": "Inject"
+     }
+    },
+    "required": [
+     "inject"
+    ],
+    "title": "InjectRequest",
+    "type": "object"
+   },
+   "JamComputeRequest": {
+    "properties": {
+     "actor": {
+      "title": "Actor",
+      "type": "string"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "params": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Params",
+      "type": "object"
+     }
+    },
+    "required": [
+     "cell",
+     "actor"
+    ],
+    "title": "JamComputeRequest",
+    "type": "object"
+   },
+   "LoadRequest": {
+    "properties": {
+     "classification": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Classification"
+     },
+     "overrides": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Overrides",
+      "type": "object"
+     },
+     "seed": {
+      "default": 0,
+      "title": "Seed",
+      "type": "integer"
+     },
+     "vignette_id": {
+      "title": "Vignette Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "vignette_id"
+    ],
+    "title": "LoadRequest",
+    "type": "object"
+   },
+   "ManeuverComputeRequest": {
+    "properties": {
+     "actor": {
+      "title": "Actor",
+      "type": "string"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "params": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Params",
+      "type": "object"
+     }
+    },
+    "required": [
+     "cell",
+     "actor",
+     "mode"
+    ],
+    "title": "ManeuverComputeRequest",
+    "type": "object"
+   },
+   "ObserverViewRequest": {
+    "description": "IP-1130 — cell is the caller's own seat (must be \"white\"); designation is \"godview\" or a\ncell name (the view the Observer seat will be served).",
+    "properties": {
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "designation": {
+      "title": "Designation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cell",
+     "designation"
+    ],
+    "title": "ObserverViewRequest",
+    "type": "object"
+   },
+   "OrderAck": {
+    "properties": {
+     "delivery_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Delivery Path"
+     },
+     "earliest_window": {
+      "anyOf": [
+       {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "integer"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Earliest Window"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
+     },
+     "ok": {
+      "title": "Ok",
+      "type": "boolean"
+     },
+     "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+     },
+     "status": {
+      "default": "draft",
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ok"
+    ],
+    "title": "OrderAck",
+    "type": "object"
+   },
+   "OrderRequest": {
+    "properties": {
+     "action": {
+      "title": "Action",
+      "type": "string"
+     },
+     "actor": {
+      "title": "Actor",
+      "type": "string"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "params": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Params",
+      "type": "object"
+     },
+     "seat": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seat"
+     },
+     "target": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target"
+     }
+    },
+    "required": [
+     "cell",
+     "actor",
+     "action"
+    ],
+    "title": "OrderRequest",
+    "type": "object"
+   },
+   "ParamRequest": {
+    "properties": {
+     "param_id": {
+      "title": "Param Id",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value"
+     }
+    },
+    "required": [
+     "param_id",
+     "value"
+    ],
+    "title": "ParamRequest",
+    "type": "object"
+   },
+   "PlaybackAdvanceRequest": {
+    "properties": {
+     "dt_s": {
+      "title": "Dt S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "dt_s"
+    ],
+    "title": "PlaybackAdvanceRequest",
+    "type": "object"
+   },
+   "PlaybackSpeedRequest": {
+    "properties": {
+     "speed": {
+      "title": "Speed",
+      "type": "number"
+     }
+    },
+    "required": [
+     "speed"
+    ],
+    "title": "PlaybackSpeedRequest",
+    "type": "object"
+   },
+   "PlaybackStartRequest": {
+    "description": "IP-1280 (FR-7330) — viewpoint is \"truth\" or a cell that participated in the recorded\nexercise.",
+    "properties": {
+     "speed": {
+      "default": 1.0,
+      "title": "Speed",
+      "type": "number"
+     },
+     "viewpoint": {
+      "default": "truth",
+      "title": "Viewpoint",
+      "type": "string"
+     }
+    },
+    "title": "PlaybackStartRequest",
+    "type": "object"
+   },
+   "PlaybackViewpointRequest": {
+    "properties": {
+     "viewpoint": {
+      "title": "Viewpoint",
+      "type": "string"
+     }
+    },
+    "required": [
+     "viewpoint"
+    ],
+    "title": "PlaybackViewpointRequest",
+    "type": "object"
+   },
+   "RecoveryRequest": {
+    "properties": {
+     "via": {
+      "title": "Via",
+      "type": "string"
+     }
+    },
+    "required": [
+     "via"
+    ],
+    "title": "RecoveryRequest",
+    "type": "object"
+   },
+   "RenderAsset": {
+    "properties": {
+     "a_km": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "A Km"
+     },
+     "alt_m": {
+      "title": "Alt M",
+      "type": "number"
+     },
+     "argp_deg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Argp Deg"
+     },
+     "e": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "E"
+     },
+     "i_deg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "I Deg"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "lat_deg": {
+      "title": "Lat Deg",
+      "type": "number"
+     },
+     "lon_deg": {
+      "title": "Lon Deg",
+      "type": "number"
+     },
+     "on_orbit": {
+      "default": true,
+      "title": "On Orbit",
+      "type": "boolean"
+     },
+     "period_min": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Period Min"
+     },
+     "raan_deg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Raan Deg"
+     },
+     "regime": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Regime"
+     },
+     "ta_deg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ta Deg"
+     },
+     "track": {
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      "title": "Track",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "lat_deg",
+     "lon_deg",
+     "alt_m"
+    ],
+    "title": "RenderAsset",
+    "type": "object"
+   },
+   "RenderTrack": {
+    "properties": {
+     "alt_m": {
+      "title": "Alt M",
+      "type": "number"
+     },
+     "characterized": {
+      "title": "Characterized",
+      "type": "boolean"
+     },
+     "classification": {
+      "title": "Classification",
+      "type": "string"
+     },
+     "confidence": {
+      "title": "Confidence",
+      "type": "number"
+     },
+     "lat_deg": {
+      "title": "Lat Deg",
+      "type": "number"
+     },
+     "lon_deg": {
+      "title": "Lon Deg",
+      "type": "number"
+     },
+     "object": {
+      "title": "Object",
+      "type": "string"
+     },
+     "uncertainty_km": {
+      "title": "Uncertainty Km",
+      "type": "number"
+     }
+    },
+    "required": [
+     "object",
+     "lat_deg",
+     "lon_deg",
+     "alt_m",
+     "confidence",
+     "uncertainty_km",
+     "characterized",
+     "classification"
+    ],
+    "title": "RenderTrack",
+    "type": "object"
+   },
+   "RoeChangeRequest": {
+    "description": "IP-1270 (FR-3440) — cell is the caller's own seat (must be \"white\"); target_cell is the\ncell the ROE flag applies to.",
+    "properties": {
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "flag": {
+      "title": "Flag",
+      "type": "string"
+     },
+     "target_cell": {
+      "title": "Target Cell",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "cell",
+     "target_cell",
+     "flag",
+     "value"
+    ],
+    "title": "RoeChangeRequest",
+    "type": "object"
+   },
+   "RoleAssignmentRequest": {
+    "description": "IP-1151 — cell is the caller's own seat (must be \"white\"); binds seat to\n{asset_or_constellation, role} against the vignette's declared roles_needed.",
+    "properties": {
+     "asset_or_constellation": {
+      "title": "Asset Or Constellation",
+      "type": "string"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "role": {
+      "default": "both",
+      "title": "Role",
+      "type": "string"
+     },
+     "seat": {
+      "title": "Seat",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cell",
+     "seat",
+     "asset_or_constellation"
+    ],
+    "title": "RoleAssignmentRequest",
+    "type": "object"
+   },
+   "SSNCancelBody": {
+    "properties": {
+     "request_id": {
+      "title": "Request Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "request_id"
+    ],
+    "title": "SSNCancelBody",
+    "type": "object"
+   },
+   "SSNRequestBody": {
+    "properties": {
+     "intent": {
+      "title": "Intent",
+      "type": "string"
+     },
+     "priority": {
+      "default": "priority",
+      "title": "Priority",
+      "type": "string"
+     },
+     "regime": {
+      "title": "Regime",
+      "type": "string"
+     },
+     "target": {
+      "title": "Target",
+      "type": "string"
+     }
+    },
+    "required": [
+     "intent",
+     "target",
+     "regime"
+    ],
+    "title": "SSNRequestBody",
+    "type": "object"
+   },
+   "SaveVignetteRequest": {
+    "properties": {
+     "as_scenario": {
+      "default": false,
+      "title": "As Scenario",
+      "type": "boolean"
+     },
+     "classification": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Classification"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "vignette_id": {
+      "title": "Vignette Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "vignette_id",
+     "title"
+    ],
+    "title": "SaveVignetteRequest",
+    "type": "object"
+   },
+   "SceneView": {
+    "properties": {
+     "assets": {
+      "items": {
+       "$ref": "#/components/schemas/RenderAsset"
+      },
+      "title": "Assets",
+      "type": "array"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "footprints": {
+      "items": {
+       "$ref": "#/components/schemas/CollectionFootprint"
+      },
+      "title": "Footprints",
+      "type": "array"
+     },
+     "now": {
+      "title": "Now",
+      "type": "integer"
+     },
+     "sun_lat_deg": {
+      "default": 0.0,
+      "title": "Sun Lat Deg",
+      "type": "number"
+     },
+     "sun_lon_deg": {
+      "default": 0.0,
+      "title": "Sun Lon Deg",
+      "type": "number"
+     },
+     "tracks": {
+      "items": {
+       "$ref": "#/components/schemas/RenderTrack"
+      },
+      "title": "Tracks",
+      "type": "array"
+     }
+    },
+    "required": [
+     "cell",
+     "now"
+    ],
+    "title": "SceneView",
+    "type": "object"
+   },
+   "SeatDeclarationRequest": {
+    "description": "IP-1174 (FR-5160) — seat-count declaration, one cell at a time. ``cell`` here is the\n*target* cell the seats are declared for (white/blue/red) — the caller's own identity is\ncarried separately, as the query-param ``cell`` every other mutating route already uses\n(see ``declare_seats`` below; this remediation closes BL-0123).",
+    "properties": {
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "cell",
+     "count"
+    ],
+    "title": "SeatDeclarationRequest",
+    "type": "object"
+   },
+   "SigintComputeRequest": {
+    "properties": {
+     "actor": {
+      "title": "Actor",
+      "type": "string"
+     },
+     "cell": {
+      "title": "Cell",
+      "type": "string"
+     },
+     "params": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Params",
+      "type": "object"
+     }
+    },
+    "required": [
+     "cell",
+     "actor"
+    ],
+    "title": "SigintComputeRequest",
+    "type": "object"
+   },
+   "StepRequest": {
+    "properties": {
+     "dt_sim_s": {
+      "title": "Dt Sim S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "dt_sim_s"
+    ],
+    "title": "StepRequest",
+    "type": "object"
+   },
+   "TimeRequest": {
+    "properties": {
+     "t": {
+      "title": "T",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "t"
+    ],
+    "title": "TimeRequest",
+    "type": "object"
+   },
+   "TleRequest": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "default": "satellite",
+      "title": "Kind",
+      "type": "string"
+     },
+     "line1": {
+      "title": "Line1",
+      "type": "string"
+     },
+     "line2": {
+      "title": "Line2",
+      "type": "string"
+     },
+     "owner": {
+      "default": "blue",
+      "title": "Owner",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "line1",
+     "line2"
+    ],
+    "title": "TleRequest",
+    "type": "object"
+   },
+   "UndoRequest": {
+    "properties": {
+     "n": {
+      "default": 1,
+      "title": "N",
+      "type": "integer"
+     }
+    },
+    "title": "UndoRequest",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Space Control & Orbital Warfare Exercise Simulator",
+  "version": "0.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/ground_sites": {
+   "get": {
+    "operationId": "ground_sites_api_ground_sites_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Ground Sites Api Ground Sites Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ground Sites"
+   }
+  },
+  "/api/sessions": {
+   "get": {
+    "operationId": "list_sessions_api_sessions_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response List Sessions Api Sessions Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Sessions"
+   },
+   "post": {
+    "operationId": "load_api_sessions_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sid",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoadRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Load Api Sessions Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Load"
+   }
+  },
+  "/api/sessions/draft": {
+   "post": {
+    "operationId": "create_draft_api_sessions_draft_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sid",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DraftRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Create Draft Api Sessions Draft Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Draft"
+   }
+  },
+  "/api/sessions/load_save": {
+   "post": {
+    "operationId": "load_save_api_sessions_load_save_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sid",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "State",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Load Save Api Sessions Load Save Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Load Save"
+   }
+  },
+  "/api/sessions/{sid}/aar": {
+   "get": {
+    "operationId": "aar_report_api_sessions__sid__aar_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Aar Report"
+   }
+  },
+  "/api/sessions/{sid}/aar/at": {
+   "get": {
+    "operationId": "aar_snapshot_at_api_sessions__sid__aar_at_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "seq",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Seq"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Aar Snapshot At Api Sessions  Sid  Aar At Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Aar Snapshot At"
+   }
+  },
+  "/api/sessions/{sid}/aar/export.csv": {
+   "get": {
+    "operationId": "aar_export_csv_api_sessions__sid__aar_export_csv_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Aar Export Csv"
+   }
+  },
+  "/api/sessions/{sid}/aar/export.json": {
+   "get": {
+    "operationId": "aar_export_json_api_sessions__sid__aar_export_json_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Aar Export Json Api Sessions  Sid  Aar Export Json Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Aar Export Json"
+   }
+  },
+  "/api/sessions/{sid}/aar/objectives": {
+   "get": {
+    "operationId": "aar_objectives_at_api_sessions__sid__aar_objectives_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "seq",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Seq"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Aar Objectives At Api Sessions  Sid  Aar Objectives Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Aar Objectives At"
+   }
+  },
+  "/api/sessions/{sid}/aar/playback/advance": {
+   "post": {
+    "operationId": "playback_advance_api_sessions__sid__aar_playback_advance_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlaybackAdvanceRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Playback Advance Api Sessions  Sid  Aar Playback Advance Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Playback Advance"
+   }
+  },
+  "/api/sessions/{sid}/aar/playback/speed": {
+   "post": {
+    "operationId": "playback_set_speed_api_sessions__sid__aar_playback_speed_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlaybackSpeedRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Playback Set Speed"
+   }
+  },
+  "/api/sessions/{sid}/aar/playback/start": {
+   "post": {
+    "operationId": "playback_start_api_sessions__sid__aar_playback_start_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlaybackStartRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Playback Start"
+   }
+  },
+  "/api/sessions/{sid}/aar/playback/state": {
+   "get": {
+    "operationId": "playback_state_api_sessions__sid__aar_playback_state_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Playback State Api Sessions  Sid  Aar Playback State Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Playback State"
+   }
+  },
+  "/api/sessions/{sid}/aar/playback/viewpoint": {
+   "post": {
+    "operationId": "playback_set_viewpoint_api_sessions__sid__aar_playback_viewpoint_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlaybackViewpointRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Playback Set Viewpoint"
+   }
+  },
+  "/api/sessions/{sid}/activity/{cell}": {
+   "get": {
+    "operationId": "cell_activity_api_sessions__sid__activity__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "past_window_s",
+      "required": false,
+      "schema": {
+       "default": 1800,
+       "title": "Past Window S",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "future_window_s",
+      "required": false,
+      "schema": {
+       "default": 7200,
+       "title": "Future Window S",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Cell Activity Api Sessions  Sid  Activity  Cell  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cell Activity"
+   }
+  },
+  "/api/sessions/{sid}/advance": {
+   "post": {
+    "operationId": "advance_api_sessions__sid__advance_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TimeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Advance"
+   }
+  },
+  "/api/sessions/{sid}/alarms/{cell}": {
+   "get": {
+    "operationId": "alarms_api_sessions__sid__alarms__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {},
+         "title": "Response Alarms Api Sessions  Sid  Alarms  Cell  Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Alarms"
+   }
+  },
+  "/api/sessions/{sid}/assessment": {
+   "get": {
+    "operationId": "assessment_report_api_sessions__sid__assessment_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Assessment Report Api Sessions  Sid  Assessment Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Assessment Report"
+   }
+  },
+  "/api/sessions/{sid}/brief/{cell}": {
+   "get": {
+    "operationId": "session_brief_api_sessions__sid__brief__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Session Brief Api Sessions  Sid  Brief  Cell  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Session Brief"
+   }
+  },
+  "/api/sessions/{sid}/cancel": {
+   "post": {
+    "operationId": "cancel_order_api_sessions__sid__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CancelRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Order"
+   }
+  },
+  "/api/sessions/{sid}/clock": {
+   "get": {
+    "operationId": "get_clock_api_sessions__sid__clock_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Clock Api Sessions  Sid  Clock Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Clock"
+   },
+   "post": {
+    "operationId": "set_clock_api_sessions__sid__clock_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClockRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Set Clock Api Sessions  Sid  Clock Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Set Clock"
+   }
+  },
+  "/api/sessions/{sid}/coaching/{cell}": {
+   "get": {
+    "operationId": "coaching_api_sessions__sid__coaching__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Coaching Api Sessions  Sid  Coaching  Cell  Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Coaching"
+   }
+  },
+  "/api/sessions/{sid}/conjunctions/{cell}": {
+   "get": {
+    "operationId": "conjunctions_api_sessions__sid__conjunctions__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Conjunctions Api Sessions  Sid  Conjunctions  Cell  Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Conjunctions"
+   }
+  },
+  "/api/sessions/{sid}/controller_view": {
+   "get": {
+    "operationId": "controller_view_api_sessions__sid__controller_view_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Controller View Api Sessions  Sid  Controller View Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Controller View"
+   }
+  },
+  "/api/sessions/{sid}/creator/asset/{asset_id}": {
+   "delete": {
+    "operationId": "creator_delete_asset_api_sessions__sid__creator_asset__asset_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset_id",
+      "required": true,
+      "schema": {
+       "title": "Asset Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creator Delete Asset"
+   },
+   "patch": {
+    "operationId": "creator_edit_asset_api_sessions__sid__creator_asset__asset_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset_id",
+      "required": true,
+      "schema": {
+       "title": "Asset Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreatorAssetPatchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creator Edit Asset"
+   }
+  },
+  "/api/sessions/{sid}/creator/scene": {
+   "get": {
+    "operationId": "creator_scene_api_sessions__sid__creator_scene_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Creator Scene Api Sessions  Sid  Creator Scene Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creator Scene"
+   }
+  },
+  "/api/sessions/{sid}/creator/seats": {
+   "get": {
+    "operationId": "seats_declared_api_sessions__sid__creator_seats_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Seats Declared Api Sessions  Sid  Creator Seats Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Seats Declared"
+   },
+   "post": {
+    "operationId": "declare_seats_api_sessions__sid__creator_seats_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SeatDeclarationRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Declare Seats Api Sessions  Sid  Creator Seats Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Declare Seats"
+   }
+  },
+  "/api/sessions/{sid}/creator/state": {
+   "get": {
+    "operationId": "creator_state_api_sessions__sid__creator_state_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Creator State Api Sessions  Sid  Creator State Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creator State"
+   },
+   "put": {
+    "operationId": "creator_set_state_api_sessions__sid__creator_state_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreatorStateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Creator Set State"
+   }
+  },
+  "/api/sessions/{sid}/cyber/compute": {
+   "post": {
+    "operationId": "cyber_compute_api_sessions__sid__cyber_compute_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CyberComputeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Cyber Compute Api Sessions  Sid  Cyber Compute Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cyber Compute"
+   }
+  },
+  "/api/sessions/{sid}/engage/compute": {
+   "post": {
+    "operationId": "engage_compute_api_sessions__sid__engage_compute_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EngageComputeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Engage Compute Api Sessions  Sid  Engage Compute Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Engage Compute"
+   }
+  },
+  "/api/sessions/{sid}/ephemeris/truth": {
+   "get": {
+    "operationId": "ephemeris_truth_api_sessions__sid__ephemeris_truth_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "object_id",
+      "required": true,
+      "schema": {
+       "title": "Object Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "reference_id",
+      "required": true,
+      "schema": {
+       "title": "Reference Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t1",
+      "required": true,
+      "schema": {
+       "title": "T1",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t2",
+      "required": true,
+      "schema": {
+       "title": "T2",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "interval_s",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Interval S"
+      }
+     },
+     {
+      "in": "query",
+      "name": "format",
+      "required": false,
+      "schema": {
+       "default": "csv",
+       "title": "Format",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ephemeris Truth"
+   }
+  },
+  "/api/sessions/{sid}/ephemeris/{cell}": {
+   "get": {
+    "operationId": "ephemeris_cell_observed_api_sessions__sid__ephemeris__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "object_id",
+      "required": true,
+      "schema": {
+       "title": "Object Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "reference_id",
+      "required": true,
+      "schema": {
+       "title": "Reference Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t1",
+      "required": true,
+      "schema": {
+       "title": "T1",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t2",
+      "required": true,
+      "schema": {
+       "title": "T2",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "interval_s",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Interval S"
+      }
+     },
+     {
+      "in": "query",
+      "name": "format",
+      "required": false,
+      "schema": {
+       "default": "csv",
+       "title": "Format",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ephemeris Cell Observed"
+   }
+  },
+  "/api/sessions/{sid}/eventlog": {
+   "get": {
+    "operationId": "get_eventlog_api_sessions__sid__eventlog_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since_seq",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "title": "Since Seq",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {},
+         "title": "Response Get Eventlog Api Sessions  Sid  Eventlog Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Eventlog"
+   }
+  },
+  "/api/sessions/{sid}/force/bulk_import": {
+   "post": {
+    "operationId": "bulk_import_api_sessions__sid__force_bulk_import_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BulkImportRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Bulk Import Api Sessions  Sid  Force Bulk Import Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Bulk Import"
+   }
+  },
+  "/api/sessions/{sid}/force/ground": {
+   "post": {
+    "operationId": "add_ground_asset_api_sessions__sid__force_ground_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GroundAssetRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Ground Asset"
+   }
+  },
+  "/api/sessions/{sid}/force/tle": {
+   "post": {
+    "operationId": "add_tle_api_sessions__sid__force_tle_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TleRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Tle"
+   }
+  },
+  "/api/sessions/{sid}/gate/decide": {
+   "post": {
+    "operationId": "decide_gated_order_api_sessions__sid__gate_decide_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GateDecisionRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Decide Gated Order"
+   }
+  },
+  "/api/sessions/{sid}/godview": {
+   "get": {
+    "operationId": "get_godview_api_sessions__sid__godview_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Godview Api Sessions  Sid  Godview Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Godview"
+   }
+  },
+  "/api/sessions/{sid}/inject": {
+   "post": {
+    "operationId": "inject_api_sessions__sid__inject_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InjectRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Inject"
+   }
+  },
+  "/api/sessions/{sid}/inject_library": {
+   "get": {
+    "operationId": "inject_library_list_api_sessions__sid__inject_library_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {},
+         "title": "Response Inject Library List Api Sessions  Sid  Inject Library Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Inject Library List"
+   }
+  },
+  "/api/sessions/{sid}/injects": {
+   "get": {
+    "operationId": "injects_list_api_sessions__sid__injects_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {},
+         "title": "Response Injects List Api Sessions  Sid  Injects Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Injects List"
+   }
+  },
+  "/api/sessions/{sid}/injects/pending": {
+   "get": {
+    "operationId": "injects_pending_api_sessions__sid__injects_pending_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {},
+         "title": "Response Injects Pending Api Sessions  Sid  Injects Pending Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Injects Pending"
+   }
+  },
+  "/api/sessions/{sid}/injects/{handle}/cancel": {
+   "post": {
+    "operationId": "inject_cancel_api_sessions__sid__injects__handle__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "handle",
+      "required": true,
+      "schema": {
+       "title": "Handle",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Inject Cancel"
+   }
+  },
+  "/api/sessions/{sid}/injects/{handle}/edit": {
+   "post": {
+    "operationId": "inject_edit_api_sessions__sid__injects__handle__edit_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "handle",
+      "required": true,
+      "schema": {
+       "title": "Handle",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InjectEditRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Inject Edit"
+   }
+  },
+  "/api/sessions/{sid}/jam/compute": {
+   "post": {
+    "operationId": "jam_compute_api_sessions__sid__jam_compute_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/JamComputeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Jam Compute Api Sessions  Sid  Jam Compute Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Jam Compute"
+   }
+  },
+  "/api/sessions/{sid}/maneuver/compute": {
+   "post": {
+    "operationId": "maneuver_compute_api_sessions__sid__maneuver_compute_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ManeuverComputeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Maneuver Compute Api Sessions  Sid  Maneuver Compute Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Maneuver Compute"
+   }
+  },
+  "/api/sessions/{sid}/maneuver_ledger/{cell}/{asset}": {
+   "get": {
+    "operationId": "maneuver_ledger_api_sessions__sid__maneuver_ledger__cell___asset__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset",
+      "required": true,
+      "schema": {
+       "title": "Asset",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Maneuver Ledger Api Sessions  Sid  Maneuver Ledger  Cell   Asset  Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Maneuver Ledger"
+   }
+  },
+  "/api/sessions/{sid}/maneuver_ledger/{cell}/{asset}/export.csv": {
+   "get": {
+    "operationId": "maneuver_ledger_export_csv_api_sessions__sid__maneuver_ledger__cell___asset__export_csv_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset",
+      "required": true,
+      "schema": {
+       "title": "Asset",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Maneuver Ledger Export Csv"
+   }
+  },
+  "/api/sessions/{sid}/next_contacts/{cell}": {
+   "get": {
+    "operationId": "next_contacts_api_sessions__sid__next_contacts__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Next Contacts Api Sessions  Sid  Next Contacts  Cell  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Next Contacts"
+   }
+  },
+  "/api/sessions/{sid}/objectives": {
+   "get": {
+    "operationId": "objectives_api_sessions__sid__objectives_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Objectives Api Sessions  Sid  Objectives Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Objectives"
+   }
+  },
+  "/api/sessions/{sid}/observer/designation": {
+   "get": {
+    "operationId": "observer_designation_api_sessions__sid__observer_designation_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Observer Designation Api Sessions  Sid  Observer Designation Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Observer Designation"
+   }
+  },
+  "/api/sessions/{sid}/observer/view": {
+   "get": {
+    "operationId": "observer_view_api_sessions__sid__observer_view_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Observer View Api Sessions  Sid  Observer View Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Observer View"
+   },
+   "post": {
+    "operationId": "set_observer_view_api_sessions__sid__observer_view_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ObserverViewRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Set Observer View"
+   }
+  },
+  "/api/sessions/{sid}/order": {
+   "post": {
+    "operationId": "issue_order_api_sessions__sid__order_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderAck"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Issue Order"
+   }
+  },
+  "/api/sessions/{sid}/order/validate": {
+   "post": {
+    "operationId": "validate_order_api_sessions__sid__order_validate_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderAck"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Validate Order"
+   }
+  },
+  "/api/sessions/{sid}/orders/{cell}": {
+   "get": {
+    "operationId": "list_orders_api_sessions__sid__orders__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {},
+         "title": "Response List Orders Api Sessions  Sid  Orders  Cell  Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Orders"
+   }
+  },
+  "/api/sessions/{sid}/param": {
+   "post": {
+    "operationId": "set_parameter_api_sessions__sid__param_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParamRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Set Parameter"
+   }
+  },
+  "/api/sessions/{sid}/preview/consequence": {
+   "post": {
+    "operationId": "preview_consequence_api_sessions__sid__preview_consequence_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Preview Consequence Api Sessions  Sid  Preview Consequence Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Preview Consequence"
+   }
+  },
+  "/api/sessions/{sid}/recovery/{cell}/{asset}": {
+   "get": {
+    "operationId": "recovery_status_api_sessions__sid__recovery__cell___asset__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset",
+      "required": true,
+      "schema": {
+       "title": "Asset",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Recovery Status Api Sessions  Sid  Recovery  Cell   Asset  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Recovery Status"
+   },
+   "post": {
+    "operationId": "begin_recovery_api_sessions__sid__recovery__cell___asset__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset",
+      "required": true,
+      "schema": {
+       "title": "Asset",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecoveryRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Begin Recovery Api Sessions  Sid  Recovery  Cell   Asset  Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Begin Recovery"
+   }
+  },
+  "/api/sessions/{sid}/red_step": {
+   "post": {
+    "operationId": "red_step_api_sessions__sid__red_step_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/OrderAck"
+         },
+         "title": "Response Red Step Api Sessions  Sid  Red Step Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Red Step"
+   }
+  },
+  "/api/sessions/{sid}/rewind": {
+   "post": {
+    "operationId": "rewind_api_sessions__sid__rewind_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TimeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Rewind"
+   }
+  },
+  "/api/sessions/{sid}/ric_view/{cell}": {
+   "get": {
+    "operationId": "get_ric_view_api_sessions__sid__ric_view__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "origin",
+      "required": true,
+      "schema": {
+       "title": "Origin",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "chase",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Chase"
+      }
+     },
+     {
+      "in": "query",
+      "name": "target",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Target"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Ric View Api Sessions  Sid  Ric View  Cell  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Ric View"
+   }
+  },
+  "/api/sessions/{sid}/roe/change": {
+   "post": {
+    "operationId": "issue_roe_change_api_sessions__sid__roe_change_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoeChangeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Issue Roe Change"
+   }
+  },
+  "/api/sessions/{sid}/roles/assign": {
+   "post": {
+    "operationId": "assign_role_api_sessions__sid__roles_assign_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoleAssignmentRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Assign Role"
+   }
+  },
+  "/api/sessions/{sid}/roles/scope": {
+   "get": {
+    "operationId": "role_scope_api_sessions__sid__roles_scope_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "seat",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Seat"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Role Scope Api Sessions  Sid  Roles Scope Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Role Scope"
+   }
+  },
+  "/api/sessions/{sid}/roles/staffing": {
+   "get": {
+    "operationId": "staffing_report_api_sessions__sid__roles_staffing_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Staffing Report Api Sessions  Sid  Roles Staffing Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Staffing Report"
+   }
+  },
+  "/api/sessions/{sid}/save": {
+   "get": {
+    "operationId": "save_api_sessions__sid__save_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Save Api Sessions  Sid  Save Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save"
+   }
+  },
+  "/api/sessions/{sid}/save_vignette": {
+   "post": {
+    "operationId": "save_vignette_api_sessions__sid__save_vignette_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SaveVignetteRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Save Vignette Api Sessions  Sid  Save Vignette Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save Vignette"
+   }
+  },
+  "/api/sessions/{sid}/scene/{cell}": {
+   "get": {
+    "operationId": "get_scene_api_sessions__sid__scene__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SceneView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Scene"
+   }
+  },
+  "/api/sessions/{sid}/sigint/compute": {
+   "post": {
+    "operationId": "sigint_compute_api_sessions__sid__sigint_compute_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SigintComputeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Sigint Compute Api Sessions  Sid  Sigint Compute Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Sigint Compute"
+   }
+  },
+  "/api/sessions/{sid}/ssn/{cell}/cancel": {
+   "post": {
+    "operationId": "ssn_cancel_api_sessions__sid__ssn__cell__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SSNCancelBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ssn Cancel"
+   }
+  },
+  "/api/sessions/{sid}/ssn/{cell}/coverage": {
+   "get": {
+    "operationId": "ssn_coverage_api_sessions__sid__ssn__cell__coverage_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "regime",
+      "required": true,
+      "schema": {
+       "title": "Regime",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Ssn Coverage Api Sessions  Sid  Ssn  Cell  Coverage Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ssn Coverage"
+   }
+  },
+  "/api/sessions/{sid}/ssn/{cell}/request": {
+   "post": {
+    "operationId": "ssn_submit_api_sessions__sid__ssn__cell__request_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SSNRequestBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Ssn Submit Api Sessions  Sid  Ssn  Cell  Request Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ssn Submit"
+   }
+  },
+  "/api/sessions/{sid}/ssn/{cell}/requests": {
+   "get": {
+    "operationId": "ssn_list_api_sessions__sid__ssn__cell__requests_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {},
+         "title": "Response Ssn List Api Sessions  Sid  Ssn  Cell  Requests Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ssn List"
+   }
+  },
+  "/api/sessions/{sid}/start": {
+   "post": {
+    "operationId": "start_api_sessions__sid__start_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Start"
+   }
+  },
+  "/api/sessions/{sid}/step": {
+   "post": {
+    "operationId": "step_api_sessions__sid__step_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StepRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Step"
+   }
+  },
+  "/api/sessions/{sid}/telemetry/{cell}/{asset}": {
+   "get": {
+    "operationId": "telemetry_api_sessions__sid__telemetry__cell___asset__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset",
+      "required": true,
+      "schema": {
+       "title": "Asset",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Telemetry Api Sessions  Sid  Telemetry  Cell   Asset  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Telemetry"
+   }
+  },
+  "/api/sessions/{sid}/telemetry/{cell}/{asset}/export.csv": {
+   "get": {
+    "operationId": "telemetry_export_csv_api_sessions__sid__telemetry__cell___asset__export_csv_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset",
+      "required": true,
+      "schema": {
+       "title": "Asset",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t1",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "T1"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t2",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "T2"
+      }
+     },
+     {
+      "in": "query",
+      "name": "interval_s",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "exclusiveMinimum": 0,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Interval S"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Telemetry Export Csv"
+   }
+  },
+  "/api/sessions/{sid}/telemetry/{cell}/{asset}/{param}": {
+   "get": {
+    "operationId": "telemetry_series_api_sessions__sid__telemetry__cell___asset___param__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset",
+      "required": true,
+      "schema": {
+       "title": "Asset",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "param",
+      "required": true,
+      "schema": {
+       "title": "Param",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t0",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "T0"
+      }
+     },
+     {
+      "in": "query",
+      "name": "t1",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "T1"
+      }
+     },
+     {
+      "in": "query",
+      "name": "n",
+      "required": false,
+      "schema": {
+       "default": 120,
+       "maximum": 2000,
+       "minimum": 2,
+       "title": "N",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "nominal",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Nominal",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Telemetry Series Api Sessions  Sid  Telemetry  Cell   Asset   Param  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Telemetry Series"
+   }
+  },
+  "/api/sessions/{sid}/tle/{cell}": {
+   "get": {
+    "operationId": "get_tle_api_sessions__sid__tle__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "object_id",
+      "required": true,
+      "schema": {
+       "title": "Object Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Tle Api Sessions  Sid  Tle  Cell  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Tle"
+   }
+  },
+  "/api/sessions/{sid}/undo": {
+   "post": {
+    "operationId": "undo_api_sessions__sid__undo_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sid"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cell",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cell"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UndoRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ack"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Undo"
+   }
+  },
+  "/api/sessions/{sid}/view/{cell}": {
+   "get": {
+    "operationId": "get_view_api_sessions__sid__view__cell__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CellView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get View"
+   }
+  },
+  "/api/sessions/{sid}/windows/{cell}/{asset}": {
+   "get": {
+    "operationId": "windows_ahead_api_sessions__sid__windows__cell___asset__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sid",
+      "required": true,
+      "schema": {
+       "title": "Sid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "cell",
+      "required": true,
+      "schema": {
+       "title": "Cell",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "asset",
+      "required": true,
+      "schema": {
+       "title": "Asset",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Windows Ahead Api Sessions  Sid  Windows  Cell   Asset  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Windows Ahead"
+   }
+  },
+  "/api/vignettes": {
+   "get": {
+    "operationId": "list_vignettes_api_vignettes_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response List Vignettes Api Vignettes Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Vignettes"
+   }
+  },
+  "/api/vignettes/{vid}/source": {
+   "get": {
+    "operationId": "vignette_source_api_vignettes__vid__source_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "vid",
+      "required": true,
+      "schema": {
+       "title": "Vid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Vignette Source"
+   }
+  },
+  "/api/vignettes/{vid}/tutorial": {
+   "get": {
+    "operationId": "vignette_tutorial_api_vignettes__vid__tutorial_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "vid",
+      "required": true,
+      "schema": {
+       "title": "Vid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Vignette Tutorial Api Vignettes  Vid  Tutorial Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Vignette Tutorial"
+   }
+  }
+ }
+}
