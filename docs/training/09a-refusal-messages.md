@@ -80,6 +80,6 @@ Time-control messages (`step cannot move time backwards ...`, `advance target ..
 
 > **Sources:** `spacesim/ui_web/static/app.js` (`REASON_TIPS`, `reportControlError`, `showLoadFailure`,
 > `start`) · `spacesim/engine/orders.py` (`_validate`, `decide_gated_order`, `issue_roe_change`) ·
-> `spacesim/ui_web/server.py` (`_require`, `_require_white`, `_reject_observer`, `_finite_json_guard`) ·
+> `spacesim/ui_web/guards.py` (`_require`, `_require_white`, `_reject_observer`, `_finite_json_guard`) ·
 > `spacesim/session/manager.py` (`role_scope_check`, `validate_save`) ·
 > `spacesim/session/inprocess.py` (`start`, `MAX_LIVE_SESSIONS`) · NFR-1600, FR-4310, FR-4320

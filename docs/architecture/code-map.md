@@ -342,7 +342,8 @@
 - **`IP-1082` (NFR-1600, FR-4330, FR-7330) on `server.py` / `manager.py` / `aar.py`:** `ui_web/validation.py`
   `_refuse_nonfinite`/`_first_nonfinite` (moved from `server.py`, refactor A6 move 1) are the one
   place the non-finite policy lives; every
-  mutating route in the live route table carries a shared guard (`_finite_json_guard` on White controls:
+  mutating route in the live route table carries a shared guard (defined in `ui_web/guards.py`, refactor
+  A6 move 3; `_finite_json_guard` on White controls:
   404, then 403, then the check; `_inject_finite_guard` on pending-inject edit/cancel; `_finite_json_guard_open`
   on the rest; `_playback_finite_guard` on `aar/playback/*`, where a seat `playback_seat_decision` refuses
   still gets its 403); a `NaN`/`Infinity` anywhere in the JSON body, or a boolean in a numeric field
@@ -381,7 +382,14 @@
   mapping (IP-1310); imports nothing from `ui_web`) + `models.py` (the 34 pydantic request
   bodies, `LoadRequest` … `SeatDeclarationRequest`, with their validators, moved verbatim from
   `server.py` by refactor A6 move 2; class names are the OpenAPI component names; imports only
-  `validation` from `ui_web`) + `server.py` (FastAPI over the SessionAPI;
+  `validation` from `ui_web`) + `guards.py` (the seat and session guards, moved verbatim from
+  `create_app` by refactor A6 move 3: `make_guards(api)` defines the eight closures over the `api`
+  it is given and returns them in a frozen `Guards`; `_require` (unknown session, 404),
+  `_reject_observer` and `_require_white` (403), `_refuse_player_seat_on_create` (403 when creation
+  names a player seat), and the four route dependencies `_finite_json_guard`,
+  `_finite_json_guard_open`, `_inject_finite_guard`, `_playback_finite_guard` (404, then 403, then
+  400); `create_app` calls it once per app and binds the same names; imports only `validation` from
+  `ui_web`) + `routes/` (empty package, for the routers of later moves) + `server.py` (FastAPI over the SessionAPI;
   `/scene`, `/telemetry`;
   **IP-1300 (FR-8210/FR-8220):** `GET /ric_view/{cell}?origin=&chase=&target=` — live RIC-frame
   view (+ CATS angle), 404 on an out-of-custody selection, rendered by `static/ricview.js`

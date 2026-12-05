@@ -118,7 +118,7 @@ pop-out polls the server at 1.5 s like any other tab, so closing the parent does
 | Tools | Inspect vignette YAML | Open the vignette YAML inspector modal. |
 | Tools | ? Help | Open the help modal (shortcuts + glossary + workflow tips). |
 
-> **Sources:** `spacesim/ui_web/static/index.html` (toolbar, Session / View / Settings menus) · `spacesim/ui_web/static/app.js` (`loadSession`, `setServerClock`, `stepBy`, `rewindTo`, `popOut`, `LAYOUT_PANELS`, `saveSession`, `loadSaveFile`, `saveAsScenario`, `showLoadFailure`, `exerciseStartEpoch`, `coachOpen`, `tutorialOpen`, `inspectorOpen`) · `spacesim/ui_web/static/style.css` (`.menu-pop` scroll) · `spacesim/ui_web/server.py` (`/clock`, `/start`, `/step`, `/rewind`, `/save`, `/load_save`, `/save_vignette`, `_require_white`) · `spacesim/ui_web/static/creator.js` (`newDraft`, `saveVignette`) · `spacesim/session/manager.py` (`staffing_report`)
+> **Sources:** `spacesim/ui_web/static/index.html` (toolbar, Session / View / Settings menus) · `spacesim/ui_web/static/app.js` (`loadSession`, `setServerClock`, `stepBy`, `rewindTo`, `popOut`, `LAYOUT_PANELS`, `saveSession`, `loadSaveFile`, `saveAsScenario`, `showLoadFailure`, `exerciseStartEpoch`, `coachOpen`, `tutorialOpen`, `inspectorOpen`) · `spacesim/ui_web/static/style.css` (`.menu-pop` scroll) · `spacesim/ui_web/server.py` (`/clock`, `/start`, `/step`, `/rewind`, `/save`, `/load_save`, `/save_vignette`) · `spacesim/ui_web/guards.py` (`_require_white`) · `spacesim/ui_web/static/creator.js` (`newDraft`, `saveVignette`) · `spacesim/session/manager.py` (`staffing_report`)
 
 ---
 
