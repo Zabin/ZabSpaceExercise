@@ -378,7 +378,10 @@
   refactor A6 move 1: the id and operator-seat charsets `_validate_id`/`_validate_seat`, the
   non-finite and boolean-as-number body check `_refuse_nonfinite`/`_body_refusal` with the
   path-suffix table `_NUMBER_ONLY` (IP-1082), and `_vignette_load_errors`, the 400/404/400 load
-  mapping (IP-1310); imports nothing from `ui_web`) + `server.py` (FastAPI over the SessionAPI;
+  mapping (IP-1310); imports nothing from `ui_web`) + `models.py` (the 34 pydantic request
+  bodies, `LoadRequest` … `SeatDeclarationRequest`, with their validators, moved verbatim from
+  `server.py` by refactor A6 move 2; class names are the OpenAPI component names; imports only
+  `validation` from `ui_web`) + `server.py` (FastAPI over the SessionAPI;
   `/scene`, `/telemetry`;
   **IP-1300 (FR-8210/FR-8220):** `GET /ric_view/{cell}?origin=&chase=&target=` — live RIC-frame
   view (+ CATS angle), 404 on an out-of-custody selection, rendered by `static/ricview.js`
