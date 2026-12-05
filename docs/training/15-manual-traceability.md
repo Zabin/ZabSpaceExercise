@@ -54,7 +54,7 @@ most likely to be edited; the manual sections are every place that behavior is d
 | AAR replay / scrub / branch-compare | `session/aar.py` | WCM-9 | — | — | FS-107 |
 | AAR playback routes and seat rules (single shared cursor per session; no console control) | `session/inprocess.py` (`playback_seat_decision`), `server.py` (`/aar/playback/*`) | WCM-9 | — | — | FS-128 |
 | Save / resume (incl. refused load: `validate_save`, 366-day span cap) | `engine/simulation.py`, `session/manager.py` (`validate_save`), `server.py` `/save`, `/load_save` | WCM-10 | — | — | FS-110 |
-| White-only seat enforcement (403 without `?cell=white`; creation refusal; seat-aware palette time and inject entries; Load refusal keeps the session readout; Observer sends no dry-run; refusal messages on Load / Save as scenario / Creator) | `server.py` (`_require_white`, `_refuse_player_seat_on_create`, `_reject_observer`), `app.js` (`PALETTE`, `reportControlError`, `showLoadFailure`, `saveAsScenario`, `previewOrder`, `drawRibbon`), `creator.js` | WCM-4, WCM-10 | — | — | FS-109, FS-113 |
+| White-only seat enforcement (403 without `?cell=white`; creation refusal; seat-aware palette time and inject entries; Load refusal keeps the session readout; Observer sends no dry-run; refusal messages on Load / Save as scenario / Creator) | `guards.py` (`_require_white`, `_refuse_player_seat_on_create`, `_reject_observer`), `app.js` (`PALETTE`, `reportControlError`, `showLoadFailure`, `saveAsScenario`, `previewOrder`, `drawRibbon`), `creator.js` | WCM-4, WCM-10 | — | — | FS-109, FS-113 |
 | Clock-lag watchdog | `session/manager.py` (`_record_catch_up_lag`) | WCM-10 | — | — | FS-109 |
 | Plan-first commanding + delivery paths | `engine/orders.py`, `engine/access.py` | — | BLU-2 | RED-2 | FS-102, FS-129 |
 | Dry-run validity preview | `engine/orders.py` (`dry_run`) | — | BLU-3 | RED-3 | FS-101 |
@@ -80,7 +80,7 @@ most likely to be edited; the manual sections are every place that behavior is d
 | Vignette library (add/move/retire) | `content/vignettes/*.yaml` | WCM-2 | BLU-10 | RED-9 | FS-115 |
 | Learning-path sequence & rung linkage | `16-learning-path.md`, `content/vignettes/*.yaml` | WCM-2 | BLU-10 | RED-9 | FS-115 |
 | Classification banner | `content/vignette.py` (`Vignette.classification`), `session/manager.py`, `session/aar.py` | WCM-2 | — | — | FS-112 |
-| Observer read-only seat (4th cell, no command ability) | `session/inprocess.py` (`set_observer_view`/`get_observer_view`), `ui_web/server.py` (`_reject_observer`) | WCM-1 | — | — | FS-113 |
+| Observer read-only seat (4th cell, no command ability) | `session/inprocess.py` (`set_observer_view`/`get_observer_view`), `ui_web/guards.py` (`_reject_observer`) | WCM-1 | — | — | FS-113 |
 | Load-time vignette validation (refused **Load**: `Load failed:` + every problem as *where — reason*; no session made, nothing evicted, no `sess-N` used; 404 for an unknown id; `build` item only once nothing else is wrong; an unparseable file is left out of the picker), rule list in `06` "When a vignette won't load", symptom in `09` §10 | `content/vignette.py` (`load_vignette`, `validate_vignette`, `VignetteValidationError`, `list_vignettes`), `session/inprocess.py` (`load_vignette`), `ui_web/validation.py` (`_vignette_load_errors`), `app.js` (`loadSession`) | WCM-2 | — | — | FS-131 |
 | External vignette folders + user save folder (`content:` config; two-key setup to load saves back) | `config.py` (`ContentConfig`), `content/vignette.py` (`list_vignettes`), `content/vignette_export.py` (`save_vignette`) | `01` §2.2 (shared) | — | — | FS-118 |
 | Seat-to-role assignment / staffing gate | `content/vignette.py` (`Vignette.roles_needed`), `session/manager.py` (`assign_role`/`staffing_report`) | WCM-2 | — | — | FS-116 |
@@ -98,7 +98,7 @@ most likely to be edited; the manual sections are every place that behavior is d
 | Time-control bounds and refusal messages; clock-rate bounds | `session/manager.py` (`step`, `advance_to`, `rewind_to`, `undo_last`, `set_clock`), `ui_web/server.py` | WCM-4, WCM-21 | — | — | FS-109 |
 | Save contents, Load refusals/warnings (incl. unsupported `save_format`, `IP-1094`), save-as-scenario carry-over | `session/manager.py` (`save_state`, `validate_save`, `from_state`), `content/vignette_export.py`, `POST /load_save` | WCM-10, WCM-22 | — | — | FS-110, FS-120 |
 | Force-add before Start (TLE, bulk TLE/OMM) and its refusals | `session/manager.py` (`add_tle`, `bulk_import`, `_force_add_omm_object`), `content/bulk_import.py` | WCM-7, WCM-23 | — | — | FS-119 |
-| Which seat sees which console controls | `static/app.js` (`setCell`), `static/index.html` (`white-only`), `ui_web/server.py` (`_require_white`, `_reject_observer`) | WCM-24 | — | — | FS-113 |
+| Which seat sees which console controls | `static/app.js` (`setCell`), `static/index.html` (`white-only`), `ui_web/guards.py` (`_require_white`, `_reject_observer`) | WCM-24 | — | — | FS-113 |
 | Delivery paths and link-scoped jamming (`ground_uplink` / `isl_relay` / `stored_program`; `link_target`) | `engine/orders.py` (`_delivery_jammed`), `engine/effects.py` (`is_link_denied`) | — | BLU-17 | RED-16 | FS-129 |
 | Manoeuvre ledger and export time formats (export bounds: ISO-8601 UTC or integer microseconds, `FR-7450`) | `session/manager.py` (`maneuver_ledger`), `GET /maneuver_ledger/{cell}/{asset}` | WCM-15, WCM-16 | BLU-18 | RED-17 | FS-125 |
 | Space-weather index coupling (`space_weather` inject with `index_series`; drag / anomaly rate; vignette `space_weather_series`) | `engine/perturbations.py`, `session/manager.py` (`_apply_inject_effects`) | WCM-25 | — | — | FS-123 |
@@ -181,7 +181,7 @@ and `WCM-21`–`WCM-25` in [`12d`](12d-white-cell-clock-saves-and-controls.md).
 | WCM-21 | Time controls: bounds and messages | `session/manager.py` (`step`, `advance_to`, `rewind_to`, `undo_last`, `set_clock`), `/step`, `/advance`, `/rewind`, `/undo`, `/clock` |
 | WCM-22 | Save and resume | `session/manager.py` (`save_state`, `validate_save` incl. IP-1094 `SUPPORTED_SAVE_FORMATS` gate, `from_state`), `/save`, `/load_save`, `content/vignette_export.py` |
 | WCM-23 | Add satellites before Start | `session/manager.py` (`add_tle`, `bulk_import`), `content/bulk_import.py`, `/force/tle`, `/force/bulk_import` |
-| WCM-24 | Which controls each seat sees | `static/app.js` (`setCell`), `static/index.html`, `ui_web/server.py` (`_require_white`, `_reject_observer`) |
+| WCM-24 | Which controls each seat sees | `static/app.js` (`setCell`), `static/index.html`, `ui_web/guards.py` (`_require_white`, `_reject_observer`) |
 | WCM-25 | Space weather, debris persistence, attribution settings | `engine/perturbations.py` (`index_series_problems`), `engine/effects.py` (`_persistence_estimate`, `ModerateEffectResolver`), `session/manager.py` (`_apply_inject_effects`) |
 
 #### Blue cell manual (`BLU-n`)

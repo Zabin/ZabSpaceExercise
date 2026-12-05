@@ -43,7 +43,7 @@ Things the table does not show:
 
 > **Sources:** `spacesim/session/manager.py` (`step`, `advance_to`, `rewind_to`, `undo_last`,
 > `set_clock`, `_span_ceiling`) · `spacesim/ui_web/server.py` (`step`, `advance`, `rewind`, `undo`,
-> `set_clock`, `_require_white`) · `spacesim/ui_web/static/app.js` (`stepBy`, `rewindTo`,
+> `set_clock`) · `spacesim/ui_web/guards.py` (`_require_white`) · `spacesim/ui_web/static/app.js` (`stepBy`, `rewindTo`,
 > `reportControlError`) · FR-4310, FR-4320, FR-4330, NFR-1600
 
 ### WCM-22 · Save and resume: what a save holds and every refusal
@@ -174,7 +174,7 @@ The server decides what each seat may do; the toolbar only hides what it will re
 trusted - there is no password - so run on a trusted LAN (see [`01-install-and-run.md`](01-install-and-run.md)).
 
 > **Sources:** `spacesim/ui_web/static/app.js` (`setCell`) · `spacesim/ui_web/static/index.html`
-> (`white-only` controls) · `spacesim/ui_web/server.py` (`_require_white`, `_reject_observer`) · FR-4320, FR-6220
+> (`white-only` controls) · `spacesim/ui_web/guards.py` (`_require_white`, `_reject_observer`) · FR-4320, FR-6220
 
 ### WCM-25 · Space weather, debris persistence and attribution settings (White)
 
