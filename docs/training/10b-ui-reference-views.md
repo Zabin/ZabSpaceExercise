@@ -63,7 +63,7 @@ always-visible panels (§10.1–§10.4) are in [10](10-ui-reference.md); the ord
 | 6 | Compare selected | button | Diff two saved branches (objectives + assets). |
 | 7 | Branch list | checkbox rows | Select up to two branches for the compare. |
 
-> **Sources:** `spacesim/ui_web/static/app.js` (`refreshAAR`, `aarAt`, `bmSave`, `renderBookmarks`, `brSave`, `renderBranches`, `compareBranches`, `refreshAarLinks`) · `spacesim/session/aar.py` (`compare_branches`) · `spacesim/ui_web/server.py` (`/aar/export.csv`, `/aar/export.json`)
+> **Sources:** `spacesim/ui_web/static/app.js` (`refreshAAR`, `aarAt`, `bmSave`, `renderBookmarks`, `brSave`, `renderBranches`, `compareBranches`, `refreshAarLinks`) · `spacesim/session/aar.py` (`compare_branches`) · `spacesim/ui_web/routes/aar.py` (`/aar/export.csv`, `/aar/export.json`)
 
 ---
 
