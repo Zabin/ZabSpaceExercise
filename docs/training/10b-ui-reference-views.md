@@ -85,7 +85,7 @@ always-visible panels (§10.1–§10.4) are in [10](10-ui-reference.md); the ord
 The recovery strip appears only when the selected asset's bus is in safe mode. The subsystem
 log under the graph is read-only.
 
-> **Sources:** `spacesim/ui_web/static/app.js` (`openDrill`, `renderOrbitalElements`, `drawParam`, `verbsForSubsystem`, `loadVerb`, `renderRecovery`) · `spacesim/ui_web/static/graph.js` · `spacesim/engine/telemetry.py` · `spacesim/ui_web/server.py` (`/telemetry/{cell}/{asset}/{param}`, `/recovery/{cell}/{asset}`)
+> **Sources:** `spacesim/ui_web/static/app.js` (`openDrill`, `renderOrbitalElements`, `drawParam`, `verbsForSubsystem`, `loadVerb`, `renderRecovery`) · `spacesim/ui_web/static/graph.js` · `spacesim/engine/telemetry.py` · `spacesim/ui_web/routes/telemetry.py` (`/telemetry/{cell}/{asset}/{param}`) · `spacesim/ui_web/server.py` (`/recovery/{cell}/{asset}`)
 
 ---
 

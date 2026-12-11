@@ -164,9 +164,10 @@ header-only CSV rather than an error. The ground-truth ephemeris (`/ephemeris/tr
 (`/ephemeris/{cell}`), including their `format=ric` companions, take the same bounds and give the same messages.
 
 
-> **Sources:** `spacesim/ui_web/server.py` (`telemetry_series`, route table, `rewind`, `undo`, `load_save`, incl. `get_ric_view`, `get_tle`,
-> `telemetry_export_csv`, `maneuver_ledger*`, `aar_export_*`, `ephemeris_truth`,
-> `ephemeris_cell_observed`) · `spacesim/ui_web/guards.py` (`_require_white`, `_reject_observer`,
+> **Sources:** `spacesim/ui_web/server.py` (route table, `rewind`, `undo`, `load_save`, incl. `get_ric_view`) ·
+> `spacesim/ui_web/routes/telemetry.py` (`telemetry_series`, `telemetry_export_csv`, `maneuver_ledger*`) ·
+> `spacesim/ui_web/routes/exports.py` (`get_tle`, `ephemeris_truth`, `ephemeris_cell_observed`) ·
+> `spacesim/ui_web/routes/aar.py` (`aar_export_*`) · `spacesim/ui_web/guards.py` (`_require_white`, `_reject_observer`,
 > `_refuse_player_seat_on_create`) · `spacesim/session/ephemeris.py` (`MAX_EXPORT_SAMPLES`) ·
 > `spacesim/engine/orders.py` (order actions and params)
 
