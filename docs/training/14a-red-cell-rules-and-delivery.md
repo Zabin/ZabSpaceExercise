@@ -97,5 +97,5 @@ manoeuvres are not listed; the other side's satellites answer `404 no maneuver l
 deliberately: the ledger is the quickest way to see how many burns you can still afford. The full
 reference for Red's exports is RED-10 to RED-13.
 
-> **Sources:** `spacesim/session/manager.py` (`maneuver_ledger`) · `spacesim/ui_web/server.py`
+> **Sources:** `spacesim/session/manager.py` (`maneuver_ledger`) · `spacesim/ui_web/routes/telemetry.py`
 > (`maneuver_ledger`, `maneuver_ledger_export_csv`) · `spacesim/session/ephemeris.py` (`sample_times`) · FR-1320
