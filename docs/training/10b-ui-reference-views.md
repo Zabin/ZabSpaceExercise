@@ -193,7 +193,7 @@ returns
 }
 ```
 
-> **Sources:** `spacesim/ui_web/static/app.js` (`renderActivity`, `drawActivityGantt`, `drawActivityBar`) · `spacesim/session/inprocess.py` (`cell_activity`) · `spacesim/session/cells.py` (`CellController.activity_rows`) · `spacesim/ui_web/server.py` (`/activity/{cell}`)
+> **Sources:** `spacesim/ui_web/static/app.js` (`renderActivity`, `drawActivityGantt`, `drawActivityBar`) · `spacesim/session/inprocess.py` (`cell_activity`) · `spacesim/session/cells.py` (`CellController.activity_rows`) · `spacesim/ui_web/routes/views.py` (`/activity/{cell}`)
 
 ---
 

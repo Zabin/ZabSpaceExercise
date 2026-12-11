@@ -38,7 +38,7 @@ most likely to be edited; the manual sections are every place that behavior is d
 | Feature / capability | Backing code (primary) | White | Blue | Red | Spec (FS) |
 |---|---|---|---|---|---|
 | Fog-of-war boundary & per-cell view | `session/cells.py` (`CellController`), `session/scene.py` | WCM-1, WCM-6 | BLU-1 | RED-1 | FS-103, FS-113 |
-| Mission brief (`intro_brief`) | `content/vignette.py`, `server.py` `/brief` | WCM-2 | BLU-1 | RED-1 | FS-115 |
+| Mission brief (`intro_brief`) | `content/vignette.py`, `ui_web/routes/views.py` `/brief` | WCM-2 | BLU-1 | RED-1 | FS-115 |
 | Vignette load + parameter dials | `content/vignette.py`, `vignettes/*.yaml` | WCM-2 | — | — | FS-115 |
 | `ops_fidelity` (tactical/realistic/full_ttc) | `content/vignette.py`, `bus.py` | WCM-2 | BLU-5 | RED-7 | FS-105 |
 | Hot-seat / LAN / pop-out transport | `session/inprocess.py`, `server.py` | WCM-3 | — | — | FS-109, FS-114 |

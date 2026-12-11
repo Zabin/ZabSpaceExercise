@@ -141,7 +141,7 @@ pop-out polls the server at 1.5 s like any other tab, so closing the parent does
 The **Evade** button on a conjunction row issues a `command` order with `verb: prop.collision_avoid`
 on the own asset, queued to the next command-uplink window.
 
-> **Sources:** `spacesim/ui_web/static/app.js` (`localTimeStr`, `renderObjectives`, `prettyObjectiveId`, `renderCoaching`, `renderConjunctions`, `reportControlError`, `clearControlError`, `showLoadFailure`) · `spacesim/ui_web/static/index.html` (`#control-status`) · `spacesim/ui_web/server.py` (`/coaching/{cell}`, `/conjunctions/{cell}`)
+> **Sources:** `spacesim/ui_web/static/app.js` (`localTimeStr`, `renderObjectives`, `prettyObjectiveId`, `renderCoaching`, `renderConjunctions`, `reportControlError`, `clearControlError`, `showLoadFailure`) · `spacesim/ui_web/static/index.html` (`#control-status`) · `spacesim/ui_web/routes/views.py` (`/coaching/{cell}`, `/conjunctions/{cell}`)
 
 ---
 
@@ -215,7 +215,7 @@ When any scheduled inject fires, vignette or builder:
 
 The next-contact countdown column is **read-only** (data from `GET /next_contacts/{cell}`).
 
-> **Sources:** `spacesim/ui_web/static/app.js` (`renderFleet`, `fleetPasses`, `BATCH`) · `spacesim/ui_web/server.py` (`/next_contacts/{cell}`)
+> **Sources:** `spacesim/ui_web/static/app.js` (`renderFleet`, `fleetPasses`, `BATCH`) · `spacesim/ui_web/routes/views.py` (`/next_contacts/{cell}`)
 
 ---
 
