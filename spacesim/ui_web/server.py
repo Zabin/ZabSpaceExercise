@@ -16,9 +16,8 @@ from fastapi.responses import PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from spacesim.engine.orders import Order
-from spacesim.session.api import Ack, CellView, OrderAck
+from spacesim.session.api import Ack, OrderAck
 from spacesim.session.inprocess import InProcessSession
-from spacesim.session.scene import SceneView
 from spacesim.ui_web.guards import make_guards
 from spacesim.ui_web.models import (
     BulkImportRequest,
@@ -52,7 +51,7 @@ from spacesim.ui_web.models import (
     TleRequest,
     UndoRequest,
 )
-from spacesim.ui_web.routes import aar, exports, telemetry
+from spacesim.ui_web.routes import aar, exports, telemetry, views
 from spacesim.ui_web.validation import (
     _validate_seat,
     _vignette_load_errors,
@@ -142,12 +141,7 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
         with _vignette_load_errors(vid):
             return load_vignette(vid).tutorial or {}
 
-    @app.get("/api/sessions/{sid}/brief/{cell}")
-    def session_brief(sid: str, cell: str) -> dict:
-        """Per-cell mission brief: situation, mission, friendly forces, threat picture, deadline,
-        ROE, success criteria, tool tips.  Pulls vignette.intro_brief.{cell} + runtime objective
-        deadlines + computed ROE.  White sees both cells."""
-        return api.session_brief(sid, cell)
+    views.register(app, api, g)
 
     @app.post("/api/sessions", dependencies=[Depends(_finite_json_guard_open)])
     def load(req: LoadRequest, cell: str | None = None) -> dict:
@@ -401,46 +395,6 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
         _require(sid); _reject_observer(req.cell)
         return api.preview_consequence(sid, req.cell, req.action, req.target or "", req.params or {})
 
-    @app.get("/api/sessions/{sid}/activity/{cell}")
-    def cell_activity(sid: str, cell: str,
-                       past_window_s: int = 1800,
-                       future_window_s: int = 7200) -> dict:
-        """Cell activity Gantt feed: past + present + scheduled rows for the cell.
-
-        White sees all cells (blue / red / neutral); Blue and Red see only their own
-        orders and the started effects on their own assets (category + symptom); a scheduled
-        inject is White-only. ``observer`` follows the Observer designation; any other cell is
-        refused with 400 (IP-1088, FR-6210).
-        """
-        _require(sid)
-        try:
-            return api.cell_activity(sid, cell, past_window_s, future_window_s)
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc))
-
-    @app.get("/api/sessions/{sid}/coaching/{cell}")
-    def coaching(sid: str, cell: str) -> list[dict]:
-        """Former future-work list §11.D.17 — White-Cell coaching notes visible to this cell at world.now."""
-        _require(sid)
-        return api.coaching_notes(sid, cell)
-
-    @app.get("/api/sessions/{sid}/conjunctions/{cell}")
-    def conjunctions(sid: str, cell: str) -> list[dict]:
-        """Former future-work list §11.C.14 — upcoming close-approach warnings.  Filtered to assets the cell owns."""
-        _require(sid)
-        # Audit Jun 2026 §D10 — hold the session lock through the iteration so a
-        # concurrent mutation can't raise ``dict changed size during iteration``.
-        with api._locked_read(sid) as mgr:
-            out = []
-            for c in list(mgr.world.conjunctions):
-                a_owner = (mgr.world.assets.get(c.get("a", "")) or
-                           type("X", (), {"owner": None})).owner
-                b_owner = (mgr.world.assets.get(c.get("b", "")) or
-                           type("X", (), {"owner": None})).owner
-                if cell in ("white",) or cell in (a_owner, b_owner):
-                    out.append({**c, "now": mgr.world.now})
-            return out
-
     @app.post("/api/sessions/{sid}/cancel", dependencies=[Depends(_finite_json_guard_open)])
     def cancel_order(sid: str, req: CancelRequest) -> Ack:
         _require(sid); _reject_observer(req.cell)
@@ -459,20 +413,6 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
         (checked inside SessionManager/OrderSystem)."""
         _require(sid); _reject_observer(req.cell)
         return api.issue_roe_change(sid, req.cell, req.target_cell, req.flag, req.value)
-
-    @app.get("/api/sessions/{sid}/windows/{cell}/{asset}")
-    def windows_ahead(sid: str, cell: str, asset: str) -> dict:
-        _require(sid)
-        r = api.windows_ahead(sid, cell, asset)
-        if r is None:
-            raise HTTPException(status_code=404, detail="no windows for this asset (fog/ownership)")
-        return r
-
-    @app.get("/api/sessions/{sid}/next_contacts/{cell}")
-    def next_contacts(sid: str, cell: str) -> dict:
-        """Fleet-rail countdown: next command/telemetry contact time per own satellite."""
-        _require(sid)
-        return api.next_contacts(sid, cell)
 
     @app.get("/api/sessions/{sid}/recovery/{cell}/{asset}")
     def recovery_status(sid: str, cell: str, asset: str) -> dict:
@@ -547,29 +487,6 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
             raise HTTPException(status_code=400, detail=ack.reason)
         return ack
 
-    @app.get("/api/sessions/{sid}/view/{cell}")
-    def get_view(sid: str, cell: str) -> CellView:
-        _require(sid)
-        return api.get_view(sid, cell)  # fog applied server-side
-
-    @app.get("/api/sessions/{sid}/scene/{cell}")
-    def get_scene(sid: str, cell: str) -> SceneView:
-        _require(sid)
-        return api.get_scene(sid, cell)  # render-from-custody belief geometry
-
-    @app.get("/api/sessions/{sid}/ric_view/{cell}")
-    def get_ric_view(sid: str, cell: str, origin: str, chase: str | None = None,
-                     target: str | None = None) -> dict:
-        """IP-1300 (FR-8210/FR-8220) — live RIC-frame relative-motion view about ``origin``,
-        plus an unbanded CATS phase-angle readout when both ``chase`` and ``target`` are given.
-        Fog applied server-side (own assets + own Tracks only); ``white`` reads ground truth via
-        the god-view path. An out-of-custody selection is a 404, like ``/telemetry``."""
-        _require(sid)
-        try:
-            return api.get_ric_view(sid, cell, origin, chase=chase, target=target)
-        except ValueError as exc:
-            raise HTTPException(status_code=404, detail=str(exc))
-
     exports.register(app, api, g)
     telemetry.register(app, api, g)
 
@@ -583,11 +500,6 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
         if cell != "white":
             raise HTTPException(status_code=403, detail="only White Cell may open the controller view")
         return api.controller_view(sid)
-
-    @app.get("/api/sessions/{sid}/alarms/{cell}")
-    def alarms(sid: str, cell: str) -> list:
-        _require(sid)
-        return api.alarms(sid, cell)
 
     @app.get("/api/sessions/{sid}/save")
     def save(sid: str) -> dict:
