@@ -20,16 +20,12 @@ from spacesim.session.api import Ack, OrderAck
 from spacesim.session.inprocess import InProcessSession
 from spacesim.ui_web.guards import make_guards
 from spacesim.ui_web.models import (
-    BulkImportRequest,
     CancelRequest,
     ClockRequest,
-    CreatorAssetPatchRequest,
-    CreatorStateRequest,
     CyberComputeRequest,
     DraftRequest,
     EngageComputeRequest,
     GateDecisionRequest,
-    GroundAssetRequest,
     InjectEditRequest,
     InjectRequest,
     JamComputeRequest,
@@ -42,16 +38,14 @@ from spacesim.ui_web.models import (
     RoeChangeRequest,
     RoleAssignmentRequest,
     SaveVignetteRequest,
-    SeatDeclarationRequest,
     SigintComputeRequest,
     SSNCancelBody,
     SSNRequestBody,
     StepRequest,
     TimeRequest,
-    TleRequest,
     UndoRequest,
 )
-from spacesim.ui_web.routes import aar, exports, telemetry, views
+from spacesim.ui_web.routes import aar, creator, exports, telemetry, views
 from spacesim.ui_web.validation import (
     _validate_seat,
     _vignette_load_errors,
@@ -256,85 +250,7 @@ def create_app(api: InProcessSession | None = None) -> FastAPI:
         _require(sid)
         return api.inject_library()
 
-    @app.post("/api/sessions/{sid}/force/tle", dependencies=[Depends(_finite_json_guard)])
-    def add_tle(sid: str, req: TleRequest, cell: str | None = None) -> Ack:
-        _require(sid); _require_white(cell)
-        return api.add_tle(sid, req.id, req.line1, req.line2, owner=req.owner, kind=req.kind)
-
-    @app.post("/api/sessions/{sid}/force/bulk_import", dependencies=[Depends(_finite_json_guard)])
-    def bulk_import(sid: str, req: BulkImportRequest, cell: str | None = None) -> list[dict]:
-        """IP-1190 (FR-5220) — multi-object TLE/CCSDS OMM (KVN) import, additive alongside
-        `force/tle` above. A file recognized as neither format (Design Decision 1) surfaces as
-        a 400, not a per-object report."""
-        _require(sid); _require_white(cell)
-        try:
-            return api.bulk_import(sid, req.format, req.content, req.assignments)
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc))
-
-    # -- Vignette Creator UI surfaces (IP-1174) --------------------------------
-    @app.post("/api/sessions/{sid}/force/ground", dependencies=[Depends(_finite_json_guard)])
-    def add_ground_asset(sid: str, req: GroundAssetRequest, cell: str | None = None) -> Ack:
-        """FR-5140 — lat/long asset entry, the ground-based sibling of ``force/tle`` above."""
-        _require(sid); _require_white(cell)
-        return api.add_ground_asset(sid, req.id, req.lat_deg, req.lon_deg,
-                                    owner=req.owner, kind=req.kind)
-
-    @app.get("/api/ground_sites")
-    def ground_sites() -> list[dict]:
-        """FR-5140 — the curated site list offered before free-entry coordinates."""
-        from spacesim.content.ground_sites import load_ground_sites
-        return load_ground_sites()
-
-    @app.get("/api/sessions/{sid}/creator/state")
-    def creator_state(sid: str) -> dict:
-        """FR-5120 — the JSON view's read: every asset, exactly as the form UI would also see it."""
-        _require(sid)
-        return api.creator_state(sid)
-
-    @app.put("/api/sessions/{sid}/creator/state", dependencies=[Depends(_finite_json_guard)])
-    def creator_set_state(sid: str, req: CreatorStateRequest, cell: str | None = None) -> Ack:
-        """FR-5120 — the JSON view's write: replace the whole asset list atomically."""
-        _require(sid); _require_white(cell)
-        return api.creator_set_state(sid, req.assets)
-
-    @app.patch("/api/sessions/{sid}/creator/asset/{asset_id}", dependencies=[Depends(_finite_json_guard)])
-    def creator_edit_asset(sid: str, asset_id: str, req: CreatorAssetPatchRequest,
-                           cell: str | None = None) -> Ack:
-        """FR-5150 — the asset menu's edit/reassign operation (owner reassignment is just a
-        patch of the ``owner`` field, so no separate reassign route is needed)."""
-        _require(sid); _require_white(cell)
-        return api.creator_edit_asset(sid, asset_id, req.patch)
-
-    @app.delete("/api/sessions/{sid}/creator/asset/{asset_id}", dependencies=[Depends(_finite_json_guard)])
-    def creator_delete_asset(sid: str, asset_id: str, cell: str | None = None) -> Ack:
-        """FR-5150 — the asset menu's delete operation."""
-        _require(sid); _require_white(cell)
-        return api.creator_delete_asset(sid, asset_id)
-
-    @app.get("/api/sessions/{sid}/creator/scene")
-    def creator_scene(sid: str) -> dict:
-        """FR-5130 — the 2D/3D initial-state preview, ground-truth (no CellController filtering)."""
-        _require(sid)
-        return api.creator_scene(sid)
-
-    @app.post("/api/sessions/{sid}/creator/seats", dependencies=[Depends(_finite_json_guard)])
-    def declare_seats(sid: str, req: SeatDeclarationRequest, cell: str | None = None) -> dict:
-        """FR-5160 — seat-count declaration; White-Cell-only. BL-0123 remediation: unlike
-        ``roles/assign`` (which is not cell-partitioned at all — ``cell`` there is purely caller
-        identity), ``declare_seats`` genuinely needs a distinct *target* cell (white/blue/red),
-        carried in ``req.cell``. The caller's own identity is the query-param ``cell``, the same
-        convention every other mutating route in this file already uses (``creator_set_state``,
-        ``creator_edit_asset``, etc.) — only a White-Cell caller may declare seats for *any*
-        target cell, including White's own."""
-        _require(sid)
-        _require_white(cell)
-        return api.declare_seats(sid, req.cell, req.count)
-
-    @app.get("/api/sessions/{sid}/creator/seats")
-    def seats_declared(sid: str) -> dict:
-        _require(sid)
-        return api.seats_declared(sid)
+    creator.register(app, api, g)
 
     @app.post("/api/sessions/{sid}/red_step", dependencies=[Depends(_finite_json_guard)])
     def red_step(sid: str, cell: str | None = None) -> list[OrderAck]:

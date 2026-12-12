@@ -49,7 +49,7 @@ most likely to be edited; the manual sections are every place that behavior is d
 | Coaching notes | `content/vignette.py` (`Vignette.coaching`) | WCM-6 | — | — | FS-106 |
 | Vignette tutorial step scripts (executable steps, both cells; deadlines stated in briefs) | `content/vignette.py` (`Vignette.tutorial`, `intro_brief`), `ui_web/static/app.js` (Tutorial panel), `tests/test_vignette_tutorials.py` (`_Learner`, `_script`) | — | — | — | FS-115 |
 | Objectives / deadlines | `content/vignette.py`, `ui_web/routes/aar.py` `/objectives` | WCM-6 | BLU-10 | RED-9 | FS-106 |
-| TLE force-add | `engine/propagator.py`, `server.py` `/force/tle` | WCM-7 | — | — | FS-119 |
+| TLE force-add | `engine/propagator.py`, `ui_web/routes/creator.py` `/force/tle` | WCM-7 | — | — | FS-119 |
 | Red doctrine presets + `red_step` | `session/redai.py` | WCM-8 | — | RED-8 | FS-111 |
 | AAR replay / scrub / branch-compare | `session/aar.py` | WCM-9 | — | — | FS-107 |
 | AAR playback routes and seat rules (single shared cursor per session; no console control) | `session/inprocess.py` (`playback_seat_decision`), `ui_web/routes/aar.py` (`/aar/playback/*`) | WCM-9 | — | — | FS-128 |
